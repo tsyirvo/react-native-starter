@@ -36,7 +36,7 @@ const run = (args: string[], overrides: Partial<NodeJS.ProcessEnv> = {}) =>
     },
   });
 
-const envArgs = ['--input-type=module', '-e', "await import('./env.js')"];
+const envArgs = ['--input-type=module', '-e', "await import('./env.ts')"];
 
 describe('injected environment configuration', () => {
   it.each(['development', 'staging', 'production'])(
@@ -96,7 +96,7 @@ describe('injected environment configuration', () => {
       [
         '--input-type=module',
         '-e',
-        "const { ClientEnv } = await import('./env.js'); console.log(ClientEnv.APP_ENV)",
+        "const { ClientEnv } = await import('./env.ts'); console.log(ClientEnv.APP_ENV)",
       ],
       { APP_ENV: undefined },
     );
@@ -119,7 +119,7 @@ describe('injected environment configuration', () => {
       [
         '--input-type=module',
         '-e',
-        "const { ClientEnv } = await import('./env.js'); console.log(ClientEnv.STORYBOOK_ENABLED)",
+        "const { ClientEnv } = await import('./env.ts'); console.log(ClientEnv.STORYBOOK_ENABLED)",
       ],
       { APP_ENV: appEnv, STORYBOOK_ENABLED: 'true' },
     );

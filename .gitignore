@@ -19,10 +19,10 @@ build/
 *.ipa
 *.jsbundle
 
-# Environment values are injected by Doppler / EAS; only the template is shared.
+# Environment values are injected by Doppler / EAS; only the schema is shared.
 .env
 .env.*
-!.env.example
+!.env.schema
 
 # Local credentials
 *.jks

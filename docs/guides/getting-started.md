@@ -57,7 +57,7 @@ files.
    config. Thus, the command does not ask questions. In a new git worktree,
    the `post-checkout` git hook runs this command for you.
 3. In Doppler, create the `dev`, `stg` and `prd` configs.
-4. Add each variable from [`.env.example`](../../.env.example) to each config.
+4. Add each variable from [`.env.schema`](../../.env.schema) to each config.
    Do not leave a value empty. Set `APP_ENV` to `development` in `dev`,
    `staging` in `stg` and `production` in `prd`.
 

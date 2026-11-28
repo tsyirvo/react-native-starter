@@ -61,8 +61,9 @@ DOPPLER_CONFIG=prd bun eas update --channel production --environment production
 ## How the app reads its configuration
 
 1. Doppler injects the values into the command.
-2. `env.js` checks them. It stops with an error if a required value is
-   missing or empty.
+2. `env.ts` loads them through Varlock, which checks them against
+   [`.env.schema`](../../.env.schema). It stops with an error if a required
+   value is missing or empty.
 3. `app.config.ts` reads the values and exposes only `ClientEnv` to the app,
    through `extra`.
 
@@ -72,8 +73,8 @@ enables OTA updates only in production.
 
 ## Do not use `.env` files
 
-[`.env.example`](../../.env.example) lists the variables. It is documentation
-only. Do not copy it to `.env`.
+[`.env.schema`](../../.env.schema) lists the variables, their types and which
+ones are secret. It holds no values. Do not copy values into a `.env` file.
 
 - Git ignores runtime `.env` files.
 - `EXPO_NO_DOTENV=1` stops Expo from reading `.env` files. Each Doppler config

@@ -3,7 +3,7 @@ import type { KnipConfig } from 'knip';
 import { debt } from './knip.debt';
 
 // Knip runs app.config.ts to read its config plugins.
-// env.js throws when a required variable is missing, so knip sets placeholders.
+// env.ts throws when a required variable is missing, so knip sets placeholders.
 const REQUIRED_ENV = [
   'APP_NAME',
   'API_URL',
@@ -23,7 +23,7 @@ const REQUIRED_ENV = [
 process.env.APP_ENV ??= 'development';
 
 for (const name of REQUIRED_ENV) {
-  process.env[name] ??= 'knip';
+  process.env[name] ??= 'https://knip.invalid';
 }
 
 const config: KnipConfig = {

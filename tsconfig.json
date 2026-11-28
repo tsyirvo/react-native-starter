@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "target": "ESNext",
     "lib": ["ESNext"],
     "module": "ESNext",
@@ -42,7 +43,7 @@
     ".expo/types/**/*.ts",
     "expo-env.d.ts",
     "metro.config.cjs",
-    "env.js"
+    "env.ts"
   ],
   "extends": "expo/tsconfig.base"
 }

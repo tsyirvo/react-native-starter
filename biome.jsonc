@@ -6,7 +6,7 @@
     "includes": [
       "!!**/babel.config.js",
       "!!**/metro.config.cjs",
-      "!!**/env.js",
+      "!!**/varlock-env.d.ts",
       "!!**/src/shared/icons/font",
       "!!**/.rnstorybook"
     ]

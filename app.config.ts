@@ -1,7 +1,7 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 import nanoIconsConfig from './.nanoicons.json';
-import { ClientEnv, Env } from './env';
+import { ClientEnv, Env } from './env.ts';
 import { withAndroidGradleMemory } from './plugins/withAndroidGradleMemory';
 import { withDevClientBuildMarker } from './plugins/withDevClientBuildMarker';
 
