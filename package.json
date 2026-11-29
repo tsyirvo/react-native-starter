@@ -42,7 +42,8 @@
     "test:e2e": "doppler run -- maestro test ./e2e/authNavigation.yaml",
     "test:coverage": "jest --coverage",
     "//// QUALITY ////": "",
-    "check": "biome ci --files-ignore-unknown=true ./ && bun run docs:check && bun run knip && bun run depcruise",
+    "check": "biome ci --files-ignore-unknown=true ./ && bun run docs:check && bun run knip && bun run depcruise && bun run env:check",
+    "env:check": "bun scripts/check-env.ts",
     "docs:check": "bun scripts/check-doc-paths.ts",
     "check:fix": "biome check --write --files-ignore-unknown=true ./",
     "typecheck": "tsc",
@@ -119,6 +120,7 @@
     "react-native-toast-message": "^2.5.2",
     "react-native-unistyles": "^3.6.0",
     "react-native-worklets": "0.13.0",
+    "varlock": "1.25.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

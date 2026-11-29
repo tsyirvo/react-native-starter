@@ -20,7 +20,7 @@ The infra wrappers here are `config`, `logger`, `toaster`, `haptics`, `date`, `i
 
 | Need                            | Path                                                                                                      |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| App config and build variants   | `app.config.ts`, `eas.json`, `env.js` at the repo root                                                    |
+| App config and build variants   | `app.config.ts`, `eas.json`, `env.ts`, `.env.schema` at the repo root                                     |
 | Jest and Babel config           | `jest.config.mjs` on `jest.base.mjs`, `babel.config.js`, `__mocks__/` at the repo root                    |
 | Testing module                  | `testing/`, imported as `$testing`: `setup.ts` for the Jest setup, `utils.tsx` for `render`               |
 | Logger                          | `infra/logger/`, imported from `$infra/logger`                                                            |
