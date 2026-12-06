@@ -53,6 +53,8 @@ class ErrorMonitoringClass {
       enableAppStartTracking: true,
       enableAutoSessionTracking: true,
       enabled: isEnabled,
+      // The native SDK ignores `enabled` and still reports native crashes.
+      enableNative: isEnabled,
       enableNativeFramesTracking: true,
       enableStallTracking: true,
       enableUserInteractionTracing: true,
