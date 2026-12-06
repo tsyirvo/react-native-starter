@@ -9,6 +9,8 @@ import type { User } from '$domain/entities';
 import { config } from '$infra/config';
 import type { Primitives } from '$types';
 
+import { isTestDevice } from '../../../modules/test-lab';
+
 const prodSampleRate = 0.5;
 const fullSampleRate = 1;
 const APPLE_URL_REGEX = /apple.com/iu;
@@ -51,6 +53,8 @@ class ErrorMonitoringClass {
       enableAppStartTracking: true,
       enableAutoSessionTracking: true,
       enabled: isEnabled,
+      // The native SDK ignores `enabled` and still reports native crashes.
+      enableNative: isEnabled,
       enableNativeFramesTracking: true,
       enableStallTracking: true,
       enableUserInteractionTracing: true,
@@ -69,6 +73,7 @@ class ErrorMonitoringClass {
       manifest: Updates.manifest,
     });
 
+    Sentry.setTag('isTestDevice', isTestDevice());
     Sentry.setTag('expoChannel', Updates.channel);
     Sentry.setTag('appVersion', Application.nativeApplicationVersion);
     Sentry.setTag('deviceId', Constants.sessionId);
