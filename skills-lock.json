@@ -3,17 +3,17 @@
   "skills": {
     "agent-device": {
       "source": "callstack/agent-device",
-      "ref": "v0.21.31",
+      "ref": "v0.21.46",
       "sourceType": "github",
       "skillPath": "skills/agent-device/SKILL.md",
-      "computedHash": "3187ae73a1a8b055e20630d64c86e5bb7576341b495c9a755f5e3ec7927c0302"
+      "computedHash": "4a5100ceea7697711f7f9e8fba007b05c71191487ba1ac2655fc5479405017c7"
     },
     "android-emulator": {
       "source": "callstack/agent-device",
-      "ref": "v0.21.31",
+      "ref": "v0.21.46",
       "sourceType": "github",
       "skillPath": "skills/android-emulator/SKILL.md",
-      "computedHash": "e739ae453a03287e3a862e70fa704b1cad46510883fae6b1cc00bcf266970ac0"
+      "computedHash": "be7fd6812aff380e4e88075eda25a0316ac5a454289b3e3d2b3be5a87bdd319d"
     },
     "animate-expo": {
       "source": "emilkowalski/skills",
@@ -38,10 +38,10 @@
     },
     "dogfood": {
       "source": "callstack/agent-device",
-      "ref": "v0.21.31",
+      "ref": "v0.21.46",
       "sourceType": "github",
       "skillPath": "skills/dogfood/SKILL.md",
-      "computedHash": "8e6dfbff0633e355210ce7ae109cb39a3e1347946b6e92aaa607271154526b6b"
+      "computedHash": "f0c625944b90f096da1b1bd5777f9d2e24e74cf2420fd803716c7f25a93a3826"
     },
     "expo-data-fetching": {
       "source": "expo/skills",
@@ -80,10 +80,10 @@
     },
     "ios-simulator": {
       "source": "callstack/agent-device",
-      "ref": "v0.21.31",
+      "ref": "v0.21.46",
       "sourceType": "github",
       "skillPath": "skills/ios-simulator/SKILL.md",
-      "computedHash": "69b9860b2f9cdaf69c160fff946f25a50918979952064796377510cbe8183942"
+      "computedHash": "a3245425cb6684da232df93bfac5b666e53b588914356c9952e9285651fb4851"
     },
     "react-native-best-practices": {
       "source": "callstackincubator/agent-skills",

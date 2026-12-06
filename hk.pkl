@@ -1,7 +1,7 @@
-amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
 
-min_hk_version = "2.13.0"
+min_hk_version = "2.15.0"
 fail_fast = true
 
 local const codeGlob = List(
@@ -54,6 +54,9 @@ hooks {
     steps {
       ["check"] { check = "bun run check" }
       ["typecheck"] { check = "bun run typecheck" }
+      ["gitleaks"] = (Builtins.gitleaks) {
+        scan = "commits"
+      }
     }
   }
 
