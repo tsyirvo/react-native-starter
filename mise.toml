@@ -2,7 +2,7 @@
 node = "26"
 bun = "1.4.4"
 "npm:eas-cli" = "28"
-"npm:agent-device" = "0.21.42"
+"npm:agent-device" = "0.21.46"
 hk = "2.15.0"
 gitleaks = "8.30.1"
 
