@@ -24,7 +24,7 @@ metadata:
 ## Driving the app
 
 ```sh
-mise exec npm:agent-device -- agent-device open com.tsyirvo.rnstarter.development --platform ios --foreground --relaunch
+mise exec npm:agent-device -- agent-device open com.tsyirvo.rnstarter.development --platform ios --relaunch
 ```
 
 - Use `--platform android` for the emulator. Pass `--relaunch` whenever the flow must start from a fresh state.
