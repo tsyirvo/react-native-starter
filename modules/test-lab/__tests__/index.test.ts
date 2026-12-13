@@ -3,7 +3,7 @@ const loadIsTestDevice = ({
   testLab,
 }: {
   device: { isDevice: boolean; modelId: string | null };
-  testLab: { isTestLab: boolean } | null;
+  testLab: { isTestLab?: boolean; isAppleInternalBuild?: boolean } | null;
 }): (() => boolean) => {
   jest.resetModules();
   jest.doMock('expo-device', () => device);
@@ -28,6 +28,12 @@ describe('isTestDevice', () => {
     ).toBe(true);
   });
 
+  it('flags an App Review physical iPhone, which runs an Apple-internal kernel', () => {
+    expect(
+      loadIsTestDevice({ device: realIPhone, testLab: { isAppleInternalBuild: true } })(),
+    ).toBe(true);
+  });
+
   it('flags a Firebase Test Lab device', () => {
     expect(loadIsTestDevice({ device: realAndroid, testLab: { isTestLab: true } })()).toBe(true);
   });
@@ -36,7 +42,13 @@ describe('isTestDevice', () => {
     expect(loadIsTestDevice({ device: realAndroid, testLab: { isTestLab: false } })()).toBe(false);
   });
 
-  it('does not flag a real iPhone, where the native module is missing', () => {
+  it('does not flag a real iPhone with a release kernel', () => {
+    expect(
+      loadIsTestDevice({ device: realIPhone, testLab: { isAppleInternalBuild: false } })(),
+    ).toBe(false);
+  });
+
+  it('does not flag a real iPhone on a build without the native module', () => {
     expect(loadIsTestDevice({ device: realIPhone, testLab: null })()).toBe(false);
   });
 });
