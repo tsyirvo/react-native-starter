@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.5.0](https://github.com/tsyirvo/react-native-starter/compare/v2.4.0...v2.5.0) (2026-12-14)
+
+
+### Features
+
+* **mobile:** send isTestDevice to PostHog with every event ([#531](https://github.com/tsyirvo/react-native-starter/issues/531)) ([f22d9a8](https://github.com/tsyirvo/react-native-starter/commit/f22d9a8e69a15bd115b2f4df47b0411a0cc7d2ce))
+* **mobile:** tag App Review physical iPhones as test devices ([#529](https://github.com/tsyirvo/react-native-starter/issues/529)) ([8d22ed2](https://github.com/tsyirvo/react-native-starter/commit/8d22ed23419a4140fc1df1027d364139fa01951a))
+
+
+### Bug Fixes
+
+* **mobile:** keep Hermes engine frames out of the app bundle in Sentry ([#530](https://github.com/tsyirvo/react-native-starter/issues/530)) ([67dddb9](https://github.com/tsyirvo/react-native-starter/commit/67dddb9cdcbdb16eb23e31981724c4f92bff050f))
+
+
+### Other Changes
+
+* **deps:** bump the github-actions group across 2 directories with 3 updates ([#526](https://github.com/tsyirvo/react-native-starter/issues/526)) ([6f704ec](https://github.com/tsyirvo/react-native-starter/commit/6f704ec52f06aa7e4bb68e44ea5762ec8c06df27))
+* move agent-device and its skills to 0.22.4 ([#527](https://github.com/tsyirvo/react-native-starter/issues/527)) ([35b18fb](https://github.com/tsyirvo/react-native-starter/commit/35b18fbf60cc8ff3edf8f03bcea436a58dbde48d))
+
 ## [2.4.0](https://github.com/tsyirvo/react-native-starter/compare/v2.3.0...v2.4.0) (2026-12-06)
 
 
