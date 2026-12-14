@@ -5,6 +5,7 @@ const mockPostHog = jest.fn().mockImplementation(() => ({
   getFeatureFlagPayload: jest.fn(),
   identify: jest.fn(),
   reloadFeatureFlags: jest.fn(),
+  register: jest.fn(),
   reset: jest.fn(),
 }));
 

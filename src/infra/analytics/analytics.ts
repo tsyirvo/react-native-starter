@@ -1,5 +1,5 @@
 import type { User } from '$domain/entities';
-import { productTrackingClient } from '$infra/productTracking';
+import { productTrackingClient, registerDeviceProperties } from '$infra/productTracking';
 
 import type { AnalyticsType } from './analytics.types';
 
@@ -17,6 +17,7 @@ class AnalyticsClass {
 
   reset() {
     productTrackingClient.reset();
+    registerDeviceProperties();
   }
 
   /* ***** *****  Properties  ***** ***** */
