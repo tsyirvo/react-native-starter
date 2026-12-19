@@ -93,3 +93,8 @@ folder conventions.
 You can use any coding agent. The shared instructions are in
 [AGENTS.md](AGENTS.md). [Agent tooling](docs/agents/README.md) shows how to
 connect your agent to the instructions, skills and MCP servers.
+
+## License
+
+This starter is released under the [MIT License](LICENSE). If it helps you
+start a project, a mention or a link back to this repository is appreciated.
