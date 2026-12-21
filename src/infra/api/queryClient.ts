@@ -74,7 +74,7 @@ export const queryClient = new QueryClient({
         void refreshAccessTokenAndRetry({
           cacheEntry: query,
           retry: () => {
-            // A fetch that is still in flight can carry the old token, and `fetch` would join it.
+            // A fetch in flight can carry the old token. `fetch` joins that fetch and sends no new request.
             void query.cancel({ silent: true });
 
             return query.fetch();
