@@ -1,6 +1,6 @@
 ---
 name: project-device-automation
-description: Drive this starter's development app on an iOS Simulator or Android Emulator with agent-device (MCP tools or CLI) to verify a change, reproduce a bug, follow a manual QA script or collect runtime evidence. Use for live in-app verification; not for Jest tests or for authoring Maestro E2E flows.
+description: Drive this starter's development app on an iOS Simulator or Android Emulator with agent-device (MCP tools or CLI) to verify a change, reproduce a bug, follow a manual QA script or collect runtime evidence. Use for live in-app verification; not for Jest tests.
 compatibility: Requires the agent-device version pinned in mise.toml, a development build installed on a booted simulator/emulator and, for JS changes, a running Metro server.
 metadata:
   author: react-native-starter
@@ -30,8 +30,8 @@ mise exec npm:agent-device -- agent-device open com.tsyirvo.rnstarter.developmen
 - Use `--platform android` for the emulator. Pass `--relaunch` whenever the flow must start from a fresh state.
 - Act with `press`/`fill`/`scroll ... --settle`, and continue from the settled diff. To reach off-screen targets, use `scroll <direction> --until <selector>`.
 - Verify each expectation with `wait text`, `wait <selector>`, `wait absent`, `is`, `get` or `find`. A bare screenshot does not count as verification.
-- Prefer fresh `@refs`, then `id="..."` selectors. Screens expose React Native `testID`s (for example `LoginForm`, `LoginFormSubmitButton`, `ProfileIcon`). Reuse the ids already in `e2e/` and in the components rather than coordinates.
-- Authenticated screens need a login first. `e2e/authenticateUser.yaml` shows the current flow; use throwaway values, never real credentials or Doppler secrets.
+- Prefer fresh `@refs`, then `id="..."` selectors. Screens expose React Native `testID`s (for example `LoginForm`, `LoginFormSubmitButton`, `ProfileIcon`). Reuse the ids already in the components rather than coordinates.
+- Authenticated screens need a login first. The tap check in `docs/rules/agent-tooling.md` shows the current flow; use throwaway values, never real credentials or Doppler secrets.
 - After a JS edit, run `metro reload` (not `reload`). After a native change, rebuild, then `open --relaunch`.
 - For a LogBox or RedBox overlay, run `react-native dismiss-overlay` and mention the overlay in your report. Do not tap the warning text.
 - Keep mutating commands against one session serial, and always `close`.
@@ -52,5 +52,5 @@ this repository:
 
 - Capture screenshots, logs, traces, recordings and `.ad` replay scripts only when they add evidence. Write them to a temporary directory outside the checkout, and do not commit them unless asked.
 - Captures can contain personal data or tokens from the running app. Do not upload them to external services.
-- Maestro flows in `e2e/` remain the committed regression suite (`bun run test:e2e`). Turn an agent-device finding into a Maestro flow or a Jest test only when asked.
+- Jest tests are the committed regression suite. Turn an agent-device finding into a Jest test only when asked.
 - A passing agent-device run verifies one device and one build. It does not prove the other platform, release builds or production SDK behavior.

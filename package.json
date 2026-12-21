@@ -39,7 +39,6 @@
     "storybook:generate": "sb-rn-get-stories",
     "expo": "doppler run -- expo",
     "eas": "doppler run -- eas",
-    "test:e2e": "doppler run -- maestro test ./e2e/authNavigation.yaml",
     "test:coverage": "jest --coverage",
     "//// QUALITY ////": "",
     "check": "biome ci --files-ignore-unknown=true ./ && bun run docs:check && bun run knip && bun run depcruise && bun run env:check",

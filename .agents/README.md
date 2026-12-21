@@ -105,7 +105,7 @@ For the Argent skills:
 
 - Check that Argent's profiler/debugger tools are available and connected before following runtime steps. Installing skills does not install Argent, configure MCP, or validate profiler compatibility. Report unavailable measurements rather than inventing results; physical iPhone React profiling is unsupported by the pinned skill.
 - Keep Biome and existing project checks; use upstream ESLint rules as review prompts rather than installing plugins or creating another lint configuration. Preserve Unistyles, LegendList and React Compiler; verify version-sensitive fix recipes against installed APIs before applying them.
-- Follow the project device-automation workflow for reproducible interactions. References to uninstalled Argent native-profiler, device-interaction and E2E skills are optional dependencies, not authorization to install more skills or replace Maestro.
+- Follow the project device-automation workflow for reproducible interactions. References to uninstalled Argent native-profiler, device-interaction and E2E skills are optional dependencies, not authorization to install more skills.
 - Keep work within the requested performance scope. Delegate only when authorized by the user or applicable agent instructions; upstream per-file/per-checklist subagent sweeps do not grant that authorization. Require measured before/after evidence for performance claims, and keep profiling artifacts local and free of secrets.
 
 For `react-native-best-practices`:

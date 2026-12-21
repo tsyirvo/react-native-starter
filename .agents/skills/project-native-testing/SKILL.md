@@ -1,6 +1,6 @@
 ---
 name: project-native-testing
-description: Write, review or debug this starter's React Native component and hook tests using Jest, the $testing wrapper, SDK mocks and colocated stories. Use for native test changes or behavioral regression coverage; not for Maestro execution or SDK upgrades.
+description: Write, review or debug this starter's React Native component and hook tests using Jest, the $testing wrapper, SDK mocks and colocated stories. Use for native test changes or behavioral regression coverage; not for SDK upgrades.
 compatibility: Requires the repository's Bun dependencies and Jest setup.
 metadata:
   author: react-native-starter

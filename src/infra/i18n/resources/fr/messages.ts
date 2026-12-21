@@ -70,7 +70,7 @@ export const messages: MessagesTypes = {
     },
     tests: {
       content:
-        "Une stack de test est mise en place avec des tests unitaires, des tests d'intégration et des tests E2E avec Jest, React Native Testing Library et Maestro",
+        "Une stack de test est mise en place avec des tests unitaires et des tests d'intégration avec Jest et React Native Testing Library",
       title: 'Tests',
     },
     tools: {

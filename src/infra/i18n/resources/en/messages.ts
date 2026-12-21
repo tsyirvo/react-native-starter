@@ -67,7 +67,7 @@ export const messages = {
     },
     tests: {
       content:
-        'A test stack is set up with unit tests, integration tests and E2E tests with Jest, React Native Testing Library and Maestro',
+        'A test stack is set up with unit tests and integration tests with Jest and React Native Testing Library',
       title: 'Tests',
     },
     tools: {

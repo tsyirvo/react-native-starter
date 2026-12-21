@@ -170,7 +170,7 @@ All the scripts are in `package.json`. To run a script, use
 | CLIs      | `expo`, `eas` (the Expo and EAS CLIs with the Doppler values)                |
 | Builds    | `build:stg:ios`, `build:stg:android`, `build:prod:ios`, `build:prod:android` |
 | Quality   | `check`, `check:fix`, `typecheck`, `verify`, `verify:changed`                |
-| Tests     | `test`, `test:related`, `test:coverage`, `test:e2e`                          |
+| Tests     | `test`, `test:related`, `test:coverage`                                      |
 | Git hooks | `hooks:install`                                                              |
 | Utilities | `clean`, `generate:icons`, `perf:bundle`                                     |
 
