@@ -68,6 +68,29 @@ describe('AuthContextProvider', () => {
     expect(result.current.user).toEqual(demoUser);
   });
 
+  it('returns the outcome of a sign-in that succeeds', async () => {
+    const { wrapper } = createHarness();
+    const { result } = await renderHook(useAuthContext, { wrapper });
+
+    await act(async () => {
+      await expect(result.current.signIn(credentials)).resolves.toBe('signedIn');
+    });
+  });
+
+  it('returns failed and keeps no user when the sign-in fails', async () => {
+    const error = new Error('sign-in unavailable');
+    jest.mocked(sleep).mockRejectedValueOnce(error);
+    const { wrapper } = createHarness();
+    const { result } = await renderHook(useAuthContext, { wrapper });
+
+    await act(async () => {
+      await expect(result.current.signIn(credentials)).resolves.toBe('failed');
+    });
+
+    expect(result.current.user).toBeNull();
+    expect(Logger.error).toHaveBeenCalledWith(expect.objectContaining({ error }));
+  });
+
   it('tracks the signed-in user asynchronously', async () => {
     const { wrapper } = createHarness();
     const { result } = await renderHook(useAuthContext, { wrapper });

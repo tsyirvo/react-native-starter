@@ -10,6 +10,7 @@ import { Purchase } from '$infra/purchase';
 import { resetStore } from '$infra/store';
 import { sleep } from '$shared/utils';
 
+import type { SignInOutcome } from './AuthContext';
 import AuthContext from './AuthContext';
 
 interface AuthContextProviderProps {
@@ -78,7 +79,7 @@ export const AuthContextProvider = ({ children }: AuthContextProviderProps) => {
     await purchaseIdentityRef.current;
   }, []);
 
-  const signIn = useCallback(async (data: UserLogin) => {
+  const signIn = useCallback(async (data: UserLogin): Promise<SignInOutcome> => {
     try {
       // TODO(prod): Only here to simulate async operation
       await sleep(150);
@@ -89,12 +90,16 @@ export const AuthContextProvider = ({ children }: AuthContextProviderProps) => {
       };
 
       setUser(userDataPayload);
+
+      return 'signedIn';
     } catch (error) {
       Logger.error({
         error,
         level: 'info',
         message: 'Failed to sign in',
       });
+
+      return 'failed';
     }
   }, []);
 

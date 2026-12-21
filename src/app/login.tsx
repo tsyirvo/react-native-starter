@@ -8,6 +8,7 @@ import { useAuthContext } from '$application/auth';
 import { Assets } from '$assets';
 import type { UserLogin } from '$domain/entities';
 import { LoginForm } from '$features/loginForm';
+import { Toaster } from '$infra/toaster';
 import { Screen } from '$shared/components';
 import { Image } from '$shared/uiKit/image';
 import { Box, Stack, Text } from '$shared/uiKit/primitives';
@@ -23,7 +24,13 @@ const Login = () => {
   };
 
   const onFormSuccess = async (data: UserLogin) => {
-    await signIn(data);
+    const outcome = await signIn(data);
+
+    if (outcome === 'failed') {
+      Toaster.show({ text1: t('loginScreen.signInError') });
+
+      return;
+    }
 
     router.replace('/');
   };
