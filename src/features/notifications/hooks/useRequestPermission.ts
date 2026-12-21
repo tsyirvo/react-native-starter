@@ -5,8 +5,6 @@ import type { Permission } from '@/infra/permissions';
 import { Permissions } from '@/infra/permissions';
 import { Toaster } from '@/infra/toaster';
 
-type PermissionOutcome = 'unavailable' | 'granted' | 'alreadyGranted' | 'refused';
-
 interface PermissionSteps {
   check: typeof Permissions.checkNotificationsStatus;
   request: typeof Permissions.requestNotifications;
@@ -20,7 +18,9 @@ const OUTCOME_TOASTS = {
   granted: { textKey: 'featuresScreen.notificationsPermission.success', type: 'success' },
   refused: { textKey: 'appConfig.permissions.notGranted', type: 'error' },
   unavailable: { textKey: 'appConfig.permissions.notAvailable', type: 'error' },
-} as const satisfies Record<PermissionOutcome, { textKey: string; type: 'success' | 'error' }>;
+} as const;
+
+type PermissionOutcome = keyof typeof OUTCOME_TOASTS;
 
 const checkThenRequest = async ({
   check,
