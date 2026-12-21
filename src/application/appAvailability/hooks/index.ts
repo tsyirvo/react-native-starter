@@ -1,1 +1,1 @@
-export * from './useIsNewStoreVersionAvailable';
+export * from './useAppAvailability';

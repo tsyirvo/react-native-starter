@@ -1,39 +1,18 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { isVersionAtLeast } from '@/domain/version';
-import { config } from '@/infra/config';
-import type { VersionFlagType } from '@/infra/featureFlags';
-import { useGetRemoteConfigSync } from '@/infra/featureFlags';
-import { useRunOnMount } from '@/shared/hooks';
 import { Button } from '@/shared/uiKit/button';
 import { Box, Stack, Text } from '@/shared/uiKit/primitives';
 
+import { useAppAvailability } from '../../hooks/useAppAvailability';
 import { openStorePage } from '../../utils/openStorePage';
 
 export const AppUpdateNeeded = () => {
-  const [isAppSupported, setIsAppSupported] = useState(true);
-
   const { t } = useTranslation();
 
-  const { getFlagPayloadSync } = useGetRemoteConfigSync();
+  const appAvailability = useAppAvailability();
 
-  useRunOnMount(() => {
-    const payload = getFlagPayloadSync<VersionFlagType>('last-supported-app-version');
-
-    if (!(payload && 'version' in payload)) {
-      return;
-    }
-
-    const lastSupportedAppVersion = payload.version;
-
-    const isSupported = isVersionAtLeast(config.version, lastSupportedAppVersion);
-
-    setIsAppSupported(isSupported);
-  });
-
-  if (isAppSupported) {
+  if (appAvailability !== 'updateRequired') {
     return null;
   }
 

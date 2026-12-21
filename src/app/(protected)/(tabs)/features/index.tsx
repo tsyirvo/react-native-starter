@@ -3,10 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import {
-  StoreUpdateAvailableBanner,
-  useIsNewStoreVersionAvailable,
-} from '@/application/appAvailability';
+import { StoreUpdateAvailableBanner, useAppAvailability } from '@/application/appAvailability';
 import { Notifications } from '@/features/notifications';
 import { Screen, ScreenScrollView } from '@/shared/components';
 import { Button } from '@/shared/uiKit/button';
@@ -17,7 +14,7 @@ const FeaturesScreen = () => {
 
   const router = useRouter();
 
-  const { shouldShowBanner } = useIsNewStoreVersionAvailable();
+  const appAvailability = useAppAvailability();
 
   const onScreenTitleShowcasePress = () => {
     router.push('/features/screen-title-showcase');
@@ -27,7 +24,7 @@ const FeaturesScreen = () => {
     <Screen testID="otherScreen-screen">
       <ScreenScrollView>
         <Box gap="spacing_16" px="spacing_16" py="spacing_8">
-          {shouldShowBanner ? (
+          {appAvailability === 'updateAvailable' ? (
             <Box pb="spacing_16">
               <StoreUpdateAvailableBanner />
             </Box>

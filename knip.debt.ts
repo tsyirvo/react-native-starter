@@ -23,7 +23,6 @@ export const debt: KnipDebt = {
     'src/infra/featureFlags/featureFlags.ts': ['files'],
     'src/infra/featureFlags/hooks/index.ts': ['exports'],
     'src/infra/featureFlags/hooks/useGetFeatureFlag.ts': ['exports'],
-    'src/infra/featureFlags/hooks/useGetRemoteConfig.ts': ['exports'],
     'src/infra/haptics/haptics.ts': ['exports', 'types'],
     'src/infra/i18n/i18n.ts': ['exports'],
     'src/infra/i18n/utils/getCurrentLocale.ts': ['files'],

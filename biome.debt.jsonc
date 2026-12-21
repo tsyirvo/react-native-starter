@@ -122,7 +122,6 @@
     {
       "includes": [
         "scripts/verify.ts",
-        "src/application/appAvailability/hooks/useIsNewStoreVersionAvailable.ts",
         "src/features/subscription/contexts/subscriptionContext/SubscriptionContextProvider.tsx",
         "src/infra/featureFlags/hooks/useGetBooleanFeatureFlag.ts"
       ],
