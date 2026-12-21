@@ -26,8 +26,8 @@ export const SubscriptionContextProvider = ({ children }: SubscriptionContextPro
 
   const { user, isPurchaseUserReady } = useAuthContext();
 
-  const { offering: selectedOffering } = useGetRemoteConfig('offering-to-display');
-  const offeringToDisplay = offerings?.all[selectedOffering] ?? offerings?.current ?? null;
+  const { offering: selectedOfferingId } = useGetRemoteConfig('offering-to-display');
+  const offeringToDisplay = offerings?.all[selectedOfferingId] ?? offerings?.current ?? null;
 
   useEffect(() => {
     if (!(user && isPurchaseUserReady)) {

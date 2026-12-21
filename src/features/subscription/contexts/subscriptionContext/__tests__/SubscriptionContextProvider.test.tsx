@@ -34,8 +34,10 @@ const wrapper = ({ children }: { children: ReactNode }) => (
   <SubscriptionContextProvider>{children}</SubscriptionContextProvider>
 );
 
-const setSelectedOffering = (offering: string) => {
-  jest.mocked(useFeatureFlagWithPayload).mockReturnValue([true, { offering, type: 'offering' }]);
+const setSelectedOfferingId = (offeringId: string) => {
+  jest
+    .mocked(useFeatureFlagWithPayload)
+    .mockReturnValue([true, { offering: offeringId, type: 'offering' }]);
 };
 
 const setAuthUser = (authUser: typeof user | null, isPurchaseUserReady = authUser !== null) => {
@@ -175,7 +177,7 @@ describe('SubscriptionContextProvider', () => {
   });
 
   it('uses the remotely selected offering when available', async () => {
-    setSelectedOffering('selected');
+    setSelectedOfferingId('selected');
     const { result } = await renderHook(useSubscriptionContext, { wrapper });
 
     await waitFor(() => expect(result.current.offeringToDisplay).toBe(selectedOffering));
@@ -185,14 +187,14 @@ describe('SubscriptionContextProvider', () => {
     const { rerender, result } = await renderHook(useSubscriptionContext, { wrapper });
     await waitFor(() => expect(result.current.offeringToDisplay).toBe(currentOffering));
 
-    setSelectedOffering('selected');
+    setSelectedOfferingId('selected');
     await rerender({});
 
     expect(result.current.offeringToDisplay).toBe(selectedOffering);
   });
 
   it('falls back to the current offering when the selected one is missing', async () => {
-    setSelectedOffering('missing');
+    setSelectedOfferingId('missing');
     const { result } = await renderHook(useSubscriptionContext, { wrapper });
 
     await waitFor(() => expect(result.current.offeringToDisplay).toBe(currentOffering));
