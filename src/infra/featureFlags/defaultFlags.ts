@@ -1,4 +1,5 @@
-import type { AvailableFeatureFlags, RemoteConfig } from './featureFlags.types';
+import type { AvailableFeatureFlags } from './featureFlags.types';
+import type { RemoteConfig } from './remoteConfig.schema';
 
 export const defaultFeatureFlags: Record<AvailableFeatureFlags, boolean | string> = {
   'is-maintenance-mode': false,

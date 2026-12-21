@@ -2,11 +2,21 @@ import { z } from 'zod';
 
 import { versionSchema } from '@/domain/version';
 
-import type { AvailableRemoteConfig, RemoteConfig } from './featureFlags.types';
-
 const versionFlagSchema = z.object({ version: versionSchema });
 
 const offeringFlagSchema = z.object({ offering: z.string(), type: z.literal('offering') });
+
+type VersionFlagType = z.infer<typeof versionFlagSchema>;
+
+type OfferingFlagType = z.infer<typeof offeringFlagSchema>;
+
+export interface RemoteConfig {
+  'last-supported-app-version': VersionFlagType;
+  'latest-released-app-version': VersionFlagType;
+  'offering-to-display': OfferingFlagType;
+}
+
+export type AvailableRemoteConfig = keyof RemoteConfig;
 
 export const remoteConfigSchemas: {
   [Key in AvailableRemoteConfig]: z.ZodType<RemoteConfig[Key]>;
