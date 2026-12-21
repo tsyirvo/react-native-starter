@@ -42,7 +42,7 @@ const retryRequest = async ({ cacheEntry, retry }: UnauthorizedRequest) => {
   }
 };
 
-const takeRequestsToRetry = () => {
+const endRefreshAndTakeRequests = () => {
   const requests = requestsToRetry;
 
   isRefreshing = false;
@@ -71,7 +71,7 @@ export const refreshAccessTokenAndRetry = async (request: UnauthorizedRequest) =
 
     await Promise.all([saveNewAccessToken(accessToken), saveNewRefreshToken(refreshToken)]);
   } catch (error) {
-    takeRequestsToRetry();
+    endRefreshAndTakeRequests();
     Logger.error({
       error,
       message: 'Error while refreshing the access token',
@@ -81,5 +81,5 @@ export const refreshAccessTokenAndRetry = async (request: UnauthorizedRequest) =
     return;
   }
 
-  await Promise.all(takeRequestsToRetry().map(retryRequest));
+  await Promise.all(endRefreshAndTakeRequests().map(retryRequest));
 };
