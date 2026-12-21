@@ -200,6 +200,18 @@ describe('SubscriptionContextProvider', () => {
     await waitFor(() => expect(result.current.offeringToDisplay).toBe(currentOffering));
   });
 
+  it('uses the default offering when the remote selection is invalid', async () => {
+    const defaultOffering = { identifier: 'default' };
+    jest.mocked(Purchase.getOfferings).mockResolvedValue({
+      ...offerings,
+      all: { ...offerings.all, default: defaultOffering },
+    } as unknown as PurchasesOfferings);
+    jest.mocked(useFeatureFlagWithPayload).mockReturnValue([true, { type: 'offering' }]);
+    const { result } = await renderHook(useSubscriptionContext, { wrapper });
+
+    await waitFor(() => expect(result.current.offeringToDisplay).toBe(defaultOffering));
+  });
+
   it('logs a failed offering fetch and leaves the offering empty', async () => {
     const error = new Error('offerings unavailable');
     jest.mocked(Purchase.getOfferings).mockRejectedValue(error);
