@@ -9,7 +9,6 @@
         "src/shared/a11y/utils/busyState.ts",
         "src/shared/hooks/useDebouncedFunction.ts",
         "src/shared/hooks/useWhyDidYouUpdate.ts",
-        "src/shared/utils/__tests__/versions.test.ts",
         "src/shared/utils/debounce.ts"
       ],
       "linter": {

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
+import { isVersionAtLeast } from '@/domain/version';
 import { config, IS_IOS } from '@/infra/config';
 import type { VersionFlagType } from '@/infra/featureFlags';
 import { useGetRemoteConfigSync } from '@/infra/featureFlags';
@@ -10,7 +11,6 @@ import { Logger } from '@/infra/logger';
 import { useRunOnMount } from '@/shared/hooks';
 import { Button } from '@/shared/uiKit/button';
 import { Box, Stack, Text } from '@/shared/uiKit/primitives';
-import { isVersionAtLeast } from '@/shared/utils';
 
 export const AppUpdateNeeded = () => {
   const [isAppSupported, setIsAppSupported] = useState(true);

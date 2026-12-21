@@ -3,4 +3,3 @@ export * from './debounce';
 export * from './isDeepEqual';
 export * from './isPromise';
 export * from './sleep';
-export * from './versions';
