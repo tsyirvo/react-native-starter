@@ -13,7 +13,7 @@ interface UnauthorizedRequest {
 }
 
 let isRefreshing = false;
-let requestsToRetry: UnauthorizedRequest[] = [];
+let requestsToRetry = new Map<object, UnauthorizedRequest>();
 const retryingEntries = new WeakSet<object>();
 
 const clearTokens = async () => {
@@ -46,9 +46,9 @@ const takeRequestsToRetry = () => {
   const requests = requestsToRetry;
 
   isRefreshing = false;
-  requestsToRetry = [];
+  requestsToRetry = new Map();
 
-  return requests;
+  return [...requests.values()];
 };
 
 export const refreshAccessTokenAndRetry = async (request: UnauthorizedRequest) => {
@@ -58,7 +58,7 @@ export const refreshAccessTokenAndRetry = async (request: UnauthorizedRequest) =
     return;
   }
 
-  requestsToRetry.push(request);
+  requestsToRetry.set(request.cacheEntry, request);
 
   if (isRefreshing) {
     return;

@@ -1,6 +1,7 @@
 import * as SecureStore from 'expo-secure-store';
 
 import { Logger } from '$infra/logger';
+import { sleep } from '$shared/utils';
 import { act } from '$testing';
 
 import { queryClient } from '../queryClient';
@@ -101,5 +102,37 @@ describe('queryClient on a 401', () => {
 
     expect(queryClient.getQueryData(['first'])).toBe('first data');
     expect(queryClient.getQueryData(['second'])).toBe('second data');
+  });
+
+  it('retries a query once when it is unauthorized twice during one refresh', async () => {
+    const queryFn = jest
+      .fn()
+      .mockRejectedValueOnce(unauthorized())
+      .mockRejectedValueOnce(unauthorized())
+      .mockResolvedValue('latest data');
+    await runQuery(queryFn);
+    await queryClient.refetchQueries({ queryKey: ['profile'], type: 'all' });
+    await settleRefreshAndRetries();
+
+    expect(queryClient.getQueryData(['profile'])).toBe('latest data');
+    expect(queryFn).toHaveBeenCalledTimes(3);
+    expect(Logger.error).not.toHaveBeenCalled();
+  });
+
+  it('keeps the new tokens when a refetch sent before the refresh fails after it', async () => {
+    const queryFn = jest
+      .fn()
+      .mockRejectedValueOnce(unauthorized())
+      .mockImplementationOnce(async () => {
+        await sleep(3000);
+        throw unauthorized();
+      })
+      .mockResolvedValue('latest data');
+    await runQuery(queryFn);
+    void queryClient.refetchQueries({ queryKey: ['profile'], type: 'all' });
+    await settleRefreshAndRetries();
+
+    expect(queryClient.getQueryData(['profile'])).toBe('latest data');
+    await expect(getAuthorizationHeader()).resolves.toBe('Bearer newAccessToken');
   });
 });

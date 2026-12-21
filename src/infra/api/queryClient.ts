@@ -73,7 +73,12 @@ export const queryClient = new QueryClient({
       if (error.message === '401 Unauthorized') {
         void refreshAccessTokenAndRetry({
           cacheEntry: query,
-          retry: () => query.fetch(),
+          retry: () => {
+            // A fetch that is still in flight can carry the old token, and `fetch` would join it.
+            void query.cancel({ silent: true });
+
+            return query.fetch();
+          },
         });
       } else {
         Logger.error({
