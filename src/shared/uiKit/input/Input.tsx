@@ -9,8 +9,9 @@ import { Icon } from '@/shared/icons';
 import { DEFAULT_ICON_SIZE } from '@/shared/uiKit/constants';
 
 import { Row, Stack, Text } from '../primitives';
-import { InputLabel } from './components';
-import { useInputFocusState, useInputStyling } from './hooks';
+import { InputLabel } from './components/InputLabel';
+import { useInputFocusState } from './hooks/useInputFocusState';
+import { useInputStyling } from './hooks/useInputStyling';
 
 export interface InputProps extends Omit<TextInputProps, 'accessibilityLabel' | 'aria-label'> {
   error?: string;

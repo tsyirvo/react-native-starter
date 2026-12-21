@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { sleep } from '@/shared/utils';
 
-import { authKeys } from '../queries';
+import { authKeys } from '../queries/authQueries.keys';
 
 export const useGetUserSession = () => {
   // TODO(prod): Implement this logic

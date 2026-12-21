@@ -1,5 +1,5 @@
-import { messages as messagesEN } from './en';
-import { messages as messagesFR } from './fr';
+import { messages as messagesEN } from './en/messages';
+import { messages as messagesFR } from './fr/messages';
 
 export const resources = {
   en: {

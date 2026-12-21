@@ -1,4 +1,4 @@
-import type { ButtonVariant } from '../constants';
+import type { ButtonVariant } from '../constants/buttonVariants';
 
 export interface ButtonProps {
   accessibilityHint?: string;

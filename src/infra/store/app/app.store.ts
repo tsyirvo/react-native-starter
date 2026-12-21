@@ -4,7 +4,8 @@ import { syncObservable } from '@legendapp/state/sync';
 
 import { storageKeys } from '@/infra/storage';
 
-import { createPersistOptions, registerStoreReset } from '../utils';
+import { createPersistOptions } from '../utils/persistOptions';
+import { registerStoreReset } from '../utils/resetStore';
 import type { AppPreferences, AppState, AppTheme } from './app.types';
 
 const initialAppState: AppState = {

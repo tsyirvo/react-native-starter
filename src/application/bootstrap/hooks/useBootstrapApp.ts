@@ -7,7 +7,7 @@ import { config } from '@/infra/config';
 import { Logger } from '@/infra/logger';
 import { useIsBootstrappingApplication } from '@/infra/store';
 
-import { checkForOtaUpdate } from '../utils';
+import { checkForOtaUpdate } from '../utils/checkForOtaUpdate';
 
 SplashScreen.preventAutoHideAsync().catch((error: unknown) => {
   Logger.error({

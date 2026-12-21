@@ -10,7 +10,7 @@ import { resetStore } from '@/infra/store';
 import { sleep } from '@/shared/utils';
 import { act, renderHook, waitFor } from '@/testing';
 
-import { useAuthContext } from '../../../hooks';
+import { useAuthContext } from '../../../hooks/useAuthContext';
 import { AuthContextProvider } from '../AuthContextProvider';
 
 jest.mock('@/infra/analytics', () => ({

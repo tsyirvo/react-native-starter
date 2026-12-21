@@ -3,9 +3,14 @@ import { StyleSheet } from 'react-native-unistyles';
 
 import { Loader } from '../../loader';
 import { Text } from '../../primitives';
-import type { ButtonVariant } from '../constants';
+import type { ButtonVariant } from '../constants/buttonVariants';
 import type { ButtonProps } from '../types/buttonTypes';
-import { getLoaderColor, getTextColor, getTextOpacity, getTextVariant } from '../utils';
+import {
+  getLoaderColor,
+  getTextColor,
+  getTextOpacity,
+  getTextVariant,
+} from '../utils/buttonStyling.utils';
 
 interface InnerTextProps extends Pick<ButtonProps, 'isLoading'> {
   children: string;

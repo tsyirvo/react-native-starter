@@ -4,7 +4,7 @@ import { Logger } from '@/infra/logger';
 import { Button } from '@/shared/uiKit/button';
 import { Box, Text } from '@/shared/uiKit/primitives';
 
-import { useRequestPermission } from '../hooks';
+import { useRequestPermission } from '../hooks/useRequestPermission';
 
 export const Notifications = () => {
   const { t } = useTranslation();

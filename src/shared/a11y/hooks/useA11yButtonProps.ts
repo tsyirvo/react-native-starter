@@ -2,7 +2,8 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { A11yProps } from '../types';
-import { announce, busyLabel, busyRole, busyState } from '../utils';
+import { announce } from '../utils/announce';
+import { busyLabel, busyRole, busyState } from '../utils/busyState';
 
 interface A11yButtonParams {
   hint?: string;

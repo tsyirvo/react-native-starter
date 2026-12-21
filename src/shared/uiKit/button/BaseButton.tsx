@@ -14,8 +14,8 @@ import { useA11yButtonProps, useIsReduceMotionEnabled } from '@/shared/a11y';
 import { Pressable } from '@/shared/components/Pressable';
 import { HIT_SLOP } from '@/shared/uiKit/constants';
 
-import type { ButtonVariant } from './constants';
-import { buttonVariants } from './constants';
+import type { ButtonVariant } from './constants/buttonVariants';
+import { buttonVariants } from './constants/buttonVariants';
 import type { ButtonProps } from './types/buttonTypes';
 
 interface BaseButtonProps extends ButtonProps {

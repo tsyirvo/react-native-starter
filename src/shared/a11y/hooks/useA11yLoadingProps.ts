@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import type { A11yProps } from '../types';
-import { busyRole, busyState } from '../utils';
+import { busyRole, busyState } from '../utils/busyState';
 
 export const useA11yLoadingProps = (): A11yProps<'accessibilityRole' | 'accessibilityState'> => {
   const { t, i18n } = useTranslation();
