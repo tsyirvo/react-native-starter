@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
 import { AuthContextProvider, useAuthContext } from '@/application/auth';
-import { SubscriptionContextProvider, useSubscriptionContext } from '@/features/subscription';
+import { SubscriptionContextProvider, useSubscriptionContext } from '@/application/subscription';
 import { Logger } from '@/infra/logger';
 import { Purchase } from '@/infra/purchase';
 import { act, renderHook, waitFor } from '@/testing';

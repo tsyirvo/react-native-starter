@@ -8,7 +8,6 @@ import { StatusBar } from 'expo-status-bar';
 import { StrictMode } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
-import type { StackAnimationTypes } from 'react-native-screens';
 import Toast from 'react-native-toast-message';
 import { StyleSheet } from 'react-native-unistyles';
 
@@ -22,7 +21,7 @@ import {
   useIconFontIntegrityMonitoring,
   useRoutingInstrumentation,
 } from '@/application/instrumentation';
-import { SubscriptionContextProvider } from '@/features/subscription';
+import { SubscriptionContextProvider } from '@/application/subscription';
 import { useAppFocusManager } from '@/infra/api';
 import { persistOptions, queryClient } from '@/infra/api/queryClient';
 import { config } from '@/infra/config';
@@ -101,9 +100,9 @@ const RootLayout = () => {
 };
 
 const screenOptions = {
-  animation: 'fade' as StackAnimationTypes,
+  animation: 'fade',
   headerShown: false,
-};
+} as const;
 
 const styles = StyleSheet.create({
   wrapper: {

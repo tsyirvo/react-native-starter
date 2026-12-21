@@ -1,5 +1,6 @@
 import { createContext } from 'react';
-import type { PurchasesOffering } from 'react-native-purchases';
+
+import type { PurchasesOffering } from '@/infra/purchase';
 
 const SubscriptionContext = createContext<{
   isPayingUser: boolean | null;

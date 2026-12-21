@@ -109,5 +109,5 @@ to the repository root:
 - `src/shared/uiKit/input/__tests__/Input.test.tsx`: native input interactions and rendered messages.
 - `src/testing/__tests__/utils.test.tsx`: wrapper behavior and query isolation.
 - `src/application/auth/contexts/authContext/__tests__/AuthContextProvider.test.tsx`: auth orchestration.
-- `src/features/subscription/contexts/subscriptionContext/__tests__/SubscriptionContextProvider.test.tsx`: user-bound data and late results.
+- `src/application/subscription/contexts/subscriptionContext/__tests__/SubscriptionContextProvider.test.tsx`: user-bound data and late results.
 - `src/testing/integration/authSubscription.test.tsx`: cross-provider identity lifecycle.

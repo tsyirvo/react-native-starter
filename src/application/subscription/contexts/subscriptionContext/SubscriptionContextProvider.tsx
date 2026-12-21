@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { PurchasesOfferings } from 'react-native-purchases';
 
 import { useAuthContext } from '@/application/auth';
 import type { User } from '@/domain/entities';
 import { hasActiveEntitlements } from '@/domain/subscription';
 import { useGetRemoteConfig } from '@/infra/featureFlags';
 import { Logger } from '@/infra/logger';
+import type { PurchasesOfferings } from '@/infra/purchase';
 import { Purchase } from '@/infra/purchase';
 import { useRunOnMount } from '@/shared/hooks';
 

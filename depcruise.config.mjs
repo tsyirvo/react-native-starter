@@ -1,7 +1,6 @@
 const NOT_SHIPPED = ['(^|/)(?:__tests__|stories)/', '^src/testing/'];
 const INFRA_WRAPPERS =
   '^src/infra/(?:config|date|haptics|i18n|logger|monitoring|permissions|toaster)/';
-const SUBSCRIPTION_DEPARTURE = '^src/features/subscription/';
 
 /** @type {import('dependency-cruiser').IConfiguration} */
 const config = {
@@ -54,7 +53,7 @@ const config = {
       severity: 'error',
       from: {
         path: '^src/(?:features|shared)/',
-        pathNot: [SUBSCRIPTION_DEPARTURE, ...NOT_SHIPPED],
+        pathNot: NOT_SHIPPED,
       },
       to: { path: '^src/infra/', pathNot: INFRA_WRAPPERS },
     },
