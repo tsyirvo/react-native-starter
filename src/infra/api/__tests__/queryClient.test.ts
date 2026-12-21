@@ -88,4 +88,18 @@ describe('queryClient on a 401', () => {
     expect(queryClient.getQueryData(['profile'])).toBe('latest data');
     await expect(getAuthorizationHeader()).resolves.toBe('Bearer newAccessToken');
   });
+
+  it('retries every request that was unauthorized during one refresh', async () => {
+    const runs = ['first', 'second'].map((name) =>
+      runQuery(
+        jest.fn().mockRejectedValueOnce(unauthorized()).mockResolvedValue(`${name} data`),
+        name,
+      ),
+    );
+    await Promise.all(runs);
+    await settleRefreshAndRetries();
+
+    expect(queryClient.getQueryData(['first'])).toBe('first data');
+    expect(queryClient.getQueryData(['second'])).toBe('second data');
+  });
 });
