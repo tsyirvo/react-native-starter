@@ -89,8 +89,8 @@ constants and types files for their role, such as `<name>.constants.ts` and
   implementation and types together.
 - **Exports:** add an `index.ts` only at the module root, for code that other
   folders import. It exports only the public API, directly from the real files.
-  Do not add an `index.ts` that only re-exports to a subfolder such as `hooks/`
-  or `components/`. Code in a module imports the real file, not its own module
+  Do not add an `index.ts` to a subfolder, such as `hooks/` or `components/`,
+  only to re-export. Code in a module imports the real file, not its own module
   root. Contexts and modules that are sensitive to initialization order can use
   direct imports.
 - **UI kit imports:** `shared/uiKit/` has no root `index.ts`. Import each
