@@ -36,7 +36,10 @@ export const queryClient = new QueryClient({
     onError: (error, variables, _, mutation) => {
       // TODO(prod): Properly handle 401 errors based on API response
       if (error.message === '401 Unauthorized') {
-        void refreshAccessTokenAndRetry({ mutation, variables });
+        void refreshAccessTokenAndRetry({
+          cacheEntry: mutation,
+          retry: () => mutation.execute(variables),
+        });
       } else {
         Logger.error({
           error,
@@ -68,7 +71,10 @@ export const queryClient = new QueryClient({
     onError: (error, query) => {
       // TODO(prod): Properly handle 401 errors based on API response
       if (error.message === '401 Unauthorized') {
-        void refreshAccessTokenAndRetry({ query });
+        void refreshAccessTokenAndRetry({
+          cacheEntry: query,
+          retry: () => query.fetch(),
+        });
       } else {
         Logger.error({
           error,

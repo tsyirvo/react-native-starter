@@ -1,5 +1,3 @@
-import type { Mutation, Query } from '@tanstack/react-query';
-
 import { Logger } from '$infra/logger';
 
 import {
@@ -9,23 +7,14 @@ import {
   saveNewRefreshToken,
 } from '../token';
 
-interface UnauthorizedQuery {
-  query: Query<unknown, unknown, unknown>;
+interface UnauthorizedRequest {
+  cacheEntry: object;
+  retry: () => Promise<unknown>;
 }
-
-interface UnauthorizedMutation {
-  mutation: Mutation<unknown, unknown>;
-  variables: unknown;
-}
-
-type UnauthorizedRequest = UnauthorizedQuery | UnauthorizedMutation;
 
 let isRefreshing = false;
 let requestsToRetry: UnauthorizedRequest[] = [];
-const retryingRequests = new WeakSet<object>();
-
-const getCacheEntry = (request: UnauthorizedRequest) =>
-  'query' in request ? request.query : request.mutation;
+const retryingEntries = new WeakSet<object>();
 
 const clearTokens = async () => {
   try {
@@ -38,22 +27,18 @@ const clearTokens = async () => {
   }
 };
 
-const retryRequest = async (request: UnauthorizedRequest) => {
-  const cacheEntry = getCacheEntry(request);
-
-  retryingRequests.add(cacheEntry);
+const retryRequest = async ({ cacheEntry, retry }: UnauthorizedRequest) => {
+  retryingEntries.add(cacheEntry);
 
   try {
-    await ('query' in request
-      ? request.query.fetch()
-      : request.mutation.execute(request.variables));
+    await retry();
   } catch (error) {
     Logger.error({
       error,
       message: 'Error while retrying a request after a token refresh',
     });
   } finally {
-    retryingRequests.delete(cacheEntry);
+    retryingEntries.delete(cacheEntry);
   }
 };
 
@@ -67,7 +52,7 @@ const takeRequestsToRetry = () => {
 };
 
 export const refreshAccessTokenAndRetry = async (request: UnauthorizedRequest) => {
-  if (retryingRequests.has(getCacheEntry(request))) {
+  if (retryingEntries.has(request.cacheEntry)) {
     await clearTokens();
 
     return;
