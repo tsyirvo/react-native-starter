@@ -4,61 +4,59 @@ import {
   checkNotifications,
   openSettings,
   RESULTS,
-  requestNotifications,
+  requestNotifications as requestNotificationsPermission,
   request as requestPermission,
 } from 'react-native-permissions';
 
-class PermissionsClass {
-  /* ***** *****  Utils  ***** ***** */
-
-  decodeStatus(status: PermissionStatus) {
-    switch (status) {
-      case RESULTS.UNAVAILABLE:
-        return { isAvailable: false, isGranted: false, isRequestable: false };
-      case RESULTS.DENIED:
-        return { isAvailable: true, isGranted: false, isRequestable: true };
-      case RESULTS.BLOCKED:
-        // Is never returned on Android. A call to request will return it
-        return { isAvailable: true, isGranted: false, isRequestable: false };
-      case RESULTS.GRANTED:
-      case RESULTS.LIMITED:
-        return { isAvailable: true, isGranted: true, isRequestable: false };
-      default:
-        return { isAvailable: false, isGranted: false, isRequestable: false };
-    }
+const decodeStatus = (status: PermissionStatus) => {
+  switch (status) {
+    case RESULTS.UNAVAILABLE:
+      return { isAvailable: false, isGranted: false, isRequestable: false };
+    case RESULTS.DENIED:
+      return { isAvailable: true, isGranted: false, isRequestable: true };
+    case RESULTS.BLOCKED:
+      // Is never returned on Android. A call to request will return it
+      return { isAvailable: true, isGranted: false, isRequestable: false };
+    case RESULTS.GRANTED:
+    case RESULTS.LIMITED:
+      return { isAvailable: true, isGranted: true, isRequestable: false };
+    default:
+      return { isAvailable: false, isGranted: false, isRequestable: false };
   }
+};
 
-  async openSystemSettings(type?: 'application' | 'alarms' | 'notifications') {
-    await openSettings(type);
-  }
+const openSystemSettings = async (type?: 'application' | 'alarms' | 'notifications') => {
+  await openSettings(type);
+};
 
-  /* ***** *****  Permissions  ***** ***** */
+const checkStatus = async (permission: Permission) => {
+  const status = await check(permission);
 
-  async checkStatus(permission: Permission) {
-    const status = await check(permission);
+  return decodeStatus(status);
+};
 
-    return this.decodeStatus(status);
-  }
+const request = async (permission: Permission) => {
+  const requestStatus = await requestPermission(permission);
 
-  async request(permission: Permission) {
-    const requestStatus = await requestPermission(permission);
+  return decodeStatus(requestStatus);
+};
 
-    return this.decodeStatus(requestStatus);
-  }
+const checkNotificationsStatus = async () => {
+  const { status } = await checkNotifications();
 
-  /* ***** *****  Notifications  ***** ***** */
+  return decodeStatus(status);
+};
 
-  async checkNotificationsStatus() {
-    const { status } = await checkNotifications();
+const requestNotifications = async () => {
+  const { status } = await requestNotificationsPermission(['alert', 'badge', 'sound']);
 
-    return this.decodeStatus(status);
-  }
+  return decodeStatus(status);
+};
 
-  async requestNotifications() {
-    const { status } = await requestNotifications(['alert', 'badge', 'sound']);
-
-    return this.decodeStatus(status);
-  }
-}
-
-export const Permissions = new PermissionsClass();
+export const Permissions = {
+  checkNotificationsStatus,
+  checkStatus,
+  openSystemSettings,
+  request,
+  requestNotifications,
+};

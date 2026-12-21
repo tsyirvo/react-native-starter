@@ -182,7 +182,6 @@
         "src/infra/monitoring/errorMonitoring.ts",
         "src/infra/monitoring/observeMonitoring.ts",
         "src/infra/monitoring/performanceMonitoring.ts",
-        "src/infra/permissions/permissions.ts",
         "src/infra/toaster/toaster.ts"
       ],
       "linter": {
