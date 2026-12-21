@@ -38,7 +38,15 @@ export const useBootstrapApp = () => {
         return;
       }
 
-      bootstrapApp();
+      try {
+        bootstrapApp();
+      } catch (error) {
+        Logger.error({
+          error,
+          message: 'Failed to set up the app SDKs',
+        });
+      }
+
       await checkForOtaUpdate();
 
       // TODO(prod): add necessary bootstrap logic here
@@ -46,7 +54,7 @@ export const useBootstrapApp = () => {
     })().catch((error: unknown) => {
       Logger.error({
         error,
-        message: 'Failed to bootstrap app SDKs or check for OTA update',
+        message: 'Failed to check for OTA update',
       });
     });
   }, []);
