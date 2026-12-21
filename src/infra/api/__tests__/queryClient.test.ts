@@ -1,11 +1,14 @@
+import type { QueryClient } from '@tanstack/react-query';
 import * as SecureStore from 'expo-secure-store';
 
 import { Logger } from '$infra/logger';
 import { sleep } from '$shared/utils';
 import { act } from '$testing';
 
-import { queryClient } from '../queryClient';
+import { createQueryClient } from '../queryClient';
 import { getAuthorizationHeader } from '../token';
+
+let queryClient: QueryClient;
 
 const unauthorized = () => new Error('401 Unauthorized');
 
@@ -24,6 +27,7 @@ const runMutation = (mutationFn: () => Promise<string>) =>
 describe('queryClient on a 401', () => {
   beforeEach(() => {
     jest.useFakeTimers();
+    queryClient = createQueryClient();
     jest.mocked(SecureStore.setItemAsync).mockResolvedValue(undefined);
     jest.mocked(SecureStore.getItemAsync).mockResolvedValue(null);
     jest.mocked(SecureStore.deleteItemAsync).mockResolvedValue(undefined);

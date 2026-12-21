@@ -19,73 +19,79 @@ export const persistOptions: Omit<PersistQueryClientOptions, 'queryClient'> = {
   persister: asyncStoragePersister,
 };
 
-export const queryClient = new QueryClient({
-  defaultOptions: {
-    mutations: {
-      retry: false,
+export const createQueryClient = () => {
+  const client = new QueryClient({
+    defaultOptions: {
+      mutations: {
+        retry: false,
+      },
+      queries: {
+        gcTime: GC_TIME, // 24 hours
+        refetchOnWindowFocus: false,
+        retry: false,
+        staleTime: STALE_TIME, // 5 minutes
+      },
     },
-    queries: {
-      gcTime: GC_TIME, // 24 hours
-      refetchOnWindowFocus: false,
-      retry: false,
-      staleTime: STALE_TIME, // 5 minutes
-    },
-  },
-  mutationCache: new MutationCache({
-    // biome-ignore lint/complexity/useMaxParams: TanStack Query sets the signature of `onError`.
-    onError: (error, variables, _, mutation) => {
-      // TODO(prod): Properly handle 401 errors based on API response
-      if (error.message === '401 Unauthorized') {
-        void refreshAccessTokenAndRetry({
-          cacheEntry: mutation,
-          retry: () => mutation.execute(variables),
-        });
-      } else {
-        Logger.error({
-          error,
-          message: 'Error while performing a mutation',
-        });
-      }
-    },
-    // biome-ignore lint/complexity/useMaxParams: TanStack Query sets the signature of `onSuccess`.
-    onSuccess: (_data, _variables, _context, mutation) => {
-      const queriesToInvalidate = mutation.meta?.invalidates;
-
-      if (queriesToInvalidate?.length) {
-        queryClient
-          .invalidateQueries({
-            predicate: (query) =>
-              // invalidate all matching tags at once or nothing if no meta is not provided
-              queriesToInvalidate.some((queryKey) => matchQuery({ queryKey }, query)),
-          })
-          .catch((error: unknown) => {
-            Logger.error({
-              error,
-              message: 'Error while invalidating queries after a mutation',
-            });
+    mutationCache: new MutationCache({
+      // biome-ignore lint/complexity/useMaxParams: TanStack Query sets the signature of `onError`.
+      onError: (error, variables, _, mutation) => {
+        // TODO(prod): Properly handle 401 errors based on API response
+        if (error.message === '401 Unauthorized') {
+          void refreshAccessTokenAndRetry({
+            cacheEntry: mutation,
+            retry: () => mutation.execute(variables),
           });
-      }
-    },
-  }),
-  queryCache: new QueryCache({
-    onError: (error, query) => {
-      // TODO(prod): Properly handle 401 errors based on API response
-      if (error.message === '401 Unauthorized') {
-        void refreshAccessTokenAndRetry({
-          cacheEntry: query,
-          retry: () => {
-            // A fetch in flight can carry the old token. `fetch` joins that fetch and sends no new request.
-            void query.cancel({ silent: true });
+        } else {
+          Logger.error({
+            error,
+            message: 'Error while performing a mutation',
+          });
+        }
+      },
+      // biome-ignore lint/complexity/useMaxParams: TanStack Query sets the signature of `onSuccess`.
+      onSuccess: (_data, _variables, _context, mutation) => {
+        const queriesToInvalidate = mutation.meta?.invalidates;
 
-            return query.fetch();
-          },
-        });
-      } else {
-        Logger.error({
-          error,
-          message: 'Error while performing a query',
-        });
-      }
-    },
-  }),
-});
+        if (queriesToInvalidate?.length) {
+          client
+            .invalidateQueries({
+              predicate: (query) =>
+                // invalidate all matching tags at once or nothing if no meta is not provided
+                queriesToInvalidate.some((queryKey) => matchQuery({ queryKey }, query)),
+            })
+            .catch((error: unknown) => {
+              Logger.error({
+                error,
+                message: 'Error while invalidating queries after a mutation',
+              });
+            });
+        }
+      },
+    }),
+    queryCache: new QueryCache({
+      onError: (error, query) => {
+        // TODO(prod): Properly handle 401 errors based on API response
+        if (error.message === '401 Unauthorized') {
+          void refreshAccessTokenAndRetry({
+            cacheEntry: query,
+            retry: () => {
+              // A fetch in flight can carry the old token. `fetch` joins that fetch and sends no new request.
+              void query.cancel({ silent: true });
+
+              return query.fetch();
+            },
+          });
+        } else {
+          Logger.error({
+            error,
+            message: 'Error while performing a query',
+          });
+        }
+      },
+    }),
+  });
+
+  return client;
+};
+
+export const queryClient = createQueryClient();
