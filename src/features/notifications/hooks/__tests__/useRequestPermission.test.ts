@@ -1,14 +1,14 @@
 import { PERMISSIONS } from 'react-native-permissions';
 
-import { Permissions } from '$infra/permissions';
-import { Toaster } from '$infra/toaster';
-import { renderHook } from '$testing';
+import { Permissions } from '@/infra/permissions';
+import { Toaster } from '@/infra/toaster';
+import { renderHook } from '@/testing';
 
 import { useRequestPermission } from '../useRequestPermission';
 
 jest.mock('i18next', () => ({ t: (key: string) => key }));
-jest.mock('$infra/logger', () => ({ Logger: { dev: jest.fn() } }));
-jest.mock('$infra/permissions', () => ({
+jest.mock('@/infra/logger', () => ({ Logger: { dev: jest.fn() } }));
+jest.mock('@/infra/permissions', () => ({
   Permissions: {
     checkNotificationsStatus: jest.fn(),
     checkStatus: jest.fn(),
@@ -16,7 +16,7 @@ jest.mock('$infra/permissions', () => ({
     requestNotifications: jest.fn(),
   },
 }));
-jest.mock('$infra/toaster', () => ({ Toaster: { show: jest.fn() } }));
+jest.mock('@/infra/toaster', () => ({ Toaster: { show: jest.fn() } }));
 
 const granted = { isAvailable: true, isGranted: true, isRequestable: false };
 const requestable = {

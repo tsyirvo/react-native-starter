@@ -1,4 +1,4 @@
-import { act, renderHook } from '$testing';
+import { act, renderHook } from '@/testing';
 
 import { usePress } from '../usePress';
 

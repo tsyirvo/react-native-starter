@@ -1,6 +1,6 @@
-import { Header, Informations, Version } from '$features/home';
-import { Screen, ScreenScrollView } from '$shared/components';
-import { Stack } from '$shared/uiKit/primitives';
+import { Header, Informations, Version } from '@/features/home';
+import { Screen, ScreenScrollView } from '@/shared/components';
+import { Stack } from '@/shared/uiKit/primitives';
 
 const HomeTabScreen = () => (
   <Screen>

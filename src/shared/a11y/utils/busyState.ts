@@ -1,6 +1,6 @@
 import type { AccessibilityRole, AccessibilityState } from 'react-native';
 
-import { IS_IOS } from '$infra/config';
+import { IS_IOS } from '@/infra/config';
 
 // VoiceOver announces neither the progressbar role nor the busy state.
 // On iOS, these functions remove them and put the busy state in the label.

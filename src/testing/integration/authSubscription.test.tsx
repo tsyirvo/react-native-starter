@@ -1,22 +1,22 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
-import { AuthContextProvider, useAuthContext } from '$application/auth';
-import { SubscriptionContextProvider, useSubscriptionContext } from '$features/subscription';
-import { Logger } from '$infra/logger';
-import { Purchase } from '$infra/purchase';
-import { act, renderHook, waitFor } from '$testing';
+import { AuthContextProvider, useAuthContext } from '@/application/auth';
+import { SubscriptionContextProvider, useSubscriptionContext } from '@/features/subscription';
+import { Logger } from '@/infra/logger';
+import { Purchase } from '@/infra/purchase';
+import { act, renderHook, waitFor } from '@/testing';
 
-jest.mock('$infra/analytics', () => ({
+jest.mock('@/infra/analytics', () => ({
   Analytics: { reset: jest.fn(), setUser: jest.fn() },
 }));
-jest.mock('$infra/monitoring', () => ({
+jest.mock('@/infra/monitoring', () => ({
   ErrorMonitoring: { clearUser: jest.fn(), setUser: jest.fn() },
 }));
-jest.mock('$infra/featureFlags', () => ({
+jest.mock('@/infra/featureFlags', () => ({
   useGetRemoteConfigSync: () => ({ getFlagPayloadSync: () => undefined }),
 }));
-jest.mock('$infra/purchase', () => ({
+jest.mock('@/infra/purchase', () => ({
   Purchase: {
     clearUser: jest.fn(),
     customerListener: jest.fn(),
@@ -25,13 +25,13 @@ jest.mock('$infra/purchase', () => ({
     setUser: jest.fn(),
   },
 }));
-jest.mock('$infra/api/token', () => ({
+jest.mock('@/infra/api/token', () => ({
   clearAccessAndRefreshTokens: jest.fn().mockResolvedValue(undefined),
 }));
-jest.mock('$infra/store', () => ({
+jest.mock('@/infra/store', () => ({
   resetStore: jest.fn(),
 }));
-jest.mock('$shared/utils', () => ({
+jest.mock('@/shared/utils', () => ({
   sleep: jest.fn().mockResolvedValue(undefined),
 }));
 

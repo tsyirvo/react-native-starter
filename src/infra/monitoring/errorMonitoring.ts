@@ -5,9 +5,9 @@ import Constants from 'expo-constants';
 import * as Device from 'expo-device';
 import * as Updates from 'expo-updates';
 
-import type { User } from '$domain/entities';
-import { config } from '$infra/config';
-import type { Primitives } from '$types';
+import type { User } from '@/domain/entities';
+import { config } from '@/infra/config';
+import type { Primitives } from '@/types';
 
 import { isTestDevice } from '../../../modules/test-lab';
 
@@ -28,7 +28,7 @@ class ErrorMonitoringClass {
 
     if (!config.sentryDsn) {
       if (__DEV__) {
-        // biome-ignore lint/suspicious/noConsole: `$infra/logger` imports this module, so using `Logger.dev` here would create a circular import.
+        // biome-ignore lint/suspicious/noConsole: `@/infra/logger` imports this module, so using `Logger.dev` here would create a circular import.
         console.log('Failed to initialize Sentry - No DSN found');
       }
 

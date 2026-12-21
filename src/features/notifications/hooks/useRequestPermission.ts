@@ -1,9 +1,9 @@
 import { t } from 'i18next';
 import type { Permission } from 'react-native-permissions';
 
-import { Logger } from '$infra/logger';
-import { Permissions } from '$infra/permissions';
-import { Toaster } from '$infra/toaster';
+import { Logger } from '@/infra/logger';
+import { Permissions } from '@/infra/permissions';
+import { Toaster } from '@/infra/toaster';
 
 export const useRequestPermission = () => {
   const permissionGrantedToast = () => {

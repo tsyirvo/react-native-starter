@@ -6,11 +6,11 @@ import RevenueCat, {
   type PurchasesPackage,
 } from 'react-native-purchases';
 
-import { ErrorMonitoring } from '$infra/monitoring';
+import { ErrorMonitoring } from '@/infra/monitoring';
 
 import { Purchase } from '../purchase';
 
-jest.mock('$infra/monitoring', () => ({
+jest.mock('@/infra/monitoring', () => ({
   ErrorMonitoring: { exception: jest.fn() },
 }));
 

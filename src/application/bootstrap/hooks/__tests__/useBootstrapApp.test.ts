@@ -1,20 +1,20 @@
 import * as SplashScreen from 'expo-splash-screen';
 
-import { useGetSessionState } from '$application/auth';
-import { bootstrapApp } from '$infra/bootstrap';
-import { config } from '$infra/config';
-import { Logger } from '$infra/logger';
-import { useIsBootstrappingApplication } from '$infra/store';
-import { act, renderHook, waitFor } from '$testing';
+import { useGetSessionState } from '@/application/auth';
+import { bootstrapApp } from '@/infra/bootstrap';
+import { config } from '@/infra/config';
+import { Logger } from '@/infra/logger';
+import { useIsBootstrappingApplication } from '@/infra/store';
+import { act, renderHook, waitFor } from '@/testing';
 
 import { checkForOtaUpdate } from '../../utils';
 import { useBootstrapApp } from '../useBootstrapApp';
 
-jest.mock('$infra/bootstrap', () => ({ bootstrapApp: jest.fn() }));
-jest.mock('$infra/store', () => ({
+jest.mock('@/infra/bootstrap', () => ({ bootstrapApp: jest.fn() }));
+jest.mock('@/infra/store', () => ({
   useIsBootstrappingApplication: jest.fn(),
 }));
-jest.mock('$application/auth', () => ({ useGetSessionState: jest.fn() }));
+jest.mock('@/application/auth', () => ({ useGetSessionState: jest.fn() }));
 jest.mock('../../utils', () => ({ checkForOtaUpdate: jest.fn() }));
 
 describe('useBootstrapApp', () => {

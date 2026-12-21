@@ -4,7 +4,7 @@
 
 Read `package.json` and `bun.lock` for installed RNTL/Jest versions, then inspect
 `src/testing/index.ts`, `src/testing/utils.tsx`, setup and helper tests. Import
-helpers from `$testing`; verify available providers, options and return types
+helpers from `@/testing`; verify available providers, options and return types
 instead of assuming a fixed wrapper contract.
 
 Consult [RNTL documentation](https://callstack.github.io/react-native-testing-library/)

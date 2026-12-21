@@ -4,11 +4,11 @@ import { Keyboard, TouchableWithoutFeedback } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { Assets } from '$assets';
-import { LoginForm, useSignIn } from '$features/loginForm';
-import { Screen } from '$shared/components';
-import { Image } from '$shared/uiKit/image';
-import { Box, Stack, Text } from '$shared/uiKit/primitives';
+import { Assets } from '@/assets';
+import { LoginForm, useSignIn } from '@/features/loginForm';
+import { Screen } from '@/shared/components';
+import { Image } from '@/shared/uiKit/image';
+import { Box, Stack, Text } from '@/shared/uiKit/primitives';
 
 const Login = () => {
   const { t } = useTranslation();

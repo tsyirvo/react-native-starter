@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { addFontIntegrityListener } from 'react-native-nano-icons';
 
-import { Logger } from '$infra/logger';
+import { Logger } from '@/infra/logger';
 
 /*
  * Icons render blank when the installed icon font does not match the bundled

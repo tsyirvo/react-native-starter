@@ -1,12 +1,12 @@
-import { Logger } from '$infra/logger';
-import { setIsBootstrappingApplication } from '$infra/store';
-import { renderHook } from '$testing';
+import { Logger } from '@/infra/logger';
+import { setIsBootstrappingApplication } from '@/infra/store';
+import { renderHook } from '@/testing';
 
 import { useGetSessionState } from '../useGetSessionState';
 import { useGetUserSession } from '../useGetUserSession';
 
 jest.mock('../useGetUserSession', () => ({ useGetUserSession: jest.fn() }));
-jest.mock('$infra/store', () => ({
+jest.mock('@/infra/store', () => ({
   setIsBootstrappingApplication: jest.fn(),
 }));
 

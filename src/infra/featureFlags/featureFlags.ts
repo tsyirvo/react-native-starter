@@ -1,4 +1,4 @@
-import { productTrackingClient } from '$infra/productTracking';
+import { productTrackingClient } from '@/infra/productTracking';
 
 class FeatureFlagsClass {
   reloadFlags() {

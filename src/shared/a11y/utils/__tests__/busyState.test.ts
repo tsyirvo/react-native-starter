@@ -2,7 +2,7 @@ import { busyLabel, busyRole, busyState } from '../busyState';
 
 const mockPlatform = { isIOS: true };
 
-jest.mock('$infra/config', () => ({
+jest.mock('@/infra/config', () => ({
   get IS_IOS() {
     return mockPlatform.isIOS;
   },

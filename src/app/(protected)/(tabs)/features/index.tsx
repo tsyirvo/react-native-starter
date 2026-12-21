@@ -6,11 +6,11 @@ import { StyleSheet } from 'react-native-unistyles';
 import {
   StoreUpdateAvailableBanner,
   useIsNewStoreVersionAvailable,
-} from '$application/appAvailability';
-import { Notifications } from '$features/notifications';
-import { Screen, ScreenScrollView } from '$shared/components';
-import { Button } from '$shared/uiKit/button';
-import { Box, Stack, Text } from '$shared/uiKit/primitives';
+} from '@/application/appAvailability';
+import { Notifications } from '@/features/notifications';
+import { Screen, ScreenScrollView } from '@/shared/components';
+import { Button } from '@/shared/uiKit/button';
+import { Box, Stack, Text } from '@/shared/uiKit/primitives';
 
 const FeaturesScreen = () => {
   const { t } = useTranslation();

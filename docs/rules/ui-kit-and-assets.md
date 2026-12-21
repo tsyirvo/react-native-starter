@@ -4,7 +4,7 @@ Repo rule: it extends [mobile components](mobile-components.md) and [mobile arch
 
 ## UI kit
 
-- `src/shared/uiKit/` has no root `index.ts`. Import each group from its entry: `$shared/uiKit/primitives` or `$shared/uiKit/button`. A root barrel loads the dependencies of every component into each Jest test, such as `expo-router` and `expo-image`.
+- `src/shared/uiKit/` has no root `index.ts`. Import each group from its entry: `@/shared/uiKit/primitives` or `@/shared/uiKit/button`. A root barrel loads the dependencies of every component into each Jest test, such as `expo-router` and `expo-image`.
 - Keep a module-root barrel in `infra/`, `application/`, `features/` and `domain/`. Tests mock those roots with `jest.mock`, and a deep import skips the mock.
 - `src/shared/uiKit/input/` is a reference for a leaf component with its hooks, tests and stories.
 
@@ -16,14 +16,14 @@ Repo rule: it extends [mobile components](mobile-components.md) and [mobile arch
 
 ## Assets
 
-- Register each image and media file in the `Assets` entry point, `$assets`, in `src/assets/index.ts`. A component never imports an asset file.
+- Register each image and media file in the `Assets` entry point, `@/assets`, in `src/assets/index.ts`. A component never imports an asset file.
 - Each getter uses a lazy `require`. Do not destructure the `Assets` tree at module scope, and keep unused entries out of it.
 - Mirror the `components`, `screens` and `shared` layout of the app in `src/assets/`.
 - Icons in `src/shared/icons/` are not assets. Render them with `Icon`.
 
 ## Accessibility module
 
-`$shared/a11y` owns screen reader behavior.
+`@/shared/a11y` owns screen reader behavior.
 
 - Build the accessibility props of a control with the module's prop hooks, or add a hook beside them. VoiceOver and TalkBack differ: VoiceOver ignores the progressbar role and the busy state. Keep platform workarounds in the module's utils, not in components.
 - Put translated accessibility strings under the `a11y` key.
@@ -33,5 +33,5 @@ Repo rule: it extends [mobile components](mobile-components.md) and [mobile arch
 
 ## Enforcement
 
-- Biome `noRestrictedImports` in `biome.jsonc` rejects the `$shared/uiKit` root import, `AccessibilityInfo` and Reanimated's `useReducedMotion` outside `$shared/a11y`.
+- Biome `noRestrictedImports` in `biome.jsonc` rejects the `@/shared/uiKit` root import, `AccessibilityInfo` and Reanimated's `useReducedMotion` outside `@/shared/a11y`.
 - The rest is review only.

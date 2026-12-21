@@ -1,18 +1,18 @@
 import * as Network from 'expo-network';
 
-import { ErrorMonitoring } from '$infra/monitoring';
-import { Toaster } from '$infra/toaster';
-import { sleep } from '$shared/utils';
-import { renderHook, waitFor } from '$testing';
+import { ErrorMonitoring } from '@/infra/monitoring';
+import { Toaster } from '@/infra/toaster';
+import { sleep } from '@/shared/utils';
+import { renderHook, waitFor } from '@/testing';
 
 import { useCheckNetworkStateOnMount } from '../useCheckNetworkStateOnMount';
 
 jest.mock('expo-network', () => ({ getNetworkStateAsync: jest.fn() }));
-jest.mock('$infra/monitoring', () => ({
+jest.mock('@/infra/monitoring', () => ({
   ErrorMonitoring: { breadcrumbs: jest.fn() },
 }));
-jest.mock('$infra/toaster', () => ({ Toaster: { show: jest.fn() } }));
-jest.mock('$shared/utils', () => ({ sleep: jest.fn() }));
+jest.mock('@/infra/toaster', () => ({ Toaster: { show: jest.fn() } }));
+jest.mock('@/shared/utils', () => ({ sleep: jest.fn() }));
 
 const mockNetworkState = (isInternetReachable: boolean) => {
   jest.mocked(Network.getNetworkStateAsync).mockResolvedValue({

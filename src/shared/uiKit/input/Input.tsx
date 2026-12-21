@@ -3,10 +3,10 @@ import type { TextInputInstance, TextInputProps } from 'react-native';
 import { TextInput, View } from 'react-native';
 import { StyleSheet, useUnistyles } from 'react-native-unistyles';
 
-import { useA11yTextInputProps } from '$shared/a11y';
-import type { IconName } from '$shared/icons';
-import { Icon } from '$shared/icons';
-import { DEFAULT_ICON_SIZE } from '$shared/uiKit/constants';
+import { useA11yTextInputProps } from '@/shared/a11y';
+import type { IconName } from '@/shared/icons';
+import { Icon } from '@/shared/icons';
+import { DEFAULT_ICON_SIZE } from '@/shared/uiKit/constants';
 
 import { Row, Stack, Text } from '../primitives';
 import { InputLabel } from './components';

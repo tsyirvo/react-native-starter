@@ -1,5 +1,5 @@
-import type { ThemeColors } from '$shared/theme';
-import { COMPACT_ICON_SIZE, DEFAULT_ICON_SIZE } from '$shared/uiKit/constants';
+import type { ThemeColors } from '@/shared/theme';
+import { COMPACT_ICON_SIZE, DEFAULT_ICON_SIZE } from '@/shared/uiKit/constants';
 
 import type { ButtonVariant } from '../constants';
 

@@ -1,8 +1,8 @@
 import * as Updates from 'expo-updates';
 
-import { config } from '$infra/config';
-import { Logger } from '$infra/logger';
-import { sleep } from '$shared/utils';
+import { config } from '@/infra/config';
+import { Logger } from '@/infra/logger';
+import { sleep } from '@/shared/utils';
 
 const ONE_SECOND = 1000;
 

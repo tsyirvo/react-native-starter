@@ -12,25 +12,25 @@ import type { StackAnimationTypes } from 'react-native-screens';
 import Toast from 'react-native-toast-message';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { AppUpdateNeeded, MaintenanceMode } from '$application/appAvailability';
-import { AuthContextProvider, getAuthGuards, useAuthContext } from '$application/auth';
-import { Splashscreen } from '$application/bootstrap';
+import { AppUpdateNeeded, MaintenanceMode } from '@/application/appAvailability';
+import { AuthContextProvider, getAuthGuards, useAuthContext } from '@/application/auth';
+import { Splashscreen } from '@/application/bootstrap';
 import {
   useAppScreenTracking,
   useAppStateTracking,
   useCheckNetworkStateOnMount,
   useIconFontIntegrityMonitoring,
   useRoutingInstrumentation,
-} from '$application/instrumentation';
-import { SubscriptionContextProvider } from '$features/subscription';
-import { useAppFocusManager } from '$infra/api';
-import { persistOptions, queryClient } from '$infra/api/queryClient';
-import { config } from '$infra/config';
-import { ErrorMonitoring, ObserveMonitoring } from '$infra/monitoring';
-import { ProductTrackingProvider } from '$infra/productTracking';
-import { useIsBootstrappingApplication } from '$infra/store';
-import { toastConfig } from '$infra/toaster';
-import { FullscreenErrorBoundary, NavigationThemeProvider } from '$shared/components';
+} from '@/application/instrumentation';
+import { SubscriptionContextProvider } from '@/features/subscription';
+import { useAppFocusManager } from '@/infra/api';
+import { persistOptions, queryClient } from '@/infra/api/queryClient';
+import { config } from '@/infra/config';
+import { ErrorMonitoring, ObserveMonitoring } from '@/infra/monitoring';
+import { ProductTrackingProvider } from '@/infra/productTracking';
+import { useIsBootstrappingApplication } from '@/infra/store';
+import { toastConfig } from '@/infra/toaster';
+import { FullscreenErrorBoundary, NavigationThemeProvider } from '@/shared/components';
 
 ObserveMonitoring.init();
 ErrorMonitoring.init();

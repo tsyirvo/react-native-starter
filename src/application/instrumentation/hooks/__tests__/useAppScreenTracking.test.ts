@@ -1,12 +1,12 @@
 import { usePathname } from 'expo-router';
 
-import { Analytics } from '$infra/analytics';
-import { renderHook } from '$testing';
+import { Analytics } from '@/infra/analytics';
+import { renderHook } from '@/testing';
 
 import { useAppScreenTracking } from '../useAppScreenTracking';
 
 jest.mock('expo-router', () => ({ usePathname: jest.fn() }));
-jest.mock('$infra/analytics', () => ({
+jest.mock('@/infra/analytics', () => ({
   Analytics: { trackEvent: jest.fn() },
 }));
 

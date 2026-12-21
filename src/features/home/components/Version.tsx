@@ -1,8 +1,8 @@
 import * as Updates from 'expo-updates';
 import { useTranslation } from 'react-i18next';
 
-import { config } from '$infra/config';
-import { Stack, Text } from '$shared/uiKit/primitives';
+import { config } from '@/infra/config';
+import { Stack, Text } from '@/shared/uiKit/primitives';
 
 export const Version = () => {
   const { t } = useTranslation();

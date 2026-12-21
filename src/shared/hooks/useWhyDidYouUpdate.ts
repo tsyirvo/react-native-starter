@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-import { Logger } from '$infra/logger';
-import { isDeepEqual } from '$shared/utils';
+import { Logger } from '@/infra/logger';
+import { isDeepEqual } from '@/shared/utils';
 
 interface Props {
   onChangeFound?: (data: {

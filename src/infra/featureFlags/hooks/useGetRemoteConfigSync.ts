@@ -1,4 +1,4 @@
-import { productTrackingClient } from '$infra/productTracking';
+import { productTrackingClient } from '@/infra/productTracking';
 
 import { defaultRemoteConfig } from '../defaultFlags';
 import type { AvailableRemoteConfig } from '../featureFlags.types';

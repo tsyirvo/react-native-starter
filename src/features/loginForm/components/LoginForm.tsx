@@ -5,11 +5,11 @@ import { useTranslation } from 'react-i18next';
 import type { TextInputInstance } from 'react-native';
 import { View } from 'react-native';
 
-import type { UserLogin } from '$domain/entities';
-import { Logger } from '$infra/logger';
-import { Button } from '$shared/uiKit/button';
-import { Input } from '$shared/uiKit/input';
-import { Stack } from '$shared/uiKit/primitives';
+import type { UserLogin } from '@/domain/entities';
+import { Logger } from '@/infra/logger';
+import { Button } from '@/shared/uiKit/button';
+import { Input } from '@/shared/uiKit/input';
+import { Stack } from '@/shared/uiKit/primitives';
 
 import type { LoginFormData } from '../utils';
 import { loginFormSchema } from '../utils';

@@ -1,9 +1,9 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
-import { useAuthContext } from '$application/auth';
-import type { UserLogin } from '$domain/entities';
-import { Toaster } from '$infra/toaster';
+import { useAuthContext } from '@/application/auth';
+import type { UserLogin } from '@/domain/entities';
+import { Toaster } from '@/infra/toaster';
 
 export const useSignIn = () => {
   const router = useRouter();

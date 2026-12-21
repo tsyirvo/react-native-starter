@@ -1,12 +1,12 @@
 import { useNavigationContainerRef } from 'expo-router';
 
-import { routingInstrumentation } from '$infra/monitoring';
-import { renderHook } from '$testing';
+import { routingInstrumentation } from '@/infra/monitoring';
+import { renderHook } from '@/testing';
 
 import { useRoutingInstrumentation } from '../useRoutingInstrumentation';
 
 jest.mock('expo-router', () => ({ useNavigationContainerRef: jest.fn() }));
-jest.mock('$infra/monitoring', () => ({
+jest.mock('@/infra/monitoring', () => ({
   routingInstrumentation: { registerNavigationContainer: jest.fn() },
 }));
 

@@ -1,6 +1,6 @@
 import { composeStories } from '@storybook/react';
 
-import { act, render, screen, userEvent } from '$testing';
+import { act, render, screen, userEvent } from '@/testing';
 
 import * as ButtonsWithIcon from '../stories/ButtonWithIcon.stories';
 

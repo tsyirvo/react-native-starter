@@ -1,4 +1,4 @@
-import { renderHook } from '$testing';
+import { renderHook } from '@/testing';
 
 import { useA11yTextInputProps } from '../useA11yTextInputProps';
 

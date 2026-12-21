@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react';
 import { ScrollView } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { IS_ANDROID } from '$infra/config';
+import { IS_ANDROID } from '@/infra/config';
 
 type ScreenScrollViewProps = Omit<
   ComponentProps<typeof ScrollView>,

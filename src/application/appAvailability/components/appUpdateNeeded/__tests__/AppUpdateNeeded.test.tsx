@@ -1,13 +1,13 @@
 import { Linking } from 'react-native';
 
-import * as Config from '$infra/config';
-import { useGetRemoteConfigSync } from '$infra/featureFlags';
-import { Logger } from '$infra/logger';
-import { render, screen, userEvent, waitFor } from '$testing';
+import * as Config from '@/infra/config';
+import { useGetRemoteConfigSync } from '@/infra/featureFlags';
+import { Logger } from '@/infra/logger';
+import { render, screen, userEvent, waitFor } from '@/testing';
 
 import { AppUpdateNeeded } from '../AppUpdateNeeded';
 
-jest.mock('$infra/featureFlags', () => ({ useGetRemoteConfigSync: jest.fn() }));
+jest.mock('@/infra/featureFlags', () => ({ useGetRemoteConfigSync: jest.fn() }));
 
 const getFlagPayloadSync = jest.fn();
 

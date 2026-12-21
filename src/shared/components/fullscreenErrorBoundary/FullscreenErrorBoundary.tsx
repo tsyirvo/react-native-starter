@@ -2,9 +2,9 @@ import * as Updates from 'expo-updates';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ErrorMonitoring } from '$infra/monitoring';
-import { Button } from '$shared/uiKit/button';
-import { Box, Stack, Text } from '$shared/uiKit/primitives';
+import { ErrorMonitoring } from '@/infra/monitoring';
+import { Button } from '@/shared/uiKit/button';
+import { Box, Stack, Text } from '@/shared/uiKit/primitives';
 
 export const FullscreenErrorBoundary = () => {
   const { t } = useTranslation();

@@ -1,14 +1,14 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import type { User, UserLogin } from '$domain/entities';
-import { Analytics } from '$infra/analytics';
-import { clearAccessAndRefreshTokens } from '$infra/api/token';
-import { Logger } from '$infra/logger';
-import { ErrorMonitoring } from '$infra/monitoring';
-import { Purchase } from '$infra/purchase';
-import { resetStore } from '$infra/store';
-import { sleep } from '$shared/utils';
+import type { User, UserLogin } from '@/domain/entities';
+import { Analytics } from '@/infra/analytics';
+import { clearAccessAndRefreshTokens } from '@/infra/api/token';
+import { Logger } from '@/infra/logger';
+import { ErrorMonitoring } from '@/infra/monitoring';
+import { Purchase } from '@/infra/purchase';
+import { resetStore } from '@/infra/store';
+import { sleep } from '@/shared/utils';
 
 import type { SignInOutcome } from './AuthContext';
 import AuthContext from './AuthContext';

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
-import { Logger } from '$infra/logger';
-import { setIsBootstrappingApplication } from '$infra/store';
+import { Logger } from '@/infra/logger';
+import { setIsBootstrappingApplication } from '@/infra/store';
 
 import { useGetUserSession } from './useGetUserSession';
 

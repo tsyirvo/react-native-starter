@@ -1,5 +1,5 @@
-import type { User } from '$domain/entities';
-import { productTrackingClient, registerDeviceProperties } from '$infra/productTracking';
+import type { User } from '@/domain/entities';
+import { productTrackingClient, registerDeviceProperties } from '@/infra/productTracking';
 
 import type { AnalyticsType } from './analytics.types';
 

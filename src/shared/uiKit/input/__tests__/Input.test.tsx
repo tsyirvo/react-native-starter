@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { render, screen, userEvent } from '$testing';
+import { render, screen, userEvent } from '@/testing';
 
 import { Input } from '../Input';
 

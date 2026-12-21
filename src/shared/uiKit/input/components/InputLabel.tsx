@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { Row, Text } from '$shared/uiKit/primitives';
+import { Row, Text } from '@/shared/uiKit/primitives';
 
 interface InputLabelProps {
   isOptional?: boolean;

@@ -1,9 +1,9 @@
 import type { PostHogOptions } from 'posthog-react-native';
 import PostHog from 'posthog-react-native';
 
-import { config } from '$infra/config';
-import { defaultFeatureFlags } from '$infra/featureFlags/defaultFlags';
-import { CustomProductTrackingStorage } from '$infra/storage';
+import { config } from '@/infra/config';
+import { defaultFeatureFlags } from '@/infra/featureFlags/defaultFlags';
+import { CustomProductTrackingStorage } from '@/infra/storage';
 
 import { isTestDevice } from '../../../modules/test-lab';
 

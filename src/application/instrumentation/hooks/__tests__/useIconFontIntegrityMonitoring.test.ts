@@ -1,8 +1,8 @@
 import type { FontIntegrityIssue, FontIntegrityStatus } from 'react-native-nano-icons';
 import { addFontIntegrityListener } from 'react-native-nano-icons';
 
-import { Logger } from '$infra/logger';
-import { renderHook } from '$testing';
+import { Logger } from '@/infra/logger';
+import { renderHook } from '@/testing';
 
 import { useIconFontIntegrityMonitoring } from '../useIconFontIntegrityMonitoring';
 

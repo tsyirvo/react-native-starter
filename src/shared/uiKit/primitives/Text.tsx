@@ -3,7 +3,7 @@ import { Text as RNText } from 'react-native';
 import type { UnistylesVariants } from 'react-native-unistyles';
 import { StyleSheet } from 'react-native-unistyles';
 
-import type { ThemeColors } from '$shared/theme';
+import type { ThemeColors } from '@/shared/theme';
 
 /* ***** *****  Types  ***** ***** */
 

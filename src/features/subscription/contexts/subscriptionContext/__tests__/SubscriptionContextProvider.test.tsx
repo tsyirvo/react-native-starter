@@ -1,21 +1,21 @@
 import type { ReactNode } from 'react';
 import type { CustomerInfo, PurchasesOfferings } from 'react-native-purchases';
 
-import { useAuthContext } from '$application/auth';
-import { useGetRemoteConfigSync } from '$infra/featureFlags';
-import { Logger } from '$infra/logger';
-import { Purchase } from '$infra/purchase';
-import { act, renderHook, waitFor } from '$testing';
+import { useAuthContext } from '@/application/auth';
+import { useGetRemoteConfigSync } from '@/infra/featureFlags';
+import { Logger } from '@/infra/logger';
+import { Purchase } from '@/infra/purchase';
+import { act, renderHook, waitFor } from '@/testing';
 
 import { useSubscriptionContext } from '../../../hooks';
 import { SubscriptionContextProvider } from '../SubscriptionContextProvider';
 
-jest.mock('$application/auth', () => ({
+jest.mock('@/application/auth', () => ({
   useAuthContext: jest.fn(),
 }));
-jest.mock('$infra/featureFlags', () => ({ useGetRemoteConfigSync: jest.fn() }));
-jest.mock('$infra/logger', () => ({ Logger: { error: jest.fn() } }));
-jest.mock('$infra/purchase', () => ({
+jest.mock('@/infra/featureFlags', () => ({ useGetRemoteConfigSync: jest.fn() }));
+jest.mock('@/infra/logger', () => ({ Logger: { error: jest.fn() } }));
+jest.mock('@/infra/purchase', () => ({
   Purchase: {
     customerListener: jest.fn(),
     getOfferings: jest.fn(),

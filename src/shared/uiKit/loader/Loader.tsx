@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { useUnistyles } from 'react-native-unistyles';
 
-import { useA11yLoadingProps } from '$shared/a11y';
-import type { ThemeColors } from '$shared/theme';
+import { useA11yLoadingProps } from '@/shared/a11y';
+import type { ThemeColors } from '@/shared/theme';
 
 interface LoaderProps {
   color?: ThemeColors;
