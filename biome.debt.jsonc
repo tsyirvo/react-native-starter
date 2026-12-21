@@ -96,7 +96,6 @@
       "includes": [
         "src/app/_layout.tsx",
         "src/application/instrumentation/hooks/useAppScreenTracking.ts",
-        "src/infra/featureFlags/hooks/useGetRemoteConfigSync.ts",
         "src/shared/hooks/usePress.ts",
         "src/shared/uiKit/button/BaseButton.tsx",
         "src/shared/utils/isPromise.ts"

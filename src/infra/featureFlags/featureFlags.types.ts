@@ -2,12 +2,12 @@ export type AvailableFeatureFlags = 'is-maintenance-mode';
 
 export type BooleanFeatureFlags = Extract<AvailableFeatureFlags, 'is-maintenance-mode'>;
 
-export interface OfferingFlagType {
+interface OfferingFlagType {
   offering: string;
   type: 'offering';
 }
 
-export interface VersionFlagType {
+interface VersionFlagType {
   type: 'version';
   version: string;
 }
