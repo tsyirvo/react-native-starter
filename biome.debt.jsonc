@@ -5,8 +5,6 @@
     {
       "includes": [
         "scripts/skills.ts",
-        "src/infra/api/queryClient.ts",
-        "src/infra/api/utils/requestFailureQueue.ts",
         "src/infra/purchase/__tests__/purchase.test.ts",
         "src/shared/a11y/utils/busyState.ts",
         "src/shared/hooks/useDebouncedFunction.ts",

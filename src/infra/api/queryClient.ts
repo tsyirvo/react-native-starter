@@ -32,17 +32,11 @@ export const queryClient = new QueryClient({
     },
   },
   mutationCache: new MutationCache({
+    // biome-ignore lint/complexity/useMaxParams: TanStack Query sets the signature of `onError`.
     onError: (error, variables, _, mutation) => {
       // TODO(prod): Properly handle 401 errors based on API response
       if (error.message === '401 Unauthorized') {
-        refreshAccessTokenAndRetry(undefined, mutation, variables).catch(
-          (refreshError: unknown) => {
-            Logger.error({
-              error: refreshError,
-              message: 'Error while refreshing the access token',
-            });
-          },
-        );
+        void refreshAccessTokenAndRetry({ mutation, variables });
       } else {
         Logger.error({
           error,
@@ -50,6 +44,7 @@ export const queryClient = new QueryClient({
         });
       }
     },
+    // biome-ignore lint/complexity/useMaxParams: TanStack Query sets the signature of `onSuccess`.
     onSuccess: (_data, _variables, _context, mutation) => {
       const queriesToInvalidate = mutation.meta?.invalidates;
 
@@ -73,12 +68,7 @@ export const queryClient = new QueryClient({
     onError: (error, query) => {
       // TODO(prod): Properly handle 401 errors based on API response
       if (error.message === '401 Unauthorized') {
-        refreshAccessTokenAndRetry(query).catch((refreshError: unknown) => {
-          Logger.error({
-            error: refreshError,
-            message: 'Error while refreshing the access token',
-          });
-        });
+        void refreshAccessTokenAndRetry({ query });
       } else {
         Logger.error({
           error,
