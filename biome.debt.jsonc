@@ -5,7 +5,6 @@
     {
       "includes": [
         "scripts/skills.ts",
-        "src/infra/purchase/__tests__/purchase.test.ts",
         "src/shared/a11y/utils/busyState.ts",
         "src/shared/hooks/useDebouncedFunction.ts",
         "src/shared/hooks/useWhyDidYouUpdate.ts",
@@ -173,16 +172,6 @@
         "rules": {
           "nursery": {
             "useReactNamingConvention": "warn"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/infra/purchase/__tests__/purchase.test.ts"],
-      "linter": {
-        "rules": {
-          "style": {
-            "useImportType": "warn"
           }
         }
       }

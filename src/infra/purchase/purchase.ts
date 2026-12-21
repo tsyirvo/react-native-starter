@@ -1,12 +1,22 @@
 import type { CustomerInfo, LOG_LEVEL, PurchasesPackage } from 'react-native-purchases';
-import RevenueCat, { LOG_LEVEL as PURCHASES_LOG_LEVEL } from 'react-native-purchases';
+import RevenueCat, {
+  PURCHASES_ERROR_CODE,
+  LOG_LEVEL as PURCHASES_LOG_LEVEL,
+} from 'react-native-purchases';
 
 import type { User } from '@/domain/entities';
 import { hasActiveEntitlements } from '@/domain/subscription';
 import { config, IS_IOS } from '@/infra/config';
 import { ErrorMonitoring } from '@/infra/monitoring';
 
+import type { PurchaseOutcome } from './purchase.types';
+
 const API_KEY = IS_IOS ? config.revenueCatAppleApiKey : config.revenueCatAndroidApiKey;
+
+const isPurchaseCancelled = (error: unknown) =>
+  error instanceof Error &&
+  'code' in error &&
+  error.code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR;
 
 class PurchaseClass {
   /* ***** *****  Setup  ***** ***** */
@@ -67,11 +77,19 @@ class PurchaseClass {
     await RevenueCat.syncPurchasesForResult();
   }
 
-  async makePurchase(purchasedPackage: PurchasesPackage) {
+  async makePurchase(purchasedPackage: PurchasesPackage): Promise<PurchaseOutcome> {
     try {
       await RevenueCat.purchasePackage(purchasedPackage);
+
+      return 'purchased';
     } catch (error) {
+      if (isPurchaseCancelled(error)) {
+        return 'cancelled';
+      }
+
       ErrorMonitoring.exception(error);
+
+      return 'failed';
     }
   }
 
