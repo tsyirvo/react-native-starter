@@ -1,6 +1,7 @@
 const NOT_SHIPPED = ['(^|/)(?:__tests__|stories)/', '^src/testing/'];
 const INFRA_WRAPPERS =
   '^src/infra/(?:config|date|haptics|i18n|logger|monitoring|permissions|toaster)/';
+const SUBSCRIPTION_DEPARTURE = '^src/features/subscription/';
 
 /** @type {import('dependency-cruiser').IConfiguration} */
 const config = {
@@ -53,8 +54,7 @@ const config = {
       severity: 'error',
       from: {
         path: '^src/(?:features|shared)/',
-        // The subscription feature is a departure from this rule: see docs/rules/README.md.
-        pathNot: ['^src/features/subscription/', ...NOT_SHIPPED],
+        pathNot: [SUBSCRIPTION_DEPARTURE, ...NOT_SHIPPED],
       },
       to: { path: '^src/infra/', pathNot: INFRA_WRAPPERS },
     },
