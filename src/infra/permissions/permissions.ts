@@ -15,7 +15,7 @@ const decodeStatus = (status: PermissionStatus) => {
     case RESULTS.DENIED:
       return { isAvailable: true, isGranted: false, isRequestable: true };
     case RESULTS.BLOCKED:
-      // Is never returned on Android. A call to request will return it
+      // On Android, `check` never returns this status. Use `request` to get it.
       return { isAvailable: true, isGranted: false, isRequestable: false };
     case RESULTS.GRANTED:
     case RESULTS.LIMITED:
