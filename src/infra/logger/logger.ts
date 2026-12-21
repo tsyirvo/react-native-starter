@@ -41,13 +41,7 @@ const networkError = ({ description, requestData, userMessage }: NetworkErrorTyp
   showToast(userMessage);
 };
 
-const reportError = ({
-  error,
-  message,
-  userMessage,
-  level = 'error',
-  transactionName,
-}: ErrorType) => {
+const logError = ({ error, message, userMessage, level = 'error', transactionName }: ErrorType) => {
   ErrorMonitoring.scope((scope) => {
     scope.setLevel(level);
     scope.setContext('error', { error });
@@ -70,7 +64,7 @@ const reportError = ({
 
 export const Logger = {
   dev,
-  error: reportError,
+  error: logError,
   networkError,
   showToast,
 };
