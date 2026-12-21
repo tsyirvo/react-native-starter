@@ -2,8 +2,6 @@ import * as Sentry from '@sentry/react-native';
 
 import { Logger } from '../logger';
 
-jest.unmock('$infra/logger');
-
 describe('Logger.error', () => {
   const setContext = jest.fn();
 
