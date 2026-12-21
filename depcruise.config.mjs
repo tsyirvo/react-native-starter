@@ -47,7 +47,7 @@ const config = {
       to: { path: '^src/app/' },
     },
     {
-      name: 'only-infra-wrappers',
+      name: 'features-and-shared-infra-wrappers-only',
       comment:
         'Features and shared code import only the infra wrappers. A feature reaches this adapter through application/. Shared code gets the value as a prop or a parameter.',
       severity: 'error',
