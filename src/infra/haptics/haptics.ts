@@ -39,6 +39,8 @@ export const triggerHapticFeedback = (type: HapticFeedbackType = 'medium') => {
 
   if (type === 'selection') {
     void Haptics.selectionAsync();
+
+    return;
   }
 
   void Haptics.impactAsync(mapHapticFeedbackTypeToHapticsType[type]);
