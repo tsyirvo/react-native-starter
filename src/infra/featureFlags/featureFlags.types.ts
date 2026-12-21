@@ -8,7 +8,6 @@ interface OfferingFlagType {
 }
 
 interface VersionFlagType {
-  type: 'version';
   version: string;
 }
 

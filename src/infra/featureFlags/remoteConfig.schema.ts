@@ -4,7 +4,7 @@ import { versionSchema } from '@/domain/version';
 
 import type { AvailableRemoteConfig, RemoteConfig } from './featureFlags.types';
 
-const versionFlagSchema = z.object({ type: z.literal('version'), version: versionSchema });
+const versionFlagSchema = z.object({ version: versionSchema });
 
 const offeringFlagSchema = z.object({ offering: z.string(), type: z.literal('offering') });
 
