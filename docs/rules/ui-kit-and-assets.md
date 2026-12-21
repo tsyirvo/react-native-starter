@@ -6,7 +6,7 @@ Repo rule: it extends [mobile components](mobile-components.md) and [mobile arch
 
 - `src/shared/uiKit/` has no root `index.ts`. Import each group from its entry: `@/shared/uiKit/primitives` or `@/shared/uiKit/button`. A root barrel loads the dependencies of every component into each Jest test, such as `expo-router` and `expo-image`.
 - Keep a module-root barrel in `infra/`, `application/`, `features/` and `domain/`. Tests mock those roots with `jest.mock`, and a deep import skips the mock.
-- Do not add an `index.ts` below a module root or a UI kit group when it only re-exports. The root exports from the real files, and code inside the module imports the real file, as `src/features/loginForm/index.ts` does. When a file has an export that must stay internal, use a named export in the root.
+- Do not add an `index.ts` below a module root or a UI kit group when it only re-exports. The root exports from the real files, and code inside the module imports the real file, as `src/features/loginForm/index.ts` does. When a file has an export that must stay internal, list the public names in the root with `export { name } from` instead of `export *`.
 - `src/shared/uiKit/input/` is a reference for a leaf component with its hooks, tests and stories.
 
 ## Safe areas
