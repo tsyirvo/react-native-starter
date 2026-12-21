@@ -94,7 +94,17 @@ describe('queryClient on a 401', () => {
     await expect(getAuthorizationHeader()).resolves.toBe('Bearer newAccessToken');
   });
 
-  it('retries every request that was unauthorized during one refresh', async () => {
+  it('refreshes once and retries every request that was unauthorized at the same time', async () => {
+    const saveToken = jest.mocked(SecureStore.setItemAsync);
+    await runQuery(
+      jest.fn().mockRejectedValueOnce(unauthorized()).mockResolvedValue('single data'),
+      'single',
+    );
+    await settleRefreshAndRetries();
+    const writesPerRefresh = saveToken.mock.calls.length;
+    expect(writesPerRefresh).toBeGreaterThan(0);
+    saveToken.mockClear();
+
     const runs = ['first', 'second'].map((name) =>
       runQuery(
         jest.fn().mockRejectedValueOnce(unauthorized()).mockResolvedValue(`${name} data`),
@@ -106,6 +116,7 @@ describe('queryClient on a 401', () => {
 
     expect(queryClient.getQueryData(['first'])).toBe('first data');
     expect(queryClient.getQueryData(['second'])).toBe('second data');
+    expect(saveToken).toHaveBeenCalledTimes(writesPerRefresh);
   });
 
   it('retries a query once when it is unauthorized twice during one refresh', async () => {
