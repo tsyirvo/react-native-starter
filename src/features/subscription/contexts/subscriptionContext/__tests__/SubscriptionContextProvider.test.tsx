@@ -1,8 +1,8 @@
+import { useFeatureFlagWithPayload } from 'posthog-react-native';
 import type { ReactNode } from 'react';
 import type { CustomerInfo, PurchasesOfferings } from 'react-native-purchases';
 
 import { useAuthContext } from '@/application/auth';
-import { useGetRemoteConfigSync } from '@/infra/featureFlags';
 import { Logger } from '@/infra/logger';
 import { Purchase } from '@/infra/purchase';
 import { act, renderHook, waitFor } from '@/testing';
@@ -13,7 +13,6 @@ import { SubscriptionContextProvider } from '../SubscriptionContextProvider';
 jest.mock('@/application/auth', () => ({
   useAuthContext: jest.fn(),
 }));
-jest.mock('@/infra/featureFlags', () => ({ useGetRemoteConfigSync: jest.fn() }));
 jest.mock('@/infra/logger', () => ({ Logger: { error: jest.fn() } }));
 jest.mock('@/infra/purchase', () => ({
   Purchase: {
@@ -25,7 +24,6 @@ jest.mock('@/infra/purchase', () => ({
 }));
 
 const user = { email: 'demo@example.com', id: '1' };
-const getFlagPayloadSync = jest.fn();
 const currentOffering = { identifier: 'current' };
 const selectedOffering = { identifier: 'selected' };
 const offerings = {
@@ -35,6 +33,10 @@ const offerings = {
 const wrapper = ({ children }: { children: ReactNode }) => (
   <SubscriptionContextProvider>{children}</SubscriptionContextProvider>
 );
+
+const setSelectedOffering = (offering: string) => {
+  jest.mocked(useFeatureFlagWithPayload).mockReturnValue([true, { offering, type: 'offering' }]);
+};
 
 const setAuthUser = (authUser: typeof user | null, isPurchaseUserReady = authUser !== null) => {
   jest.mocked(useAuthContext).mockReturnValue({
@@ -51,8 +53,7 @@ describe('SubscriptionContextProvider', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     setAuthUser(null);
-    getFlagPayloadSync.mockReturnValue(undefined);
-    jest.mocked(useGetRemoteConfigSync).mockReturnValue({ getFlagPayloadSync });
+    jest.mocked(useFeatureFlagWithPayload).mockReturnValue([undefined, undefined]);
     jest.mocked(Purchase.customerListener).mockReturnValue(unsubscribe);
     jest.mocked(Purchase.getOfferings).mockResolvedValue(offerings);
     jest.mocked(Purchase.setUser).mockResolvedValue(undefined);
@@ -174,20 +175,24 @@ describe('SubscriptionContextProvider', () => {
   });
 
   it('uses the remotely selected offering when available', async () => {
-    getFlagPayloadSync.mockReturnValue({
-      offering: 'selected',
-      type: 'offering',
-    });
+    setSelectedOffering('selected');
     const { result } = await renderHook(useSubscriptionContext, { wrapper });
 
     await waitFor(() => expect(result.current.offeringToDisplay).toBe(selectedOffering));
   });
 
+  it('changes the offering when the remote selection arrives after the offerings', async () => {
+    const { rerender, result } = await renderHook(useSubscriptionContext, { wrapper });
+    await waitFor(() => expect(result.current.offeringToDisplay).toBe(currentOffering));
+
+    setSelectedOffering('selected');
+    await rerender({});
+
+    expect(result.current.offeringToDisplay).toBe(selectedOffering);
+  });
+
   it('falls back to the current offering when the selected one is missing', async () => {
-    getFlagPayloadSync.mockReturnValue({
-      offering: 'missing',
-      type: 'offering',
-    });
+    setSelectedOffering('missing');
     const { result } = await renderHook(useSubscriptionContext, { wrapper });
 
     await waitFor(() => expect(result.current.offeringToDisplay).toBe(currentOffering));

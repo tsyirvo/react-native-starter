@@ -122,7 +122,6 @@
     {
       "includes": [
         "scripts/verify.ts",
-        "src/features/subscription/contexts/subscriptionContext/SubscriptionContextProvider.tsx",
         "src/infra/featureFlags/hooks/useGetBooleanFeatureFlag.ts"
       ],
       "linter": {
