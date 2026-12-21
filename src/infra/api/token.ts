@@ -1,10 +1,6 @@
 import * as SecureStore from 'expo-secure-store';
 
-import { sleep } from '$shared/utils';
-
 type SecureStoreKeys = 'jwtToken' | 'refreshToken';
-
-const ONE_SECOND = 1000;
 
 /* ***** *****  Secure store  ***** ***** */
 
@@ -91,8 +87,6 @@ export const getAuthorizationHeader = async () => {
 // TODO(prod): Add actual refresh logic
 export const refreshToken = async () => {
   getCachedRefreshToken();
-
-  await sleep(ONE_SECOND);
 
   const accessToken = 'newAccessToken';
   const newRefreshToken = 'newRefreshToken';
