@@ -23,12 +23,14 @@ it.
 
 ## Import rules
 
-- `domain` does not import React, Expo, `infra` or `shared`.
-- `infra` can import types and pure rules from `domain`.
+- `domain` imports only `domain` and Zod.
+- `infra` can import types and pure rules from `domain`. It does not import
+  `application`, `features` or `shared`.
 - `shared` does not import `application` or `features`.
 - `features` can use `application` workflows. `application` does not import
   `features`.
 - Routes in `app/` combine `features`, `application` and `shared`.
+  No other folder imports from `app/`.
 - `application` can call `infra` adapters directly.
 - `features` and `shared` can import the infra wrappers that hold no app state
   and no backend: the logger, toaster, haptics, dates, i18n, monitoring,
