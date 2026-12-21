@@ -16,7 +16,7 @@ const OUTCOME_TOASTS = {
     type: 'success',
   },
   granted: { textKey: 'featuresScreen.notificationsPermission.success', type: 'success' },
-  refused: { textKey: 'appConfig.permissions.notGranted', type: 'error' },
+  notGranted: { textKey: 'appConfig.permissions.notGranted', type: 'error' },
   unavailable: { textKey: 'appConfig.permissions.notAvailable', type: 'error' },
 } as const;
 
@@ -35,10 +35,10 @@ const checkThenRequest = async ({
   if (isRequestable) {
     const { isGranted } = await request();
 
-    return isGranted ? 'granted' : 'refused';
+    return isGranted ? 'granted' : 'notGranted';
   }
 
-  return isAlreadyGranted ? 'alreadyGranted' : 'refused';
+  return isAlreadyGranted ? 'alreadyGranted' : 'notGranted';
 };
 
 const showOutcome = (outcome: PermissionOutcome) => {
