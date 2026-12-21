@@ -1,3 +1,3 @@
 export * from './detectLocaleToUse';
-export { detectLanguageToUse } from './languageDetector';
+export { resolveAppLocale } from './languageDetector';
 export * from './languageSwitcher';

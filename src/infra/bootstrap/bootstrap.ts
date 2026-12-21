@@ -1,6 +1,6 @@
 import { Analytics } from '$infra/analytics';
 
-import { detectLanguageToUse } from '../i18n';
+import { resolveAppLocale } from '../i18n';
 import { Purchase } from '../purchase';
 
 const initAnalytics = (locale: string) => {
@@ -9,7 +9,7 @@ const initAnalytics = (locale: string) => {
 
 export const bootstrapApp = () => {
   // Misc
-  const localeToUse = detectLanguageToUse();
+  const localeToUse = resolveAppLocale();
 
   // All other core services
   initAnalytics(localeToUse);

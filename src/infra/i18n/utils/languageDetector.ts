@@ -11,7 +11,7 @@ export const setSavedAppLocale = (locale: string) => {
   AppStorage.set(storageKeys.appStorage.locale, locale);
 };
 
-export const detectLanguageToUse = () => {
+export const resolveAppLocale = () => {
   const currentlySelectedLocale = getSavedAppLocale();
 
   if (currentlySelectedLocale) {
@@ -26,7 +26,7 @@ export const detectLanguageToUse = () => {
 };
 
 const detectAndConfigureLocaleToUse = () => {
-  const localeToUse = detectLanguageToUse();
+  const localeToUse = resolveAppLocale();
 
   initDateLocale(localeToUse);
   setSavedAppLocale(localeToUse);
