@@ -3,8 +3,6 @@ import { Toaster } from '$infra/toaster';
 
 import type { ErrorType, NetworkErrorType, UserMessageType } from './logger.types';
 
-/* ***** *****  UI  ***** ***** */
-
 const showToast = (userMessage?: UserMessageType) => {
   if (userMessage?.title && userMessage?.message) {
     Toaster.show({
@@ -14,8 +12,6 @@ const showToast = (userMessage?: UserMessageType) => {
     });
   }
 };
-
-/* ***** *****  Logging  ***** ***** */
 
 const dev = (...data: unknown[]) => {
   if (__DEV__) {
