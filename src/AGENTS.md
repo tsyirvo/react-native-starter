@@ -4,7 +4,7 @@ Applies to `src/`, with the root `AGENTS.md`, routes included. Read [architectur
 
 ## Layers
 
-`$` maps to `src/`: write `$infra/logger`, `$shared/uiKit/primitives`. Use relative imports inside one module. Biome has no boundary block for the layers yet, so a review checks the imports: see the departures in `docs/rules/README.md`.
+`$` maps to `src/`: write `$infra/logger`, `$shared/uiKit/primitives`. Use relative imports inside one module. dependency-cruiser checks the layer imports, with the rules in `depcruise.config.mjs`. `bun run check` runs it.
 
 Biome `noRestrictedImports` in `biome.jsonc` enforces these imports:
 
