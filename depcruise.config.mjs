@@ -59,7 +59,7 @@ const config = {
       to: { path: '^src/infra/', pathNot: INFRA_WRAPPERS },
     },
     {
-      name: 'feature-only-through-index',
+      name: 'feature-not-to-feature-internals',
       comment:
         'A feature imports another feature only through its index.ts. Export the code there, or move it to application/ or shared/.',
       severity: 'error',
