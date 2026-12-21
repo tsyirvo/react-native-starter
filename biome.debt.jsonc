@@ -195,7 +195,6 @@
       "includes": [
         "src/infra/analytics/analytics.ts",
         "src/infra/featureFlags/featureFlags.ts",
-        "src/infra/logger/logger.ts",
         "src/infra/monitoring/errorMonitoring.ts",
         "src/infra/monitoring/observeMonitoring.ts",
         "src/infra/monitoring/performanceMonitoring.ts",
