@@ -35,7 +35,6 @@ projects and for some client work.
 
 - TypeScript, with [Biome](https://biomejs.dev/) for lint and format
 - Unit and component tests with Jest and React Native Testing Library
-- End-to-end tests with [Maestro](https://maestro.dev/)
 - An on-device [Storybook](https://storybook.js.org/)
 - SVG icons compiled into a typed icon font
 - Git hooks that check code and scan for secrets before each commit
@@ -83,7 +82,7 @@ folder conventions.
 | [Architecture](docs/guides/architecture.md)       | Know where code goes and which imports are permitted    |
 | [Environments](docs/guides/environments.md)       | Manage secrets and app variants, or start cloud builds  |
 | [UI](docs/guides/ui.md)                           | Use styles, icons, images, translations and Storybook   |
-| [Testing](docs/guides/testing.md)                 | Write and run unit, component and E2E tests             |
+| [Testing](docs/guides/testing.md)                 | Write and run unit and component tests                  |
 | [Code quality](docs/guides/code-quality.md)       | Run lint, format and type checks, and use the git hooks |
 | [Continuous integration](docs/guides/ci.md)       | Know what each GitHub Actions workflow does             |
 | [Releasing](docs/guides/releasing.md)             | Release a store version or send an OTA update           |

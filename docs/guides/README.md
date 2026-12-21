@@ -9,7 +9,7 @@ Start with [Getting started](getting-started.md).
 | [Architecture](architecture.md)       | Layers, import rules, auth and purchases, folder conventions      |
 | [Environments](environments.md)       | Doppler, app variants, configuration validation, EAS cloud builds |
 | [UI](ui.md)                           | Styles, icons, images, translations, Storybook                    |
-| [Testing](testing.md)                 | Jest, React Native Testing Library, coverage, Maestro E2E         |
+| [Testing](testing.md)                 | Jest, React Native Testing Library, coverage                      |
 | [Code quality](code-quality.md)       | Biome, TypeScript, git hooks, Gitleaks, dependency age            |
 | [Continuous integration](ci.md)       | GitHub Actions workflows, secrets, development builds             |
 | [Releasing](releasing.md)             | Versions, changelog, store submissions, OTA updates               |

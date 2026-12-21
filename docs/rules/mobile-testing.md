@@ -46,7 +46,7 @@ For code that depends on the signed-in user, test a delayed identity change, an 
 ## Beyond Jest
 
 - A Jest test with mocks proves the JavaScript behavior. It does not prove a native SDK, the other platform or a release build. Report the native checks you could not run.
-- A run on a simulator with agent-device is evidence for one device and one build. It is not a regression test. Keep durable flows in Maestro or Jest.
+- A run on a simulator with agent-device is evidence for one device and one build. It is not a regression test. Keep durable flows in Jest.
 
 ## Enforcement
 

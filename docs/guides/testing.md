@@ -1,8 +1,7 @@
 # Testing
 
 The starter has unit and component tests with [Jest](https://jestjs.io/) and
-[React Native Testing Library](https://callstack.github.io/react-native-testing-library/),
-and end-to-end (E2E) tests with [Maestro](https://maestro.dev/).
+[React Native Testing Library](https://callstack.github.io/react-native-testing-library/).
 
 ## Unit and component tests
 
@@ -71,19 +70,3 @@ from the base. To transform more ESM packages, pass them to
 Coverage includes the app code in `src/` and the scripts in `scripts/`. It
 does not include type declarations, tests, test helpers, stories or
 `*.types.ts` files. Root and native configuration files are also not included.
-
-## End-to-end tests
-
-The Maestro flows are in `e2e/`. They run on iOS and Android.
-
-1. [Install Maestro](https://docs.maestro.dev/getting-started/installing-maestro).
-2. Build the development app and install it on a simulator or emulator. Read
-   [Getting started](getting-started.md#run-the-app).
-3. Start the packager with `bun run dev`.
-4. Run the flows:
-
-   ```sh
-   bun run test:e2e
-   ```
-
-The E2E command uses the Doppler `dev` config, so Doppler must be set up.

@@ -25,7 +25,6 @@ Repo rule: it extends [mobile testing](mobile-testing.md) with the commands, hel
 ## Skills and device checks
 
 - Load the `project-native-testing` skill for a component or hook test. Its anti-pattern reference lists the tests to reject, with examples.
-- `bun run test:e2e` runs the Maestro flow. It needs Maestro, Doppler secrets and a running development build.
 - To check a change in the live app, load the `project-device-automation` skill, and `dogfood` for exploratory QA. Report each check that you could not run.
 
 ## Enforcement
