@@ -1,16 +1,14 @@
 import { useFeatureFlagWithPayload } from 'posthog-react-native';
 
 import { defaultRemoteConfig } from '../defaultFlags';
-import type { AvailableRemoteConfig } from '../featureFlags.types';
+import type { AvailableRemoteConfig, RemoteConfig } from '../featureFlags.types';
+import { remoteConfigSchemas } from '../remoteConfig.schema';
 
-export function useGetRemoteConfig(flagKey: AvailableRemoteConfig) {
-  const flag = useFeatureFlagWithPayload(flagKey);
+export const useGetRemoteConfig = <Key extends AvailableRemoteConfig>(
+  flagKey: Key,
+): RemoteConfig[Key] => {
+  const [, payload] = useFeatureFlagWithPayload(flagKey);
+  const { data } = remoteConfigSchemas[flagKey].safeParse(payload);
 
-  if (flag[FLAG_VALUE_INDEX] !== undefined) {
-    return flag[FLAG_VALUE_INDEX];
-  }
-
-  return defaultRemoteConfig[flagKey];
-}
-
-const FLAG_VALUE_INDEX = 1;
+  return data ?? defaultRemoteConfig[flagKey];
+};

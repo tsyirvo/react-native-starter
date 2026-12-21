@@ -1,10 +1,5 @@
 export type AvailableFeatureFlags = 'is-maintenance-mode';
 
-export type AvailableRemoteConfig =
-  | 'last-supported-app-version'
-  | 'latest-released-app-version'
-  | 'offering-to-display';
-
 export type BooleanFeatureFlags = Extract<AvailableFeatureFlags, 'is-maintenance-mode'>;
 
 export interface OfferingFlagType {
@@ -16,3 +11,11 @@ export interface VersionFlagType {
   type: 'version';
   version: string;
 }
+
+export interface RemoteConfig {
+  'last-supported-app-version': VersionFlagType;
+  'latest-released-app-version': VersionFlagType;
+  'offering-to-display': OfferingFlagType;
+}
+
+export type AvailableRemoteConfig = keyof RemoteConfig;
