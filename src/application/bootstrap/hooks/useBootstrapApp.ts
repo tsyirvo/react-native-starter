@@ -31,7 +31,7 @@ export const useBootstrapApp = () => {
   useGetSessionState();
 
   const onLayoutRootView = useCallback(() => {
-    (async () => {
+    void (async () => {
       if (config.isStorybookEnabled) {
         setIsBootstrappingInfra(false);
 
@@ -51,12 +51,7 @@ export const useBootstrapApp = () => {
 
       // TODO(prod): add necessary bootstrap logic here
       setIsBootstrappingInfra(false);
-    })().catch((error: unknown) => {
-      Logger.error({
-        error,
-        message: 'Failed to check for OTA update',
-      });
-    });
+    })();
   }, []);
 
   useEffect(() => {
