@@ -2,7 +2,7 @@ import * as React from 'react';
 import type { MMKV } from 'react-native-mmkv';
 import { createMMKV } from 'react-native-mmkv';
 
-import { act, renderHook, waitFor } from '$testing';
+import { act, renderHook, waitFor } from '@/testing';
 
 const mockStorages = new Map<string, MMKV>();
 
@@ -25,7 +25,7 @@ jest.mock('react-native-mmkv', () => {
 });
 
 // Loaded after the shared map exists: the storage module creates MMKV instances.
-const { storageKeys } = jest.requireActual<typeof import('$infra/storage')>('$infra/storage');
+const { storageKeys } = jest.requireActual<typeof import('@/infra/storage')>('@/infra/storage');
 const { appPreferences, id } = storageKeys.storeStorage;
 
 const getStorage = () => createMMKV({ id });

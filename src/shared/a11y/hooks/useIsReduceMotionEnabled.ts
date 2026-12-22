@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 import { useReducedMotion as useIsReduceMotionEnabledAtLaunch } from 'react-native-reanimated';
 
-import { Logger } from '$infra/logger';
+import { Logger } from '@/infra/logger';
 
 export const useIsReduceMotionEnabled = () => {
   const isEnabledAtLaunch = useIsReduceMotionEnabledAtLaunch();

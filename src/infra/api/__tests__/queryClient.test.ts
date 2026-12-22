@@ -1,9 +1,9 @@
 import type { QueryClient } from '@tanstack/react-query';
 import * as SecureStore from 'expo-secure-store';
 
-import { Logger } from '$infra/logger';
-import { sleep } from '$shared/utils';
-import { act } from '$testing';
+import { Logger } from '@/infra/logger';
+import { sleep } from '@/shared/utils';
+import { act } from '@/testing';
 
 import { createQueryClient } from '../queryClient';
 import { getAuthorizationHeader } from '../token';

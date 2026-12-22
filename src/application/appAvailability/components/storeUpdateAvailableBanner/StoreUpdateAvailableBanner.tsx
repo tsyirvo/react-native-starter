@@ -2,10 +2,10 @@ import { useTranslation } from 'react-i18next';
 import { Linking } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { config, IS_IOS } from '$infra/config';
-import { Logger } from '$infra/logger';
-import { Button } from '$shared/uiKit/button';
-import { Stack, Text } from '$shared/uiKit/primitives';
+import { config, IS_IOS } from '@/infra/config';
+import { Logger } from '@/infra/logger';
+import { Button } from '@/shared/uiKit/button';
+import { Stack, Text } from '@/shared/uiKit/primitives';
 
 export const StoreUpdateAvailableBanner = () => {
   const { t } = useTranslation();

@@ -4,7 +4,7 @@ import type { ImageSourcePropType } from 'react-native';
 import { Platform } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { useHeaderTintColor } from '$shared/hooks';
+import { useHeaderTintColor } from '@/shared/hooks';
 
 type ToolbarButtonProps = ComponentProps<typeof Stack.Toolbar.Button>;
 type ToolbarProps = ComponentProps<typeof Stack.Toolbar>;

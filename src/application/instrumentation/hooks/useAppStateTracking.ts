@@ -1,5 +1,5 @@
-import { Analytics } from '$infra/analytics';
-import { useAppState } from '$shared/hooks';
+import { Analytics } from '@/infra/analytics';
+import { useAppState } from '@/shared/hooks';
 
 export const useAppStateTracking = () => {
   useAppState({

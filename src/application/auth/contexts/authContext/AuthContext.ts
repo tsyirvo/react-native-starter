@@ -1,6 +1,6 @@
 import { createContext } from 'react';
 
-import type { User, UserLogin } from '$domain/entities';
+import type { User, UserLogin } from '@/domain/entities';
 
 export type SignInOutcome = 'signedIn' | 'failed';
 

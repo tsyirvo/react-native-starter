@@ -4,14 +4,14 @@ Applies to `src/`, with the root `AGENTS.md`, routes included. Read [architectur
 
 ## Layers
 
-`$` maps to `src/`: write `$infra/logger`, `$shared/uiKit/primitives`. Use relative imports inside one module. dependency-cruiser checks the layer imports, with the rules in `depcruise.config.mjs`. `bun run check` runs it.
+`@/` maps to `src/`: write `@/infra/logger`, `@/shared/uiKit/primitives`. Use relative imports inside one module. dependency-cruiser checks the layer imports, with the rules in `depcruise.config.mjs`. `bun run check` runs it.
 
 Biome `noRestrictedImports` in `biome.jsonc` enforces these imports:
 
 | Import                                             | Rule                                          |
 | -------------------------------------------------- | --------------------------------------------- |
 | `@legendapp/state`                                 | Only `infra/store/` imports it: use its hooks |
-| `$shared/uiKit`                                    | Import a component group entry, not the root  |
+| `@/shared/uiKit`                                   | Import a component group entry, not the root  |
 | `AccessibilityInfo`, Reanimated `useReducedMotion` | Only `shared/a11y/` imports them              |
 
 The infra wrappers here are `config`, `logger`, `toaster`, `haptics`, `date`, `i18n`, `monitoring` and `permissions`.
@@ -22,9 +22,9 @@ The infra wrappers here are `config`, `logger`, `toaster`, `haptics`, `date`, `i
 | ------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | App config and build variants   | `app.config.ts`, `eas.json`, `env.ts`, `.env.schema` at the repo root                                     |
 | Jest and Babel config           | `jest.config.mjs` on `jest.base.mjs`, `babel.config.js`, `__mocks__/` at the repo root                    |
-| Testing module                  | `testing/`, imported as `$testing`: `setup.ts` for the Jest setup, `utils.tsx` for `render`               |
-| Logger                          | `infra/logger/`, imported from `$infra/logger`                                                            |
-| Runtime config                  | `infra/config/config.ts`, imported from `$infra/config`                                                   |
+| Testing module                  | `testing/`, imported as `@/testing`: `setup.ts` for the Jest setup, `utils.tsx` for `render`              |
+| Logger                          | `infra/logger/`, imported from `@/infra/logger`                                                           |
+| Runtime config                  | `infra/config/config.ts`, imported from `@/infra/config`                                                  |
 | Platform constants              | `infra/config/platform.ts`                                                                                |
 | Theme tokens                    | `shared/theme/tokens.ts` and `shared/theme/themes.ts`; the Unistyles setup in `shared/theme/unistyles.ts` |
 | UI kit                          | `shared/uiKit/`, with no root barrel: see [UI kit](../docs/rules/ui-kit-and-assets.md)                    |

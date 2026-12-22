@@ -15,7 +15,7 @@ const config = {
     '!**/*.types.ts',
   ],
   moduleNameMapper: {
-    '^\\$(.*)$': '<rootDir>/src/$1',
+    '^@/(.*)$': '<rootDir>/src/$1',
   },
   resolver: 'react-native-reanimated/jest/resolver',
   setupFiles: [

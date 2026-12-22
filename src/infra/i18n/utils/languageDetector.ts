@@ -1,7 +1,7 @@
 import type { LanguageDetectorModule } from 'i18next';
 
-import { initDateLocale } from '$infra/date';
-import { AppStorage, storageKeys } from '$infra/storage';
+import { initDateLocale } from '@/infra/date';
+import { AppStorage, storageKeys } from '@/infra/storage';
 
 import { getSupportedLocale } from './detectLocaleToUse';
 

@@ -2,8 +2,8 @@ import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persi
 import { MutationCache, matchQuery, QueryCache, QueryClient } from '@tanstack/react-query';
 import type { PersistQueryClientOptions } from '@tanstack/react-query-persist-client';
 
-import { Logger } from '$infra/logger';
-import { QueryClientStorage, storageKeys } from '$infra/storage';
+import { Logger } from '@/infra/logger';
+import { QueryClientStorage, storageKeys } from '@/infra/storage';
 
 import { GC_TIME, STALE_TIME, THIRTY_DAYS } from './constants';
 import { refreshAccessTokenAndRetry } from './utils';

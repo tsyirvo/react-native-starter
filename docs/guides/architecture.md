@@ -49,11 +49,11 @@ current code does not follow it yet: the
 Some examples from the current code:
 
 - The home route `src/app/(protected)/(tabs)/(home)/index.tsx` imports
-  components from `$features/home` and `Screen` from `$shared/components`.
+  components from `@/features/home` and `Screen` from `@/shared/components`.
 - The auth provider in `src/application/auth/` imports the `User` type from
-  `$domain/entities` and calls the `$infra/purchase` adapter.
+  `@/domain/entities` and calls the `@/infra/purchase` adapter.
 - The notification permission hook in `src/features/notifications/` calls
-  `$infra/permissions` and `$infra/toaster`.
+  `@/infra/permissions` and `@/infra/toaster`.
 
 ## Auth and purchases
 
@@ -93,10 +93,10 @@ constants and types files for their role, such as `<name>.constants.ts` and
   initialization order can use direct imports.
 - **UI kit imports:** `shared/uiKit/` has no root `index.ts`. Import each
   component group from its own entry, for example
-  `$shared/uiKit/primitives`. A root barrel loads the dependencies of all
+  `@/shared/uiKit/primitives`. A root barrel loads the dependencies of all
   components, such as `expo-router` and `expo-image`, into each test. Biome
-  reports an import from `$shared/uiKit`.
-- **Mocks:** tests mock module roots such as `$infra/logger`. Import those
+  reports an import from `@/shared/uiKit`.
+- **Mocks:** tests mock module roots such as `@/infra/logger`. Import those
   modules from their root, not from a file in the module. A `jest.mock` call
   replaces only the path that it names.
 - **Routes:** do not add these folders under `src/app/`. Name route files in

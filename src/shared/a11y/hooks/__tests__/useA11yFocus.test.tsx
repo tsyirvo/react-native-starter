@@ -1,13 +1,13 @@
 import type { ComponentRef } from 'react';
 import { AccessibilityInfo, View } from 'react-native';
 
-import { act, render } from '$testing';
+import { act, render } from '@/testing';
 
 import { useA11yFocus } from '../useA11yFocus';
 
 const mockPlatform = { isAndroid: false };
 
-jest.mock('$infra/config', () => ({
+jest.mock('@/infra/config', () => ({
   get IS_ANDROID() {
     return mockPlatform.isAndroid;
   },

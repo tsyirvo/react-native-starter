@@ -1,11 +1,11 @@
 import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useState } from 'react';
 
-import { useGetSessionState } from '$application/auth';
-import { bootstrapApp } from '$infra/bootstrap';
-import { config } from '$infra/config';
-import { Logger } from '$infra/logger';
-import { useIsBootstrappingApplication } from '$infra/store';
+import { useGetSessionState } from '@/application/auth';
+import { bootstrapApp } from '@/infra/bootstrap';
+import { config } from '@/infra/config';
+import { Logger } from '@/infra/logger';
+import { useIsBootstrappingApplication } from '@/infra/store';
 
 import { checkForOtaUpdate } from '../utils';
 

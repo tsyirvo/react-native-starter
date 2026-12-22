@@ -1,14 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { PurchasesOffering } from 'react-native-purchases';
 
-import { useAuthContext } from '$application/auth';
-import type { User } from '$domain/entities';
-import { hasActiveEntitlements } from '$domain/subscription';
-import type { OfferingFlagType } from '$infra/featureFlags';
-import { useGetRemoteConfigSync } from '$infra/featureFlags';
-import { Logger } from '$infra/logger';
-import { Purchase } from '$infra/purchase';
-import { useRunOnMount } from '$shared/hooks';
+import { useAuthContext } from '@/application/auth';
+import type { User } from '@/domain/entities';
+import { hasActiveEntitlements } from '@/domain/subscription';
+import type { OfferingFlagType } from '@/infra/featureFlags';
+import { useGetRemoteConfigSync } from '@/infra/featureFlags';
+import { Logger } from '@/infra/logger';
+import { Purchase } from '@/infra/purchase';
+import { useRunOnMount } from '@/shared/hooks';
 
 import SubscriptionContext from './SubscriptionContext';
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
-import { Logger } from '$infra/logger';
+import { Logger } from '@/infra/logger';
 
 export const useIsScreenReaderEnabled = () => {
   const [isScreenReaderEnabled, setIsScreenReaderEnabled] = useState(false);

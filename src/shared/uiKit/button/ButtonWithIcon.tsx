@@ -1,5 +1,5 @@
-import { usePress } from '$shared/hooks';
-import type { IconName } from '$shared/icons';
+import { usePress } from '@/shared/hooks';
+import type { IconName } from '@/shared/icons';
 
 import { Row } from '../primitives';
 import { BaseButton } from './BaseButton';

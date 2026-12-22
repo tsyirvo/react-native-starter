@@ -1,12 +1,12 @@
 import * as Updates from 'expo-updates';
 
-import { config } from '$infra/config';
-import { Logger } from '$infra/logger';
-import { sleep } from '$shared/utils';
+import { config } from '@/infra/config';
+import { Logger } from '@/infra/logger';
+import { sleep } from '@/shared/utils';
 
 import { checkForOtaUpdate } from '../checkForOtaUpdate';
 
-jest.mock('$shared/utils', () => ({ sleep: jest.fn() }));
+jest.mock('@/shared/utils', () => ({ sleep: jest.fn() }));
 
 const manifest = { assets: [], commitTime: 0, id: 'test-update' };
 const availableUpdate = {

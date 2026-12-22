@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import type { HostInstance } from 'react-native';
 import { AccessibilityInfo } from 'react-native';
 
-import { IS_ANDROID } from '$infra/config';
+import { IS_ANDROID } from '@/infra/config';
 
 // The view must mount natively before the screen reader can focus it.
 const FOCUS_DELAY_MS = 50;

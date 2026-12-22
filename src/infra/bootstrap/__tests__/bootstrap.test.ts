@@ -1,5 +1,5 @@
-import { productTrackingClient } from '$infra/productTracking';
-import { AppStorage, storageKeys } from '$infra/storage';
+import { productTrackingClient } from '@/infra/productTracking';
+import { AppStorage, storageKeys } from '@/infra/storage';
 
 import { bootstrapApp } from '../bootstrap';
 

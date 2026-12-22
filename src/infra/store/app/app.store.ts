@@ -2,7 +2,7 @@ import { batch, observable } from '@legendapp/state';
 import { useValue } from '@legendapp/state/react';
 import { syncObservable } from '@legendapp/state/sync';
 
-import { storageKeys } from '$infra/storage';
+import { storageKeys } from '@/infra/storage';
 
 import { createPersistOptions, registerStoreReset } from '../utils';
 import type { AppPreferences, AppState, AppTheme } from './app.types';

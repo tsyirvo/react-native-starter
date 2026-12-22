@@ -2,7 +2,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { render, screen } from '$testing';
+import { render, screen } from '@/testing';
 
 interface QueryProbeProps {
   cacheValue?: string;

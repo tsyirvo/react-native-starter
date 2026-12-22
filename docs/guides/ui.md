@@ -7,8 +7,8 @@ This guide covers styles, icons, images, translations and Storybook.
 The app uses [Unistyles](https://www.unistyl.es/) for styles and themes. The
 theme is in `src/shared/theme/`. Reusable UI components are in
 `src/shared/uiKit/` and `src/shared/components/`. Import a UI kit component
-from its group entry, for example `$shared/uiKit/primitives` or
-`$shared/uiKit/button`. The UI kit has no root entry.
+from its group entry, for example `@/shared/uiKit/primitives` or
+`@/shared/uiKit/button`. The UI kit has no root entry.
 
 ## Icons
 
@@ -29,7 +29,7 @@ Do not edit the generated files in `src/shared/icons/font/`.
 ## Images and media
 
 Images and other media are in `src/assets/`. Code uses them only through the
-`Assets` entry point from `$assets`, for example
+`Assets` entry point from `@/assets`, for example
 `Assets.images.<group>.<name>`. Do not import the files directly.
 
 - Register each asset with a lazy getter. Use the same folder structure as the

@@ -2,10 +2,10 @@ import type { ReactNode } from 'react';
 import type { Edge } from 'react-native-safe-area-context';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ScreenInteractiveMarker } from '$infra/monitoring';
-import type { ThemeColors, ThemeSpacing } from '$shared/theme';
-import { Box } from '$shared/uiKit/primitives';
-import { SafeView } from '$shared/uiKit/safeView';
+import { ScreenInteractiveMarker } from '@/infra/monitoring';
+import type { ThemeColors, ThemeSpacing } from '@/shared/theme';
+import { Box } from '@/shared/uiKit/primitives';
+import { SafeView } from '@/shared/uiKit/safeView';
 
 interface ScreenProps {
   bg?: ThemeColors;

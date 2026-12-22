@@ -1,4 +1,4 @@
-import { Analytics } from '$infra/analytics';
+import { Analytics } from '@/infra/analytics';
 
 import { resolveAppLocale } from '../i18n';
 import { Purchase } from '../purchase';

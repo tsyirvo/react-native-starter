@@ -1,15 +1,15 @@
 import Toast from 'react-native-toast-message';
 
-import { useAuthContext } from '$application/auth';
-import { renderHook } from '$testing';
+import { useAuthContext } from '@/application/auth';
+import { renderHook } from '@/testing';
 
 import { useSignIn } from '../useSignIn';
 
 const mockReplace = jest.fn();
 
 jest.mock('expo-router', () => ({ useRouter: () => ({ replace: mockReplace }) }));
-jest.mock('$application/auth', () => ({
-  ...jest.requireActual<typeof import('$application/auth')>('$application/auth'),
+jest.mock('@/application/auth', () => ({
+  ...jest.requireActual<typeof import('@/application/auth')>('@/application/auth'),
   useAuthContext: jest.fn(),
 }));
 

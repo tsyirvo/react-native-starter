@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { isPromise } from '$shared/utils';
+import { isPromise } from '@/shared/utils';
 
 export const usePress = <T>({
   isDisabled,

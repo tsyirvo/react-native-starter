@@ -1,5 +1,5 @@
 jest.mock(
-  '$infra/config',
+  '@/infra/config',
   () =>
     ({
       __esModule: true,
@@ -23,11 +23,11 @@ jest.mock(
       IS_ANDROID: false,
       IS_IOS: true,
       SUPPORTS_LIQUID_GLASS: false,
-    }) satisfies typeof import('$infra/config') & { __esModule: boolean },
+    }) satisfies typeof import('@/infra/config') & { __esModule: boolean },
 );
 
 jest.mock(
-  '$infra/logger',
+  '@/infra/logger',
   () =>
     ({
       Logger: {
@@ -36,7 +36,7 @@ jest.mock(
         networkError: jest.fn(),
         showToast: jest.fn(),
       },
-    }) satisfies typeof import('$infra/logger'),
+    }) satisfies typeof import('@/infra/logger'),
 );
 
 jest.mock(

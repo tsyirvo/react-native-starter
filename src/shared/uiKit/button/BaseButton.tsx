@@ -10,9 +10,9 @@ import Animated, {
 import type { UnistylesThemes } from 'react-native-unistyles';
 import { useUnistyles } from 'react-native-unistyles';
 
-import { useA11yButtonProps, useIsReduceMotionEnabled } from '$shared/a11y';
-import { Pressable } from '$shared/components/Pressable';
-import { HIT_SLOP } from '$shared/uiKit/constants';
+import { useA11yButtonProps, useIsReduceMotionEnabled } from '@/shared/a11y';
+import { Pressable } from '@/shared/components/Pressable';
+import { HIT_SLOP } from '@/shared/uiKit/constants';
 
 import type { ButtonVariant } from './constants';
 import { buttonVariants } from './constants';

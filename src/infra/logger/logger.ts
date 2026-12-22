@@ -1,5 +1,5 @@
-import { breadcrumbsCategory, breadcrumbType, ErrorMonitoring } from '$infra/monitoring';
-import { Toaster } from '$infra/toaster';
+import { breadcrumbsCategory, breadcrumbType, ErrorMonitoring } from '@/infra/monitoring';
+import { Toaster } from '@/infra/toaster';
 
 import type { ErrorType, NetworkErrorType, UserMessageType } from './logger.types';
 

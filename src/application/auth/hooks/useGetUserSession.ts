@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 
-import { sleep } from '$shared/utils';
+import { sleep } from '@/shared/utils';
 
 import { authKeys } from '../queries';
 

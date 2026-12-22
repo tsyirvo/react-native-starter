@@ -1,4 +1,4 @@
-import { productTrackingClient } from '$infra/productTracking';
+import { productTrackingClient } from '@/infra/productTracking';
 
 import { Analytics } from '../analytics';
 
@@ -9,8 +9,8 @@ const startClient = () => {
 
   return (
     jest.requireActual(
-      '$infra/productTracking/productTracking',
-    ) as typeof import('$infra/productTracking/productTracking')
+      '@/infra/productTracking/productTracking',
+    ) as typeof import('@/infra/productTracking/productTracking')
   ).productTrackingClient;
 };
 

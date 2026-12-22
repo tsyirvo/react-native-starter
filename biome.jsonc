@@ -14,28 +14,28 @@
   "linter": {
     "rules": {
       "style": {
-        // Shared client state lives behind `$infra/store` hooks and actions.
+        // Shared client state lives behind `@/infra/store` hooks and actions.
         // The UI kit has no root barrel: it would load every component's
         // dependencies (expo-router, expo-image…) into each Jest test.
-        // `$shared/a11y` owns the platform workarounds for screen readers.
+        // `@/shared/a11y` owns the platform workarounds for screen readers.
         "noRestrictedImports": {
           "level": "error",
           "options": {
             "paths": {
-              "$shared/uiKit": "Import from the component entry, for example `$shared/uiKit/primitives` or `$shared/uiKit/button`.",
+              "@/shared/uiKit": "Import from the component entry, for example `@/shared/uiKit/primitives` or `@/shared/uiKit/button`.",
               "react-native": {
                 "importNames": ["AccessibilityInfo"],
-                "message": "Use the hooks and `announce` exported by `$shared/a11y`."
+                "message": "Use the hooks and `announce` exported by `@/shared/a11y`."
               },
               "react-native-reanimated": {
                 "importNames": ["useReducedMotion"],
-                "message": "It reads the setting only at launch. Use `useIsReduceMotionEnabled` from `$shared/a11y`."
+                "message": "It reads the setting only at launch. Use `useIsReduceMotionEnabled` from `@/shared/a11y`."
               }
             },
             "patterns": [
               {
                 "group": ["@legendapp/state", "@legendapp/state/**"],
-                "message": "Use the hooks and actions exported by `$infra/store`."
+                "message": "Use the hooks and actions exported by `@/infra/store`."
               }
             ]
           }
@@ -110,7 +110,7 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "$shared/uiKit": "Import from the component entry, for example `$shared/uiKit/primitives`.",
+                  "@/shared/uiKit": "Import from the component entry, for example `@/shared/uiKit/primitives`.",
                   "@legendapp/state/react": {
                     "importNames": ["observer", "reactiveObserver"],
                     "message": "Read observables with `useValue`; `observer` is incompatible with React Compiler."
@@ -132,7 +132,7 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "$shared/uiKit": "Import from the component entry, for example `$shared/uiKit/primitives`."
+                  "@/shared/uiKit": "Import from the component entry, for example `@/shared/uiKit/primitives`."
                 }
               }
             }

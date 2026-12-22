@@ -1,6 +1,6 @@
 import { AccessibilityInfo } from 'react-native';
 
-import { renderHook } from '$testing';
+import { renderHook } from '@/testing';
 
 import { useA11yButtonProps } from '../useA11yButtonProps';
 

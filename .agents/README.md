@@ -88,7 +88,7 @@ Upstream skill folders stay unmodified so the CLI can replace them. Apply these
 constraints when using the Expo skills and `animate-expo`:
 
 - Read `src/AGENTS.md` and the task guide routed from root `AGENTS.md` before source work. Repository conventions and installed-version APIs take precedence over upstream examples.
-- Keep routes in `src/app/`, preserving naming, route groups and `$...` aliases. Keep UI and policy outside the route tree; follow the UI guide for Unistyles and theme tokens rather than installing sibling skills.
+- Keep routes in `src/app/`, preserving naming, route groups and the `@/` alias. Keep UI and policy outside the route tree; follow the UI guide for Unistyles and theme tokens rather than installing sibling skills.
 - Reuse the existing TanStack Query client, runtime config and storage adapters. Validate responses and consume cancellation signals where supported. Verify auth and offline capabilities in implementation and tests rather than inferring them from examples or persistence.
 - Use Bun equivalents of npm/npx commands. Upgrade only to an explicitly requested target SDK; preserve customized Babel/Metro settings, storage, required peers and navigation. Compiler, styling and storage migrations are separate decisions, not automatic checklist steps.
 - Ask before destructive cleanup, dependency/cache deletion, native regeneration or cloud actions. Report stale guidance to the user/maintainers instead of running upstream feedback commands or sending private data externally.

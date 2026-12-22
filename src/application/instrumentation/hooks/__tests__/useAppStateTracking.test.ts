@@ -1,13 +1,13 @@
-import { Analytics } from '$infra/analytics';
-import { useAppState } from '$shared/hooks';
-import { renderHook } from '$testing';
+import { Analytics } from '@/infra/analytics';
+import { useAppState } from '@/shared/hooks';
+import { renderHook } from '@/testing';
 
 import { useAppStateTracking } from '../useAppStateTracking';
 
-jest.mock('$infra/analytics', () => ({
+jest.mock('@/infra/analytics', () => ({
   Analytics: { trackEvent: jest.fn() },
 }));
-jest.mock('$shared/hooks', () => ({ useAppState: jest.fn() }));
+jest.mock('@/shared/hooks', () => ({ useAppState: jest.fn() }));
 
 const getAppStateHandlers = () => {
   const handlers = jest.mocked(useAppState).mock.calls[0]?.[0];

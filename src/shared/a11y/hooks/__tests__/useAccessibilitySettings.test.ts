@@ -1,6 +1,6 @@
 import { AccessibilityInfo } from 'react-native';
 
-import { act, renderHook } from '$testing';
+import { act, renderHook } from '@/testing';
 
 import { useIsReduceMotionEnabled } from '../useIsReduceMotionEnabled';
 import { useIsScreenReaderEnabled } from '../useIsScreenReaderEnabled';

@@ -1,34 +1,34 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 
-import { Analytics } from '$infra/analytics';
-import { clearAccessAndRefreshTokens } from '$infra/api/token';
-import { Logger } from '$infra/logger';
-import { ErrorMonitoring } from '$infra/monitoring';
-import { Purchase } from '$infra/purchase';
-import { resetStore } from '$infra/store';
-import { sleep } from '$shared/utils';
-import { act, renderHook, waitFor } from '$testing';
+import { Analytics } from '@/infra/analytics';
+import { clearAccessAndRefreshTokens } from '@/infra/api/token';
+import { Logger } from '@/infra/logger';
+import { ErrorMonitoring } from '@/infra/monitoring';
+import { Purchase } from '@/infra/purchase';
+import { resetStore } from '@/infra/store';
+import { sleep } from '@/shared/utils';
+import { act, renderHook, waitFor } from '@/testing';
 
 import { useAuthContext } from '../../../hooks';
 import { AuthContextProvider } from '../AuthContextProvider';
 
-jest.mock('$infra/analytics', () => ({
+jest.mock('@/infra/analytics', () => ({
   Analytics: { reset: jest.fn(), setUser: jest.fn() },
 }));
-jest.mock('$infra/monitoring', () => ({
+jest.mock('@/infra/monitoring', () => ({
   ErrorMonitoring: { clearUser: jest.fn(), setUser: jest.fn() },
 }));
-jest.mock('$infra/purchase', () => ({
+jest.mock('@/infra/purchase', () => ({
   Purchase: { clearUser: jest.fn(), setUser: jest.fn() },
 }));
-jest.mock('$infra/api/token', () => ({
+jest.mock('@/infra/api/token', () => ({
   clearAccessAndRefreshTokens: jest.fn(),
 }));
-jest.mock('$infra/store', () => ({
+jest.mock('@/infra/store', () => ({
   resetStore: jest.fn(),
 }));
-jest.mock('$shared/utils', () => ({ sleep: jest.fn() }));
+jest.mock('@/shared/utils', () => ({ sleep: jest.fn() }));
 
 const credentials = { email: 'demo@example.com', password: 'password' };
 const demoUser = { email: credentials.email, id: '1' };

@@ -1,6 +1,6 @@
 import type { ViewStyle } from 'react-native';
 
-import type { ThemeSpacing } from '$shared/theme';
+import type { ThemeSpacing } from '@/shared/theme';
 
 /* ***** *****  Shared Spacing Props  ***** ***** */
 

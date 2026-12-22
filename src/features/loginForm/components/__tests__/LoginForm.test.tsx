@@ -1,5 +1,5 @@
-import { Logger } from '$infra/logger';
-import { fireEvent, render, screen, userEvent, waitFor } from '$testing';
+import { Logger } from '@/infra/logger';
+import { fireEvent, render, screen, userEvent, waitFor } from '@/testing';
 
 import { LoginForm } from '../LoginForm';
 

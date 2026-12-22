@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { StorybookItem } from '$shared/components';
+import { StorybookItem } from '@/shared/components';
 
 import { Row as RowPrimitive } from '../Row';
 import { Stack } from '../Stack';

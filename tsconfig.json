@@ -31,7 +31,7 @@
     "sourceMap": true,
     "types": ["jest", "node"],
     "paths": {
-      "$*": ["./src/*"],
+      "@/*": ["./src/*"],
       "*": ["./*", "./*.ios.tsx", "./*.android.tsx"]
     }
   },
