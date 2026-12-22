@@ -54,7 +54,6 @@
   },
   "overrides": [
     {
-      // Jest runs the setup file, so its globals exist there.
       "includes": ["src/testing/setup.ts"],
       "javascript": {
         "globals": ["jest"]
