@@ -5,19 +5,17 @@ interface ToasterType extends ToastShowParams {
   type?: 'success' | 'error' | 'info';
 }
 
-class ToasterClass {
-  show(showParams: ToasterType) {
+export const Toaster = {
+  hide: () => {
+    Toast.hide();
+  },
+
+  show: (showParams: ToasterType) => {
     Toast.show({
       topOffset: 50,
       type: 'error',
       visibilityTime: 5000,
       ...showParams,
     });
-  }
-
-  hide() {
-    Toast.hide();
-  }
-}
-
-export const Toaster = new ToasterClass();
+  },
+};

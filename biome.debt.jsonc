@@ -174,23 +174,6 @@
           }
         }
       }
-    },
-    {
-      "includes": [
-        "src/infra/analytics/analytics.ts",
-        "src/infra/featureFlags/featureFlags.ts",
-        "src/infra/monitoring/errorMonitoring.ts",
-        "src/infra/monitoring/observeMonitoring.ts",
-        "src/infra/monitoring/performanceMonitoring.ts",
-        "src/infra/toaster/toaster.ts"
-      ],
-      "linter": {
-        "rules": {
-          "style": {
-            "useThisInClassMethods": "warn"
-          }
-        }
-      }
     }
   ]
 }

@@ -1,9 +1,7 @@
 import { productTrackingClient } from '@/infra/productTracking';
 
-class FeatureFlagsClass {
-  reloadFlags() {
+export const FeatureFlags = {
+  reloadFlags: () => {
     productTrackingClient.reloadFeatureFlags();
-  }
-}
-
-export const FeatureFlags = new FeatureFlagsClass();
+  },
+};

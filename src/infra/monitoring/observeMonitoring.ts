@@ -2,8 +2,8 @@ import { Observe } from 'expo-observe';
 
 export { ObserveInteractiveMarker as ScreenInteractiveMarker } from 'expo-observe';
 
-class ObserveMonitoringClass {
-  init() {
+export const ObserveMonitoring = {
+  init: () => {
     Observe.configure({
       integrations: {
         'expo-router': {
@@ -19,7 +19,5 @@ class ObserveMonitoringClass {
         },
       },
     });
-  }
-}
-
-export const ObserveMonitoring = new ObserveMonitoringClass();
+  },
+};
