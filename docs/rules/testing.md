@@ -6,6 +6,7 @@ Repo rule: it extends [mobile testing](mobile-testing.md) with the commands, hel
 
 - Run `bun run test`, never `bun test`. Run one file or its neighbors with `bun run test:related <test-file>`. Use `bun run test:coverage` for coverage.
 - `jest.config.mjs` sets the worker policy for local runs and CI. Use `--runInBand` only to debug serial execution or isolation.
+- Tests run code that React Compiler compiled, as the app does. When a test fails only with the compiler, fix the code that breaks the Rules of React. Do not add `'use no memo'` to get a pass.
 - Read `jest.config.mjs` before you change mock registration or the setup order.
 
 ## Helpers and mocks
@@ -29,4 +30,4 @@ Repo rule: it extends [mobile testing](mobile-testing.md) with the commands, hel
 
 ## Enforcement
 
-- `jest.base.mjs` resets the mocks. The rest is review only.
+- `jest.base.mjs` resets the mocks. `src/testing/__tests__/reactCompiler.test.ts` fails when Jest runs uncompiled code. The rest is review only.
