@@ -160,20 +160,6 @@
           }
         }
       }
-    },
-    {
-      "includes": [
-        "src/shared/a11y/hooks/useA11yButtonProps.ts",
-        "src/shared/a11y/hooks/useA11yFocus.ts",
-        "src/shared/hooks/useWhyDidYouUpdate.ts"
-      ],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "useReactNamingConvention": "warn"
-          }
-        }
-      }
     }
   ]
 }

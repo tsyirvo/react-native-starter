@@ -9,12 +9,12 @@ const FOCUS_DELAY_MS = 50;
 
 export const useA11yFocus = <Instance extends HostInstance>() => {
   const ref = useRef<Instance | null>(null);
-  const timeout = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const focus = () => {
-    clearTimeout(timeout.current);
+    clearTimeout(timeoutRef.current);
 
-    timeout.current = setTimeout(() => {
+    timeoutRef.current = setTimeout(() => {
       if (!ref.current) {
         return;
       }

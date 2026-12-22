@@ -22,14 +22,14 @@ export const useA11yButtonProps = ({
 > => {
   const { t, i18n } = useTranslation();
 
-  const wasLoading = useRef(isLoading);
+  const wasLoadingRef = useRef(isLoading);
 
   useEffect(() => {
-    if (wasLoading.current && !isLoading) {
+    if (wasLoadingRef.current && !isLoading) {
       announce(t('a11y.loadingComplete'));
     }
 
-    wasLoading.current = isLoading;
+    wasLoadingRef.current = isLoading;
   }, [isLoading, t]);
 
   return {

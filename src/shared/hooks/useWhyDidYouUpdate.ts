@@ -35,32 +35,32 @@ export const useWhyDidYouUpdate = (
   props: Record<string, unknown>,
   { onChangeFound, onNoChangeFound }: Props = {},
 ) => {
-  const latestProps = useRef(props);
+  const latestPropsRef = useRef(props);
 
   useEffect(() => {
     if (!__DEV__) {
       return;
     }
 
-    const allKeys = Object.keys({ ...latestProps.current, ...props });
+    const allKeys = Object.keys({ ...latestPropsRef.current, ...props });
 
     const changesObj: ChangeObj = {};
 
     for (const key of allKeys) {
-      if (latestProps.current[key] !== props[key]) {
+      if (latestPropsRef.current[key] !== props[key]) {
         changesObj[key] = {
           changedKeys:
             props[key] && typeof props[key] === 'object'
               ? // @ts-expect-error: can't properly type this
-                Object.keys(latestProps.current[key])
+                Object.keys(latestPropsRef.current[key])
                   .map((k) =>
                     // @ts-expect-error: can't properly type this
-                    latestProps.current[key][k] === props[key][k] ? '' : k,
+                    latestPropsRef.current[key][k] === props[key][k] ? '' : k,
                   )
                   .filter(Boolean)
               : undefined,
-          from: latestProps.current[key],
-          isDeepEqual: isDeepEqual(latestProps.current[key], props[key]),
+          from: latestPropsRef.current[key],
+          isDeepEqual: isDeepEqual(latestPropsRef.current[key], props[key]),
           to: props[key],
         };
       }
@@ -71,13 +71,13 @@ export const useWhyDidYouUpdate = (
         onChangeFound({ changesObj });
       } else {
         Logger.dev('[why-did-you-update]', name, {
-          props: { from: latestProps.current, to: props },
+          props: { from: latestPropsRef.current, to: props },
         });
       }
     } else if (onNoChangeFound) {
       onNoChangeFound();
     }
 
-    latestProps.current = props;
+    latestPropsRef.current = props;
   });
 };
