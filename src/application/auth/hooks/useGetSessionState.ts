@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { Logger } from '@/infra/logger';
 import { setIsBootstrappingApplication } from '@/infra/store';
@@ -6,14 +6,16 @@ import { setIsBootstrappingApplication } from '@/infra/store';
 import { useGetUserSession } from './useGetUserSession';
 
 export const useGetSessionState = () => {
-  const [isSessionReady, setIsSessionReady] = useState(false);
+  const hasSessionSettledRef = useRef(false);
 
   const { isFetched, isError, error, failureCount } = useGetUserSession();
 
   useEffect(() => {
-    if (isSessionReady || !isFetched) {
+    if (hasSessionSettledRef.current || !isFetched) {
       return;
     }
+
+    hasSessionSettledRef.current = true;
 
     if (isError) {
       Logger.dev('Failed to fetch session on app bootstrap. Continuing without a session.', {
@@ -26,6 +28,5 @@ export const useGetSessionState = () => {
 
     // TODO(prod): Restore authentication when a real session query exists.
     setIsBootstrappingApplication(false);
-    setIsSessionReady(true);
-  }, [isSessionReady, isFetched, isError, error, failureCount]);
+  }, [isFetched, isError, error, failureCount]);
 };

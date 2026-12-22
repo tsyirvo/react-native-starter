@@ -33,7 +33,6 @@
     },
     {
       "includes": [
-        "src/application/auth/hooks/useGetSessionState.ts",
         "src/infra/date/hooks/useDates.ts",
         "src/shared/a11y/hooks/__tests__/useA11yFocus.test.tsx",
         "src/shared/hooks/useDebouncedFunction.ts",
