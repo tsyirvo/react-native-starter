@@ -5,8 +5,7 @@ import { debounce } from '@/shared/utils';
 
 export const useDebouncedFunction = <Args extends unknown[]>(
   fn: (...args: Args) => unknown,
-  wait = 500,
-  { leading = true, trailing = false }: DebounceOptions = {},
+  { wait = 500, leading = true, trailing = false }: Partial<DebounceOptions> = {},
 ): DebouncedFunction<Args> => {
   const fnRef = useRef(fn);
 
@@ -14,14 +13,14 @@ export const useDebouncedFunction = <Args extends unknown[]>(
     fnRef.current = fn;
   }, [fn]);
 
-  const debounced = useMemo(
-    () =>
-      debounce((...args: Args) => fnRef.current(...args), wait, {
-        leading,
-        trailing,
-      }),
-    [leading, trailing, wait],
-  );
+  const debounced = useMemo(() => {
+    const debouncedRun = debounce((run: () => unknown) => run(), { leading, trailing, wait });
+    const debouncedFn = (...args: Args) => debouncedRun(() => fnRef.current(...args));
+
+    debouncedFn.cancel = debouncedRun.cancel;
+
+    return debouncedFn;
+  }, [leading, trailing, wait]);
 
   useEffect(() => debounced.cancel, [debounced]);
 

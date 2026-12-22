@@ -1,5 +1,5 @@
 import { usePathname } from 'expo-router';
-import { useCallback, useEffect } from 'react';
+import { useEffect } from 'react';
 
 import { Analytics } from '@/infra/analytics';
 import { convertStringToKebabCase } from '@/shared/utils';
@@ -7,20 +7,16 @@ import { convertStringToKebabCase } from '@/shared/utils';
 export const useAppScreenTracking = () => {
   const pathname = usePathname();
 
-  const getScreenTrackedEventName = useCallback(() => {
+  useEffect(() => {
     if (pathname === '/') {
-      return 'home-screen-viewed' as 'XXX-screen-viewed';
+      Analytics.trackEvent('home-screen-viewed');
+
+      return;
     }
     // Add other specific tracking events for screens that need it
 
     const pathNameWithoutSlash = pathname.replace('/', '').replaceAll('/', '>');
 
-    return `${convertStringToKebabCase(pathNameWithoutSlash)}-screen-viewed` as 'XXX-screen-viewed';
+    Analytics.trackEvent(`${convertStringToKebabCase(pathNameWithoutSlash)}-screen-viewed`);
   }, [pathname]);
-
-  useEffect(() => {
-    const eventName = getScreenTrackedEventName();
-
-    Analytics.trackEvent(eventName);
-  }, [getScreenTrackedEventName]);
 };

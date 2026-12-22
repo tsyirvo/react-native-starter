@@ -1,4 +1,5 @@
 import type { ComponentRef } from 'react';
+import { useEffect } from 'react';
 import { AccessibilityInfo, View } from 'react-native';
 
 import { act, render } from '@/testing';
@@ -23,8 +24,10 @@ let targetInstance: () => ViewInstance | null = () => null;
 const FocusTarget = () => {
   const { focus, ref } = useA11yFocus<ViewInstance>();
 
-  focusTarget = focus;
-  targetInstance = () => ref.current;
+  useEffect(() => {
+    focusTarget = focus;
+    targetInstance = () => ref.current;
+  });
 
   return <View accessible ref={ref} />;
 };

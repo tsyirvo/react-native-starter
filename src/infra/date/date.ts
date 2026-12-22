@@ -20,16 +20,25 @@ export const initDateLocale = (locale: string) => dayjs.locale(locale);
 
 /* ***** *****  Formatting  ***** ***** */
 
-export const formatDate = ({ date, format }: { date: dayjs.ConfigType; format: DateFormat }) =>
-  dayjs.utc(date).format(format);
+export const formatDate = ({
+  date,
+  format,
+  locale,
+}: {
+  date: dayjs.ConfigType;
+  format: DateFormat;
+  locale: string;
+}) => dayjs.utc(date).locale(locale).format(format);
 
 export const formatDateRelative = ({
   date,
+  locale,
   withoutSuffix,
 }: {
   date: dayjs.ConfigType;
+  locale: string;
   withoutSuffix?: boolean;
-}) => dayjs.utc(date).fromNow(withoutSuffix);
+}) => dayjs.utc(date).locale(locale).fromNow(withoutSuffix);
 
 /* ***** *****  Getters  ***** ***** */
 

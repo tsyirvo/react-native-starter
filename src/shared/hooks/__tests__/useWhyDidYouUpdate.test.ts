@@ -8,7 +8,7 @@ describe('useWhyDidYouUpdate', () => {
     const onNoChangeFound = jest.fn();
     const { rerender } = await renderHook(
       (props: Record<string, unknown>) =>
-        useWhyDidYouUpdate('Profile', props, { onChangeFound, onNoChangeFound }),
+        useWhyDidYouUpdate({ name: 'Profile', onChangeFound, onNoChangeFound, props }),
       { initialProps: { count: 1, name: 'Ada' } },
     );
 

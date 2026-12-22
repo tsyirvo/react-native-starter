@@ -1,6 +1,7 @@
 export interface DebounceOptions {
   leading?: boolean;
   trailing?: boolean;
+  wait: number;
 }
 
 export type DebouncedFunction<Args extends unknown[]> = ((...args: Args) => void) & {
@@ -9,8 +10,7 @@ export type DebouncedFunction<Args extends unknown[]> = ((...args: Args) => void
 
 export const debounce = <Args extends unknown[]>(
   fn: (...args: Args) => unknown,
-  wait: number,
-  { leading = false, trailing = true }: DebounceOptions = {},
+  { leading = false, trailing = true, wait }: DebounceOptions,
 ): DebouncedFunction<Args> => {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let pendingArgs: Args | undefined;

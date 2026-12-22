@@ -14,7 +14,7 @@ export const usePress = <T>({
   const handlePress = onPress
     ? async (arg: T) => {
         if (typeof onPress === 'function' && !isResolving && !isDisabled) {
-          const returnValue = onPress(arg) as unknown;
+          const returnValue: unknown = onPress(arg);
 
           if (isPromise(returnValue)) {
             try {

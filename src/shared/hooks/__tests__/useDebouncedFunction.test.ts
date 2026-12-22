@@ -14,7 +14,9 @@ describe('useDebouncedFunction', () => {
 
   it('should return a stable debounced function', async () => {
     const callback = jest.fn();
-    const { result, rerender } = await renderHook(() => useDebouncedFunction(callback, 500, {}));
+    const { result, rerender } = await renderHook(() =>
+      useDebouncedFunction(callback, { wait: 500 }),
+    );
 
     const firstResult = result.current;
 
@@ -28,7 +30,7 @@ describe('useDebouncedFunction', () => {
     const callback2 = jest.fn();
 
     const { result, rerender } = await renderHook(
-      (props: { cb: () => void }) => useDebouncedFunction(props.cb, 100),
+      (props: { cb: () => void }) => useDebouncedFunction(props.cb, { wait: 100 }),
       { initialProps: { cb: callback1 } },
     );
 
@@ -52,7 +54,7 @@ describe('useDebouncedFunction', () => {
   it('should debounce function calls', async () => {
     const callback = jest.fn();
     const { result } = await renderHook(() =>
-      useDebouncedFunction(callback, 500, { leading: false, trailing: true }),
+      useDebouncedFunction(callback, { leading: false, trailing: true, wait: 500 }),
     );
 
     result.current();
@@ -68,7 +70,7 @@ describe('useDebouncedFunction', () => {
 
   it('should pass arguments correctly', async () => {
     const callback = jest.fn();
-    const { result } = await renderHook(() => useDebouncedFunction(callback, 100));
+    const { result } = await renderHook(() => useDebouncedFunction(callback, { wait: 100 }));
 
     result.current('arg1', 'arg2', 123);
 
@@ -80,7 +82,7 @@ describe('useDebouncedFunction', () => {
   it('should support leading edge option', async () => {
     const callback = jest.fn();
     const { result } = await renderHook(() =>
-      useDebouncedFunction(callback, 500, { leading: true, trailing: false }),
+      useDebouncedFunction(callback, { leading: true, trailing: false, wait: 500 }),
     );
 
     result.current();
@@ -94,10 +96,24 @@ describe('useDebouncedFunction', () => {
     expect(callback).toHaveBeenCalledTimes(1);
   });
 
+  it('should drop a pending trailing call on cancel', async () => {
+    const callback = jest.fn();
+    const { result } = await renderHook(() =>
+      useDebouncedFunction(callback, { leading: false, trailing: true, wait: 500 }),
+    );
+
+    result.current();
+    result.current.cancel();
+
+    jest.advanceTimersByTime(500);
+
+    expect(callback).not.toHaveBeenCalled();
+  });
+
   it('should drop a pending trailing call on unmount', async () => {
     const callback = jest.fn();
     const { result, unmount } = await renderHook(() =>
-      useDebouncedFunction(callback, 500, { leading: false, trailing: true }),
+      useDebouncedFunction(callback, { leading: false, trailing: true, wait: 500 }),
     );
 
     result.current();

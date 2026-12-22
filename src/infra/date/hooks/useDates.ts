@@ -1,7 +1,4 @@
-// We force the dependency to i18n to be sure that all the dates are updated when the language is changed
-
 import type dayjs from 'dayjs';
-import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { formatDate, formatDateRelative } from '../date';
@@ -16,8 +13,7 @@ export const useFormatDate = ({
 }): string => {
   const { i18n } = useTranslation();
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Dep is forced so dates are re-rendered when the language changes
-  return useMemo<string>(() => formatDate({ date, format }), [date, format, i18n.language]);
+  return formatDate({ date, format, locale: i18n.language });
 };
 
 export const useFormatDateRelative = ({
@@ -29,9 +25,5 @@ export const useFormatDateRelative = ({
 }): string => {
   const { i18n } = useTranslation();
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: Dep is forced so dates are re-rendered when the language changes
-  return useMemo<string>(
-    () => formatDateRelative({ date, withoutSuffix }),
-    [date, withoutSuffix, i18n.language],
-  );
+  return formatDateRelative({ date, locale: i18n.language, withoutSuffix });
 };

@@ -17,7 +17,7 @@ export namespace AnalyticsType {
     | 'app-put-in-background'
     | 'app-put-in-foreground'
     // Navigation
-    | 'XXX-screen-viewed'
+    | `${string}-screen-viewed`
     // Attribution
     | 'organic-install'
     | 'non-organic-install'

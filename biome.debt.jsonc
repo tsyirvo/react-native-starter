@@ -1,52 +1,5 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "root": false,
-  "overrides": [
-    {
-      "includes": [
-        "src/shared/hooks/useDebouncedFunction.ts",
-        "src/shared/hooks/useWhyDidYouUpdate.ts",
-        "src/shared/utils/debounce.ts"
-      ],
-      "linter": {
-        "rules": {
-          "complexity": {
-            "useMaxParams": "warn"
-          }
-        }
-      }
-    },
-    {
-      "includes": [
-        "src/application/instrumentation/hooks/useAppScreenTracking.ts",
-        "src/shared/hooks/usePress.ts",
-        "src/shared/uiKit/button/BaseButton.tsx",
-        "src/shared/utils/isPromise.ts"
-      ],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "noUnsafeTypeAssertion": "warn"
-          }
-        }
-      }
-    },
-    {
-      "includes": [
-        "src/application/auth/hooks/useGetSessionState.ts",
-        "src/infra/date/hooks/useDates.ts",
-        "src/shared/a11y/hooks/__tests__/useA11yFocus.test.tsx",
-        "src/shared/hooks/useDebouncedFunction.ts",
-        "src/shared/hooks/usePreviousState.ts",
-        "src/shared/uiKit/button/BaseButton.tsx"
-      ],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "useReactCompiler": "warn"
-          }
-        }
-      }
-    }
-  ]
+  "overrides": []
 }

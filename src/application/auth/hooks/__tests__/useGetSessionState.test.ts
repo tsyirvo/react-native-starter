@@ -66,4 +66,22 @@ describe('useGetSessionState', () => {
     );
     expect(setIsBootstrappingApplication).toHaveBeenCalledWith(false);
   });
+
+  it('does not report a bootstrap failure when a later refetch fails', async () => {
+    jest.mocked(useGetUserSession).mockReturnValue(sessionResult({ isFetched: true }));
+    const { rerender } = await renderHook(useGetSessionState);
+
+    jest.mocked(useGetUserSession).mockReturnValue(
+      sessionResult({
+        error: new Error('session unavailable'),
+        failureCount: 1,
+        isError: true,
+        isFetched: true,
+      }),
+    );
+    await rerender({});
+
+    expect(Logger.dev).not.toHaveBeenCalled();
+    expect(setIsBootstrappingApplication).toHaveBeenCalledTimes(1);
+  });
 });
