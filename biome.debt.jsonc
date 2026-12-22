@@ -1,16 +1,5 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "root": false,
-  "overrides": [
-    {
-      "includes": ["src/shared/a11y/hooks/__tests__/useA11yFocus.test.tsx"],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "useReactCompiler": "warn"
-          }
-        }
-      }
-    }
-  ]
+  "overrides": []
 }
