@@ -4,7 +4,6 @@
   "overrides": [
     {
       "includes": [
-        "scripts/skills.ts",
         "src/shared/a11y/utils/busyState.ts",
         "src/shared/hooks/useDebouncedFunction.ts",
         "src/shared/hooks/useWhyDidYouUpdate.ts",
@@ -72,16 +71,6 @@
       }
     },
     {
-      "includes": ["scripts/verify.ts"],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "noReturnArrayPush": "warn"
-          }
-        }
-      }
-    },
-    {
       "includes": ["__tests__/metroConfig.test.ts"],
       "linter": {
         "rules": {
@@ -117,10 +106,7 @@
       }
     },
     {
-      "includes": [
-        "scripts/verify.ts",
-        "src/infra/featureFlags/hooks/useGetBooleanFeatureFlag.ts"
-      ],
+      "includes": ["src/infra/featureFlags/hooks/useGetBooleanFeatureFlag.ts"],
       "linter": {
         "rules": {
           "nursery": {
@@ -131,7 +117,6 @@
     },
     {
       "includes": [
-        "scripts/skills.ts",
         "src/shared/uiKit/button/BaseButton.tsx",
         "src/shared/uiKit/button/ButtonWithIcon.tsx",
         "src/shared/uiKit/button/ButtonWithText.tsx"

@@ -9,7 +9,7 @@ interface Gate {
 
 interface Result {
   gate: Gate;
-  ok: boolean;
+  hasPassed: boolean;
   output: string;
   seconds: number;
 }
@@ -17,7 +17,7 @@ interface Result {
 const ROOT = join(import.meta.dirname, '..');
 const LOG_DIR = join(ROOT, 'node_modules', '.cache', 'verify');
 const TAIL_LINES = 40;
-const IN_CI = Boolean(process.env.CI);
+const IS_CI = Boolean(process.env.CI);
 
 const write = (text: string) => process.stdout.write(`${text}\n`);
 
@@ -41,12 +41,12 @@ const changedFiles = (): string[] => {
   return [...new Set(files)].filter((file) => existsSync(join(ROOT, file)));
 };
 
-const gatesFor = (changed: boolean): Gate[] => {
+const gatesFor = (isChangedOnly: boolean): Gate[] => {
   const shared = [
     { args: [], script: 'check' },
     { args: [], script: 'typecheck' },
   ];
-  if (!changed) {
+  if (!isChangedOnly) {
     return [...shared, { args: [], script: 'test' }];
   }
   const files = changedFiles();
@@ -64,12 +64,16 @@ const run = (gate: Gate): Promise<Result> =>
     const child = spawn('bun', ['run', gate.script, ...gate.args], {
       cwd: ROOT,
     });
-    child.stdout.on('data', (chunk: Buffer) => chunks.push(chunk));
-    child.stderr.on('data', (chunk: Buffer) => chunks.push(chunk));
+    child.stdout.on('data', (chunk: Buffer) => {
+      chunks.push(chunk);
+    });
+    child.stderr.on('data', (chunk: Buffer) => {
+      chunks.push(chunk);
+    });
     child.on('close', (code) => {
       resolve({
         gate,
-        ok: code === 0,
+        hasPassed: code === 0,
         output: Buffer.concat(chunks).toString('utf8').trimEnd(),
         seconds: (performance.now() - start) / 1000,
       });
@@ -77,10 +81,10 @@ const run = (gate: Gate): Promise<Result> =>
   });
 
 const label = (result: Result) =>
-  `${result.ok ? 'ok  ' : 'FAIL'}  ${result.gate.script.padEnd(12)} ${result.seconds.toFixed(1)}s`;
+  `${result.hasPassed ? 'ok  ' : 'FAIL'}  ${result.gate.script.padEnd(12)} ${result.seconds.toFixed(1)}s`;
 
 const reportCi = (result: Result) => {
-  if (result.ok) {
+  if (result.hasPassed) {
     write(`::group::${label(result)}`);
     write(result.output);
     write('::endgroup::');
@@ -91,7 +95,7 @@ const reportCi = (result: Result) => {
 };
 
 const reportLocal = (result: Result) => {
-  if (result.ok) {
+  if (result.hasPassed) {
     write(label(result));
     return;
   }
@@ -103,7 +107,7 @@ const reportLocal = (result: Result) => {
   write(tail.map((line) => `    ${line}`).join('\n'));
 };
 
-const report = IN_CI ? reportCi : reportLocal;
+const report = IS_CI ? reportCi : reportLocal;
 const gates = gatesFor(process.argv.includes('--changed'));
 const results = await Promise.all(
   gates.map(async (gate) => {
@@ -112,7 +116,7 @@ const results = await Promise.all(
     return result;
   }),
 );
-const failed = results.filter((result) => !result.ok).map((result) => result.gate.script);
+const failed = results.filter((result) => !result.hasPassed).map((result) => result.gate.script);
 
 write(failed.length === 0 ? 'verify: ok' : `verify: FAIL (${failed.join(', ')})`);
 process.exit(failed.length === 0 ? 0 : 1);
