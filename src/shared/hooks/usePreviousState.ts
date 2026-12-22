@@ -1,11 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useState } from 'react';
 
 export const usePreviousState = <T>(value: T) => {
-  const ref = useRef<T>(value);
+  const [history, setHistory] = useState({ current: value, previous: value });
 
-  useEffect(() => {
-    ref.current = value;
-  }, [value]);
+  if (Object.is(value, history.current)) {
+    return history.previous;
+  }
 
-  return ref.current;
+  setHistory({ current: value, previous: history.current });
+
+  return history.current;
 };
