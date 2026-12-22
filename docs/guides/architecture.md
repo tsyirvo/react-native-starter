@@ -10,16 +10,16 @@ them.
 Each folder in `src/` has one responsibility. Keep code in the folder that owns
 it.
 
-| Folder             | Responsibility                                                                              |
-| ------------------ | ------------------------------------------------------------------------------------------- |
-| `src/app/`         | Expo Router routes and navigation. Each file is a route. Do not add other files here.       |
-| `src/application/` | App-wide workflows: demo auth, startup, app availability and updates, instrumentation.      |
-| `src/features/`    | User-facing flows with their UI and rules, for example `storeRating/`.                      |
-| `src/infra/`       | SDK integrations, storage, API scaffolding and runtime configuration.                       |
-| `src/shared/`      | Reusable UI, theme, hooks and utilities. No app-wide or feature-specific rules.             |
-| `src/assets/`      | Images and other media. Code uses them only through the `Assets` entry point.               |
-| `src/domain/`      | Pure models and rules. At this time: the user types and the subscription entitlement check. |
-| `src/testing/`     | Jest setup and React Native Testing Library helpers.                                        |
+| Folder             | Responsibility                                                                                              |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `src/app/`         | Expo Router routes and navigation. Each file is a route. Do not add other files here.                       |
+| `src/application/` | App-wide workflows: demo auth, subscription status, startup, app availability and updates, instrumentation. |
+| `src/features/`    | User-facing flows with their UI and rules, for example `storeRating/`.                                      |
+| `src/infra/`       | SDK integrations, storage, API scaffolding and runtime configuration.                                       |
+| `src/shared/`      | Reusable UI, theme, hooks and utilities. No app-wide or feature-specific rules.                             |
+| `src/assets/`      | Images and other media. Code uses them only through the `Assets` entry point.                               |
+| `src/domain/`      | Pure models and rules. At this time: the user types and the subscription entitlement check.                 |
+| `src/testing/`     | Jest setup and React Native Testing Library helpers.                                                        |
 
 ## Import rules
 
@@ -62,7 +62,7 @@ Some examples from the current code:
   production authentication.
 - Auth owns the purchase identity. It runs login and logout calls one at a
   time.
-- The subscription feature waits for `isPurchaseUserReady` before it reads
+- `application/subscription/` waits for `isPurchaseUserReady` before it reads
   entitlements. It ignores results that are for a previous user.
 - If the purchase SDK fails during sign-out, the app logs the error and signs
   the user out locally.

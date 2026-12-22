@@ -1,10 +1,9 @@
-import RevenueCat, {
-  type CustomerInfo,
-  PACKAGE_TYPE,
-  PRODUCT_TYPE,
-  type PurchasesEntitlementInfo,
-  type PurchasesPackage,
+import type {
+  CustomerInfo,
+  PurchasesEntitlementInfo,
+  PurchasesPackage,
 } from 'react-native-purchases';
+import RevenueCat, { PACKAGE_TYPE, PRODUCT_TYPE } from 'react-native-purchases';
 
 import { ErrorMonitoring } from '@/infra/monitoring';
 
@@ -151,21 +150,22 @@ describe('Purchase', () => {
     expect(RevenueCat.logOut).toHaveBeenCalledTimes(1);
   });
 
-  it.each([
-    ['none', {}, false],
-    ['premium', { premium: entitlement }, true],
-  ] as const)(
-    'reports paying status for active entitlements: %s',
-    async (_name, active, expected) => {
-      jest.mocked(RevenueCat.getCustomerInfo).mockResolvedValue({
-        ...customerInfo,
-        entitlements: { ...customerInfo.entitlements, active },
-      });
+  it.each<{
+    active: CustomerInfo['entitlements']['active'];
+    isPaying: boolean;
+    name: string;
+  }>([
+    { active: {}, isPaying: false, name: 'none' },
+    { active: { premium: entitlement }, isPaying: true, name: 'premium' },
+  ])('reports paying status for active entitlements: $name', async ({ active, isPaying }) => {
+    jest.mocked(RevenueCat.getCustomerInfo).mockResolvedValue({
+      ...customerInfo,
+      entitlements: { ...customerInfo.entitlements, active },
+    });
 
-      await expect(Purchase.isPayingUser()).resolves.toBe(expected);
-      expect(RevenueCat.getCustomerInfo).toHaveBeenCalledTimes(1);
-    },
-  );
+    await expect(Purchase.isPayingUser()).resolves.toBe(isPaying);
+    expect(RevenueCat.getCustomerInfo).toHaveBeenCalledTimes(1);
+  });
 
   it('removes exactly the customer listener that it registered', () => {
     const listener = jest.fn();
@@ -179,13 +179,27 @@ describe('Purchase', () => {
     expect(RevenueCat.removeCustomerInfoUpdateListener).toHaveBeenCalledWith(listener);
   });
 
-  it('reports a failed package purchase without rejecting', async () => {
-    const error = new Error('purchase unavailable');
-    jest.mocked(RevenueCat.purchasePackage).mockRejectedValueOnce(error);
-
-    await expect(Purchase.makePurchase(monthlyPackage)).resolves.toBeUndefined();
+  it('returns purchased when the store completes the purchase', async () => {
+    await expect(Purchase.makePurchase(monthlyPackage)).resolves.toBe('purchased');
 
     expect(RevenueCat.purchasePackage).toHaveBeenCalledWith(monthlyPackage);
+  });
+
+  it('returns cancelled without a report when the user cancels', async () => {
+    const error = Object.assign(new Error('Purchase was cancelled.'), { code: '1' });
+    jest.mocked(RevenueCat.purchasePackage).mockRejectedValueOnce(error);
+
+    await expect(Purchase.makePurchase(monthlyPackage)).resolves.toBe('cancelled');
+
+    expect(ErrorMonitoring.exception).not.toHaveBeenCalled();
+  });
+
+  it('returns failed and reports the error when the store fails', async () => {
+    const error = Object.assign(new Error('There was a problem with the store.'), { code: '2' });
+    jest.mocked(RevenueCat.purchasePackage).mockRejectedValueOnce(error);
+
+    await expect(Purchase.makePurchase(monthlyPackage)).resolves.toBe('failed');
+
     expect(ErrorMonitoring.exception).toHaveBeenCalledWith(error);
   });
 });

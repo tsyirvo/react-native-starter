@@ -1,9 +1,9 @@
 import { useFeatureFlagWithPayload } from 'posthog-react-native';
 import type { ReactNode } from 'react';
-import type { CustomerInfo, PurchasesOfferings } from 'react-native-purchases';
 
 import { useAuthContext } from '@/application/auth';
 import { Logger } from '@/infra/logger';
+import type { CustomerInfo, PurchasesOfferings } from '@/infra/purchase';
 import { Purchase } from '@/infra/purchase';
 import { act, renderHook, waitFor } from '@/testing';
 

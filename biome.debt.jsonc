@@ -5,7 +5,6 @@
     {
       "includes": [
         "scripts/skills.ts",
-        "src/infra/purchase/__tests__/purchase.test.ts",
         "src/shared/a11y/utils/busyState.ts",
         "src/shared/hooks/useDebouncedFunction.ts",
         "src/shared/hooks/useWhyDidYouUpdate.ts",
@@ -94,7 +93,6 @@
     },
     {
       "includes": [
-        "src/app/_layout.tsx",
         "src/application/instrumentation/hooks/useAppScreenTracking.ts",
         "src/shared/hooks/usePress.ts",
         "src/shared/uiKit/button/BaseButton.tsx",
@@ -178,24 +176,12 @@
       }
     },
     {
-      "includes": ["src/infra/purchase/__tests__/purchase.test.ts"],
-      "linter": {
-        "rules": {
-          "style": {
-            "useImportType": "warn"
-          }
-        }
-      }
-    },
-    {
       "includes": [
         "src/infra/analytics/analytics.ts",
         "src/infra/featureFlags/featureFlags.ts",
         "src/infra/monitoring/errorMonitoring.ts",
         "src/infra/monitoring/observeMonitoring.ts",
         "src/infra/monitoring/performanceMonitoring.ts",
-        "src/infra/permissions/permissions.ts",
-        "src/infra/purchase/purchase.ts",
         "src/infra/toaster/toaster.ts"
       ],
       "linter": {

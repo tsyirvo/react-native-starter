@@ -1,89 +1,107 @@
 import type { CustomerInfo, LOG_LEVEL, PurchasesPackage } from 'react-native-purchases';
-import RevenueCat, { LOG_LEVEL as PURCHASES_LOG_LEVEL } from 'react-native-purchases';
+import RevenueCat, {
+  PURCHASES_ERROR_CODE,
+  LOG_LEVEL as PURCHASES_LOG_LEVEL,
+} from 'react-native-purchases';
 
 import type { User } from '@/domain/entities';
 import { hasActiveEntitlements } from '@/domain/subscription';
 import { config, IS_IOS } from '@/infra/config';
 import { ErrorMonitoring } from '@/infra/monitoring';
 
+import type { PurchaseOutcome } from './purchase.types';
+
 const API_KEY = IS_IOS ? config.revenueCatAppleApiKey : config.revenueCatAndroidApiKey;
 
-class PurchaseClass {
-  /* ***** *****  Setup  ***** ***** */
+const setLogLevel = async (logLevel: LOG_LEVEL) => {
+  await RevenueCat.setLogLevel(logLevel);
+};
 
-  init() {
-    RevenueCat.configure({ apiKey: API_KEY });
+const init = () => {
+  RevenueCat.configure({ apiKey: API_KEY });
 
-    void this.setLogLevel(PURCHASES_LOG_LEVEL.ERROR);
-  }
+  void setLogLevel(PURCHASES_LOG_LEVEL.ERROR);
+};
 
-  async setLogLevel(logLevel: LOG_LEVEL) {
-    await RevenueCat.setLogLevel(logLevel);
-  }
+const setAttributes = async (attributes: Record<string, string | null>) => {
+  await RevenueCat.setAttributes(attributes);
+};
 
-  /* ***** *****  User related  ***** ***** */
+const setUser = async (user: User) => {
+  await RevenueCat.logIn(user.id);
+  await RevenueCat.setEmail(user.email);
+  await setAttributes({
+    $posthogUserId: user.id,
+  });
+};
 
-  async setUser(user: User) {
-    await RevenueCat.logIn(user.id);
-    await RevenueCat.setEmail(user.email);
-    await this.setAttributes({
-      $posthogUserId: user.id,
-    });
-  }
+const clearUser = async () => {
+  await RevenueCat.logOut();
+};
 
-  async clearUser() {
-    await RevenueCat.logOut();
-  }
+const invalidateUserInformationsCache = async () => {
+  await RevenueCat.invalidateCustomerInfoCache();
+};
 
-  async setAttributes(attributes: Record<string, string | null>) {
-    await RevenueCat.setAttributes(attributes);
-  }
+const getUserInformations = async () => await RevenueCat.getCustomerInfo();
 
-  async invalidateUserInformationsCache() {
-    await RevenueCat.invalidateCustomerInfoCache();
-  }
+const isPayingUser = async () => {
+  const customerInfo = await getUserInformations();
 
-  async getUserInformations() {
-    return await RevenueCat.getCustomerInfo();
-  }
+  return hasActiveEntitlements(customerInfo.entitlements.active);
+};
 
-  async isPayingUser() {
-    const customerInfo = await this.getUserInformations();
+const getOfferings = async () => await RevenueCat.getOfferings();
 
-    return hasActiveEntitlements(customerInfo.entitlements.active);
-  }
+const restorePurchases = async () => {
+  await RevenueCat.restorePurchases();
+};
 
-  /* ***** *****  RevenueCat  ***** ***** */
+const syncPurchases = async () => {
+  await RevenueCat.syncPurchasesForResult();
+};
 
-  async getOfferings() {
-    return await RevenueCat.getOfferings();
-  }
+const isPurchaseCancelled = (error: unknown) =>
+  error instanceof Error &&
+  'code' in error &&
+  error.code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR;
 
-  async restorePurchases() {
-    await RevenueCat.restorePurchases();
-  }
+const makePurchase = async (purchasedPackage: PurchasesPackage): Promise<PurchaseOutcome> => {
+  try {
+    await RevenueCat.purchasePackage(purchasedPackage);
 
-  async syncPurchases() {
-    await RevenueCat.syncPurchasesForResult();
-  }
-
-  async makePurchase(purchasedPackage: PurchasesPackage) {
-    try {
-      await RevenueCat.purchasePackage(purchasedPackage);
-    } catch (error) {
-      ErrorMonitoring.exception(error);
+    return 'purchased';
+  } catch (error) {
+    if (isPurchaseCancelled(error)) {
+      return 'cancelled';
     }
+
+    ErrorMonitoring.exception(error);
+
+    return 'failed';
   }
+};
 
-  /* ***** *****  Listeners  ***** ***** */
+const customerListener = (callback: (customerInfo: CustomerInfo) => void) => {
+  RevenueCat.addCustomerInfoUpdateListener(callback);
 
-  customerListener(callback: (customerInfo: CustomerInfo) => void) {
-    RevenueCat.addCustomerInfoUpdateListener(callback);
+  return () => {
+    RevenueCat.removeCustomerInfoUpdateListener(callback);
+  };
+};
 
-    return () => {
-      RevenueCat.removeCustomerInfoUpdateListener(callback);
-    };
-  }
-}
-
-export const Purchase = new PurchaseClass();
+export const Purchase = {
+  clearUser,
+  customerListener,
+  getOfferings,
+  getUserInformations,
+  init,
+  invalidateUserInformationsCache,
+  isPayingUser,
+  makePurchase,
+  restorePurchases,
+  setAttributes,
+  setLogLevel,
+  setUser,
+  syncPurchases,
+};
