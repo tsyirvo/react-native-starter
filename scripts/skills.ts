@@ -22,15 +22,17 @@ const lock = z
   })
   .parse(JSON.parse(readFileSync('skills-lock.json', 'utf8')));
 
-const reportRevision = (
-  name: string,
-  entry: (typeof lock.skills)[string],
-  refs: Map<string | undefined, string | undefined>,
-  head: string,
-) => {
+interface ReportRevisionParams {
+  entry: (typeof lock.skills)[string];
+  head: string;
+  name: string;
+  refs: Map<string | undefined, string | undefined>;
+}
+
+const reportRevision = ({ entry, head, name, refs }: ReportRevisionParams) => {
   const pinned = COMMIT.test(entry.ref)
     ? entry.ref
-    : refs.get(`refs/tags/${entry.ref}^{}`) || refs.get(`refs/tags/${entry.ref}`);
+    : (refs.get(`refs/tags/${entry.ref}^{}`) ?? refs.get(`refs/tags/${entry.ref}`));
   if (!pinned) {
     throw new Error(`Cannot resolve pinned tag ${entry.ref}.`);
   }
@@ -77,7 +79,7 @@ const check = () => {
         throw new Error('Remote default-branch HEAD is unavailable.');
       }
       for (const [name, entry] of skills) {
-        reportRevision(name, entry, refs, head);
+        reportRevision({ entry, head, name, refs });
       }
     } catch (error) {
       console.error(`${source}: check failed`, error);

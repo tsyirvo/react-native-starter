@@ -5,8 +5,8 @@ interface ModuleResolution {
   type: 'empty' | 'sourceFile';
 }
 
-const resolveModules = (appEnv: string, flag: string): ModuleResolution[][] =>
-  JSON.parse(
+const resolveModules = (appEnv: string, flag: string): ModuleResolution[][] => {
+  const resolutions: ModuleResolution[][] = JSON.parse(
     execFileSync(
       'node',
       [
@@ -49,6 +49,9 @@ const resolveModules = (appEnv: string, flag: string): ModuleResolution[][] =>
       },
     ),
   );
+
+  return resolutions;
+};
 
 describe('Storybook Metro integration', () => {
   it.each([

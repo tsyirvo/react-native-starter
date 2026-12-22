@@ -13,6 +13,15 @@
   },
   "linter": {
     "rules": {
+      "nursery": {
+        // `||` is right between booleans: `false ?? true` gives `false`.
+        "useNullishCoalescing": {
+          "level": "error",
+          "options": {
+            "ignorePrimitives": { "boolean": true }
+          }
+        }
+      },
       "style": {
         // Shared client state lives behind `@/infra/store` hooks and actions.
         // The UI kit has no root barrel: it would load every component's
@@ -44,6 +53,12 @@
     }
   },
   "overrides": [
+    {
+      "includes": ["src/testing/setup.ts"],
+      "javascript": {
+        "globals": ["jest"]
+      }
+    },
     {
       // Route filenames are URL segments, so they follow Expo Router's kebab-case.
       "includes": ["src/app/**"],

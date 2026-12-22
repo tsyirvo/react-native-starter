@@ -3,52 +3,39 @@ import { productTrackingClient, registerDeviceProperties } from '@/infra/product
 
 import type { AnalyticsType } from './analytics.types';
 
-class AnalyticsClass {
-  private _getCurrentUserId() {
-    return productTrackingClient.getDistinctId();
-  }
-  /* ***** *****  User related  ***** ***** */
+const getCurrentUserId = () => productTrackingClient.getDistinctId();
 
-  setUser(user: User) {
+export const Analytics = {
+  reset: () => {
+    productTrackingClient.reset();
+    registerDeviceProperties();
+  },
+
+  setUser: (user: User) => {
     productTrackingClient.identify(user.id, {
       email: user.email,
     });
-  }
+  },
 
-  reset() {
-    productTrackingClient.reset();
-    registerDeviceProperties();
-  }
-
-  /* ***** *****  Properties  ***** ***** */
-
-  setUserProperty(
+  setUserProperty: (
     propertyName: AnalyticsType.PropertyNames,
     propertyValue: AnalyticsType.ValidPropertyType,
-  ) {
-    const userId = this._getCurrentUserId();
-
-    productTrackingClient.identify(userId, {
+  ) => {
+    productTrackingClient.identify(getCurrentUserId(), {
       [propertyName]: propertyValue,
     });
-  }
+  },
 
-  unsetUserProperty(propertyName: AnalyticsType.PropertyNames) {
-    const userId = this._getCurrentUserId();
-
-    productTrackingClient.identify(userId, {
-      [propertyName]: null,
-    });
-  }
-
-  /* ***** *****  Events  ***** ***** */
-
-  trackEvent(
+  trackEvent: (
     eventName: AnalyticsType.EventNames,
     properties?: Record<string, AnalyticsType.JsonType>,
-  ) {
+  ) => {
     productTrackingClient.capture(eventName, properties);
-  }
-}
+  },
 
-export const Analytics = new AnalyticsClass();
+  unsetUserProperty: (propertyName: AnalyticsType.PropertyNames) => {
+    productTrackingClient.identify(getCurrentUserId(), {
+      [propertyName]: null,
+    });
+  },
+};

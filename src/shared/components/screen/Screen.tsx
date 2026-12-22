@@ -16,9 +16,11 @@ interface ScreenProps {
   testID?: string;
 }
 
+const NO_EDGES: Edge[] = [];
+
 export const Screen = ({
   children,
-  edges = [],
+  edges = NO_EDGES,
   bg = 'bg_base',
   px = 'zero',
   py = 'zero',

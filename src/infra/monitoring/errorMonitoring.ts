@@ -19,111 +19,107 @@ export const routingInstrumentation = Sentry.reactNavigationIntegration({
   enableTimeToInitialDisplay: true,
 });
 
-class ErrorMonitoringClass {
-  /* ***** *****  Setup  ***** ***** */
+const setSessionTags = () => {
+  Sentry.setExtras({
+    deviceYearClass: Device.deviceYearClass,
+    linkingUri: Constants.linkingUri,
+    manifest: Updates.manifest,
+  });
 
-  init() {
-    const sampleRate = config.env === 'production' ? prodSampleRate : fullSampleRate;
-    const isEnabled = config.env !== 'development';
+  Sentry.setTag('isTestDevice', isTestDevice());
+  Sentry.setTag('expoChannel', Updates.channel);
+  Sentry.setTag('appVersion', Application.nativeApplicationVersion);
+  Sentry.setTag('deviceId', Constants.sessionId);
+  Sentry.setTag('executionEnvironment', Constants.executionEnvironment);
+  Sentry.setTag('expoGoVersion', Constants.expoVersion);
+  Sentry.setTag('expoRuntimeVersion', Constants.expoRuntimeVersion);
+};
 
-    if (!config.sentryDsn) {
-      if (__DEV__) {
-        // biome-ignore lint/suspicious/noConsole: `@/infra/logger` imports this module, so using `Logger.dev` here would create a circular import.
-        console.log('Failed to initialize Sentry - No DSN found');
-      }
+const init = () => {
+  const sampleRate = config.env === 'production' ? prodSampleRate : fullSampleRate;
+  const isEnabled = config.env !== 'development';
 
-      return;
+  if (!config.sentryDsn) {
+    if (__DEV__) {
+      // biome-ignore lint/suspicious/noConsole: `@/infra/logger` imports this module, so using `Logger.dev` here would create a circular import.
+      console.log('Failed to initialize Sentry - No DSN found');
     }
 
-    Sentry.init({
-      beforeBreadcrumb(breadcrumb) {
-        if (typeof breadcrumb.data?.url === 'string' && APPLE_URL_REGEX.exec(breadcrumb.data.url)) {
-          return null;
-        }
-
-        if (breadcrumb.category === 'console') {
-          return null;
-        }
-
-        return breadcrumb;
-      },
-      debug: false,
-      denyUrls: [APPLE_URL_REGEX],
-      dsn: config.sentryDsn,
-      enableAppStartTracking: true,
-      enableAutoSessionTracking: true,
-      enabled: isEnabled,
-      // The native SDK ignores `enabled` and still reports native crashes.
-      enableNative: isEnabled,
-      enableNativeFramesTracking: true,
-      enableStallTracking: true,
-      enableUserInteractionTracing: true,
-      environment: config.env,
-      integrations: [routingInstrumentation],
-      tracesSampleRate: sampleRate,
-    });
-
-    this.setSessionTags();
+    return;
   }
 
-  setSessionTags() {
-    Sentry.setExtras({
-      deviceYearClass: Device.deviceYearClass,
-      linkingUri: Constants.linkingUri,
-      manifest: Updates.manifest,
-    });
+  Sentry.init({
+    beforeBreadcrumb(breadcrumb) {
+      if (typeof breadcrumb.data?.url === 'string' && APPLE_URL_REGEX.exec(breadcrumb.data.url)) {
+        return null;
+      }
 
-    Sentry.setTag('isTestDevice', isTestDevice());
-    Sentry.setTag('expoChannel', Updates.channel);
-    Sentry.setTag('appVersion', Application.nativeApplicationVersion);
-    Sentry.setTag('deviceId', Constants.sessionId);
-    Sentry.setTag('executionEnvironment', Constants.executionEnvironment);
-    Sentry.setTag('expoGoVersion', Constants.expoVersion);
-    Sentry.setTag('expoRuntimeVersion', Constants.expoRuntimeVersion);
-  }
+      if (breadcrumb.category === 'console') {
+        return null;
+      }
 
-  /* ***** *****  User related  ***** ***** */
+      return breadcrumb;
+    },
+    debug: false,
+    denyUrls: [APPLE_URL_REGEX],
+    dsn: config.sentryDsn,
+    enableAppStartTracking: true,
+    enableAutoSessionTracking: true,
+    enabled: isEnabled,
+    // The native SDK ignores `enabled` and still reports native crashes.
+    enableNative: isEnabled,
+    enableNativeFramesTracking: true,
+    enableStallTracking: true,
+    enableUserInteractionTracing: true,
+    environment: config.env,
+    integrations: [routingInstrumentation],
+    tracesSampleRate: sampleRate,
+  });
 
-  setUser(user: User) {
+  setSessionTags();
+};
+
+export const ErrorMonitoring = {
+  breadcrumbs: (breadcrumb: Sentry.Breadcrumb) => {
+    Sentry.addBreadcrumb(breadcrumb);
+  },
+
+  clearUser: () => {
+    Sentry.setUser(null);
+  },
+
+  context: (name: string, context: Record<string, unknown> | null) => {
+    Sentry.setContext(name, context);
+  },
+
+  event: (event: Event) => {
+    Sentry.captureEvent(event);
+  },
+
+  exception: (exception: unknown) => {
+    Sentry.captureException(exception);
+  },
+
+  init,
+
+  message: (message: string, context?: Parameters<typeof Sentry.captureMessage>[1]) => {
+    Sentry.captureMessage(message, context);
+  },
+
+  scope: (callback: (scope: Scope) => void) => {
+    Sentry.withScope(callback);
+  },
+
+  setSessionTags,
+
+  setUser: (user: User) => {
     Sentry.setUser({
       email: user.email,
       id: user.id,
     });
-  }
+  },
 
-  clearUser() {
-    Sentry.setUser(null);
-  }
-
-  /* ***** *****  Monitoring  ***** ***** */
-
-  event(event: Event) {
-    Sentry.captureEvent(event);
-  }
-
-  exception(exception: unknown) {
-    Sentry.captureException(exception);
-  }
-
-  message(message: string, context?: Parameters<typeof Sentry.captureMessage>[1]) {
-    Sentry.captureMessage(message, context);
-  }
-
-  tag(key: string, value: Primitives) {
+  tag: (key: string, value: Primitives) => {
     Sentry.setTag(key, value);
-  }
-
-  context(name: string, context: Record<string, unknown> | null) {
-    Sentry.setContext(name, context);
-  }
-
-  breadcrumbs(breadcrumb: Sentry.Breadcrumb) {
-    Sentry.addBreadcrumb(breadcrumb);
-  }
-
-  scope(callback: (scope: Scope) => void) {
-    Sentry.withScope(callback);
-  }
-}
-
-export const ErrorMonitoring = new ErrorMonitoringClass();
+  },
+};

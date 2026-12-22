@@ -1,10 +1,12 @@
 import { StyleSheet } from 'react-native';
-import type { NativeSafeAreaViewProps } from 'react-native-safe-area-context';
+import type { Edge, NativeSafeAreaViewProps } from 'react-native-safe-area-context';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 type SafeViewProps = NativeSafeAreaViewProps;
 
-export const SafeView = ({ edges = [], style, ...props }: SafeViewProps) => (
+const NO_EDGES: Edge[] = [];
+
+export const SafeView = ({ edges = NO_EDGES, style, ...props }: SafeViewProps) => (
   <SafeAreaView edges={edges} style={[styles.container, style]} {...props} />
 );
 

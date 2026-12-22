@@ -22,19 +22,19 @@ export const useA11yButtonProps = ({
 > => {
   const { t, i18n } = useTranslation();
 
-  const wasLoading = useRef(isLoading);
+  const wasLoadingRef = useRef(isLoading);
 
   useEffect(() => {
-    if (wasLoading.current && !isLoading) {
+    if (wasLoadingRef.current && !isLoading) {
       announce(t('a11y.loadingComplete'));
     }
 
-    wasLoading.current = isLoading;
+    wasLoadingRef.current = isLoading;
   }, [isLoading, t]);
 
   return {
     accessibilityHint: hint,
-    accessibilityLabel: busyLabel(label, isLoading, t('a11y.busy')),
+    accessibilityLabel: busyLabel({ busyText: t('a11y.busy'), isBusy: isLoading, label }),
     accessibilityLanguage: i18n.language,
     accessibilityRole: busyRole(isLoading, 'button'),
     accessibilityState: busyState(isLoading, {
