@@ -16,7 +16,6 @@
       "includes": [
         "src/application/instrumentation/hooks/useAppScreenTracking.ts",
         "src/shared/hooks/usePress.ts",
-        "src/shared/uiKit/button/BaseButton.tsx",
         "src/shared/utils/isPromise.ts"
       ],
       "linter": {
@@ -28,10 +27,7 @@
       }
     },
     {
-      "includes": [
-        "src/shared/a11y/hooks/__tests__/useA11yFocus.test.tsx",
-        "src/shared/uiKit/button/BaseButton.tsx"
-      ],
+      "includes": ["src/shared/a11y/hooks/__tests__/useA11yFocus.test.tsx"],
       "linter": {
         "rules": {
           "nursery": {

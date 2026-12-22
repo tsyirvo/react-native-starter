@@ -1,5 +1,4 @@
 import type React from 'react';
-import type { GestureResponderEvent } from 'react-native';
 import { View } from 'react-native';
 import Animated, {
   cancelAnimation,
@@ -50,21 +49,19 @@ export const BaseButton = ({
   const isVisuallyDisabled = isDisabled && !isLoading;
 
   const animatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
+    transform: [{ scale: scale.get() }],
   }));
 
   const handlePressIn = () => {
     cancelAnimation(scale);
 
-    scale.value = withTiming(targetScale, { duration: ANIMATION_DURATION });
+    scale.set(withTiming(targetScale, { duration: ANIMATION_DURATION }));
   };
 
   const handlePressOut = () => {
     cancelAnimation(scale);
 
-    scale.value = withTiming(REST_TARGET_SCALE, {
-      duration: ANIMATION_DURATION,
-    });
+    scale.set(withTiming(REST_TARGET_SCALE, { duration: ANIMATION_DURATION }));
   };
 
   const buttonStyle = getButtonStyle(variant, theme.colors);
@@ -74,7 +71,7 @@ export const BaseButton = ({
       {...a11yProps}
       disabled={isLoading || isDisabled}
       hitSlop={HIT_SLOP}
-      onPress={onPress as (event: GestureResponderEvent) => void}
+      onPress={onPress}
       onPressIn={handlePressIn}
       onPressOut={handlePressOut}
       style={[
