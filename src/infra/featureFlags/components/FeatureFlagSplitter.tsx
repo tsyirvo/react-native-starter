@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 import type { BooleanFeatureFlags } from '../featureFlags.types';
-import { useGetBooleanFeatureFlag } from '../hooks/useGetBooleanFeatureFlag';
+import { useIsFeatureFlagEnabled } from '../hooks/useIsFeatureFlagEnabled';
 
 export const FeatureFlagSplitter = ({
   children = null,
@@ -14,7 +14,7 @@ export const FeatureFlagSplitter = ({
   ifOff?: ReactNode;
   flagKey: BooleanFeatureFlags;
 }): ReactNode => {
-  const isEnabled = useGetBooleanFeatureFlag(flagKey);
+  const isEnabled = useIsFeatureFlagEnabled(flagKey);
 
   if (isEnabled) {
     return children ?? ifOn;

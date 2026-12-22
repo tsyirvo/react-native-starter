@@ -56,26 +56,6 @@
       }
     },
     {
-      "includes": ["src/infra/featureFlags/hooks/useGetBooleanFeatureFlag.ts"],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "noUselessTypeConversion": "warn"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/infra/featureFlags/hooks/useGetBooleanFeatureFlag.ts"],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "useConsistentBooleanName": "warn"
-          }
-        }
-      }
-    },
-    {
       "includes": [
         "src/shared/uiKit/button/BaseButton.tsx",
         "src/shared/uiKit/button/ButtonWithIcon.tsx",
