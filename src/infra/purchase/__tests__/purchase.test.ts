@@ -194,6 +194,15 @@ describe('Purchase', () => {
     expect(ErrorMonitoring.exception).not.toHaveBeenCalled();
   });
 
+  it('returns pending without a report when the purchase waits for approval or payment', async () => {
+    const error = Object.assign(new Error('The payment is pending.'), { code: '20' });
+    jest.mocked(RevenueCat.purchasePackage).mockRejectedValueOnce(error);
+
+    await expect(Purchase.makePurchase(monthlyPackage)).resolves.toBe('pending');
+
+    expect(ErrorMonitoring.exception).not.toHaveBeenCalled();
+  });
+
   it('returns failed and reports the error when the store fails', async () => {
     const error = Object.assign(new Error('There was a problem with the store.'), { code: '2' });
     jest.mocked(RevenueCat.purchasePackage).mockRejectedValueOnce(error);

@@ -61,10 +61,8 @@ const syncPurchases = async () => {
   await RevenueCat.syncPurchasesForResult();
 };
 
-const isPurchaseCancelled = (error: unknown) =>
-  error instanceof Error &&
-  'code' in error &&
-  error.code === PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR;
+const hasPurchaseErrorCode = (error: unknown, code: PURCHASES_ERROR_CODE) =>
+  error instanceof Error && 'code' in error && error.code === code;
 
 const makePurchase = async (purchasedPackage: PurchasesPackage): Promise<PurchaseOutcome> => {
   try {
@@ -72,8 +70,12 @@ const makePurchase = async (purchasedPackage: PurchasesPackage): Promise<Purchas
 
     return 'purchased';
   } catch (error) {
-    if (isPurchaseCancelled(error)) {
+    if (hasPurchaseErrorCode(error, PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR)) {
       return 'cancelled';
+    }
+
+    if (hasPurchaseErrorCode(error, PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR)) {
+      return 'pending';
     }
 
     ErrorMonitoring.exception(error);

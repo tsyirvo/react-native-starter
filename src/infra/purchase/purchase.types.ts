@@ -1,3 +1,3 @@
 export type EntitlementsType = 'pro';
 
-export type PurchaseOutcome = 'purchased' | 'cancelled' | 'failed';
+export type PurchaseOutcome = 'purchased' | 'pending' | 'cancelled' | 'failed';
