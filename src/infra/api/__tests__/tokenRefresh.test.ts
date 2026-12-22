@@ -1,4 +1,5 @@
 import type { QueryClient } from '@tanstack/react-query';
+import { hydrate } from '@tanstack/react-query';
 import * as SecureStore from 'expo-secure-store';
 
 import { act } from '@/testing';
@@ -189,5 +190,142 @@ describe('token refresh across a sign-out', () => {
     await flush();
 
     await expect(readTokens()).resolves.toEqual(nextUserSession);
+  });
+
+  it('keeps the tokens of a later refresh when an older query retry is unauthorized', async () => {
+    const firstRefresh = deferRefresh();
+    const slowRetry = Promise.withResolvers<string>();
+    const queryFn = unauthorizedOnce().mockReturnValueOnce(slowRetry.promise);
+    void queryClient.fetchQuery({ queryFn, queryKey: ['slow'] }).catch(() => undefined);
+    await flush();
+    await send(jest.fn().mockRejectedValue(new Error('401 Unauthorized')));
+    firstRefresh.resolve(refreshedTokens);
+    await flush();
+    jest.mocked(refreshToken).mockResolvedValue(nextUserTokens);
+    await send(unauthorizedOnce());
+
+    slowRetry.reject(new Error('401 Unauthorized'));
+    await flush();
+
+    await expect(readTokens()).resolves.toEqual(nextUserSession);
+  });
+
+  it.each([
+    { expected: noTokens, name: 'nobody is signed in', startNextSession: () => Promise.resolve() },
+    {
+      expected: nextUserSession,
+      name: 'the next user is signed in',
+      startNextSession: () => signIn(nextUserTokens),
+    },
+  ])(
+    'drops a mutation of the previous user that is unauthorized when $name',
+    async ({ expected, startNextSession }) => {
+      jest.mocked(refreshToken).mockResolvedValue(refreshedTokens);
+      const response = Promise.withResolvers<string>();
+      const request = jest.fn().mockReturnValueOnce(response.promise).mockResolvedValue('data');
+      await send(request);
+
+      await signOut();
+      await startNextSession();
+      response.reject(new Error('401 Unauthorized'));
+      await flush();
+
+      await expect(readTokens()).resolves.toEqual(expected);
+      expect(request).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it('drops a query of the previous user that is unauthorized after the next sign-in', async () => {
+    jest.mocked(refreshToken).mockResolvedValue(refreshedTokens);
+    const response = Promise.withResolvers<string>();
+    const queryFn = jest.fn().mockReturnValueOnce(response.promise).mockResolvedValue('data');
+    void queryClient.fetchQuery({ queryFn, queryKey: ['profile'] }).catch(() => undefined);
+    await flush();
+
+    await signOut();
+    await signIn(nextUserTokens);
+    response.reject(new Error('401 Unauthorized'));
+    await flush();
+
+    await expect(readTokens()).resolves.toEqual(nextUserSession);
+    expect(queryFn).toHaveBeenCalledTimes(1);
+  });
+
+  it('refreshes for a mutation sent before the sign-in and unauthorized after it', async () => {
+    await signOut();
+    const response = Promise.withResolvers<string>();
+    const request = jest.fn().mockReturnValueOnce(response.promise).mockResolvedValue('data');
+    await send(request);
+
+    await signIn({ accessToken: 'signed-in-access', refreshToken: 'signed-in-refresh' });
+    jest.mocked(refreshToken).mockResolvedValue(nextUserTokens);
+    response.reject(new Error('401 Unauthorized'));
+    await flush();
+
+    await expect(readTokens()).resolves.toEqual(nextUserSession);
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+
+  it('refreshes for a mutation sent before an earlier refresh and unauthorized after it', async () => {
+    const response = Promise.withResolvers<string>();
+    const request = jest.fn().mockReturnValueOnce(response.promise).mockResolvedValue('data');
+    await send(request);
+    jest.mocked(refreshToken).mockResolvedValue(refreshedTokens);
+    await send(unauthorizedOnce());
+
+    response.reject(new Error('401 Unauthorized'));
+    await flush();
+
+    expect(request).toHaveBeenCalledTimes(2);
+  });
+
+  it('refreshes for the same mutation when it is sent again in the next session', async () => {
+    const request = jest
+      .fn()
+      .mockResolvedValueOnce('data')
+      .mockRejectedValueOnce(new Error('401 Unauthorized'))
+      .mockResolvedValue('data');
+    const mutation = queryClient.getMutationCache().build(queryClient, { mutationFn: request });
+    await mutation.execute(undefined);
+    await signOut();
+    await signIn(refreshedTokens);
+    jest.mocked(refreshToken).mockResolvedValue(nextUserTokens);
+
+    await mutation.execute(undefined).catch(() => undefined);
+    await flush();
+
+    await expect(readTokens()).resolves.toEqual(nextUserSession);
+    expect(request).toHaveBeenCalledTimes(3);
+  });
+
+  it('refreshes for a paused mutation restored from storage', async () => {
+    jest.mocked(refreshToken).mockResolvedValue(nextUserTokens);
+    const request = unauthorizedOnce();
+    queryClient.setMutationDefaults(['save'], { mutationFn: request });
+    hydrate(queryClient, {
+      mutations: [
+        {
+          mutationKey: ['save'],
+          state: {
+            context: undefined,
+            data: undefined,
+            error: null,
+            failureCount: 0,
+            failureReason: null,
+            isPaused: true,
+            status: 'pending',
+            submittedAt: 0,
+            variables: undefined,
+          },
+        },
+      ],
+      queries: [],
+    });
+
+    await queryClient.resumePausedMutations();
+    await flush();
+
+    await expect(readTokens()).resolves.toEqual(nextUserSession);
+    expect(request).toHaveBeenCalledTimes(2);
   });
 });
