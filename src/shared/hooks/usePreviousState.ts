@@ -1,9 +1,11 @@
 import { useState } from 'react';
 
+import { isDeepEqual } from '@/shared/utils';
+
 export const usePreviousState = <T>(value: T) => {
   const [history, setHistory] = useState({ current: value, previous: value });
 
-  if (Object.is(value, history.current)) {
+  if (isDeepEqual(value, history.current)) {
     return history.previous;
   }
 
