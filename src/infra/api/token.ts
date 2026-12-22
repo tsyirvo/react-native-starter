@@ -85,16 +85,11 @@ export const getAuthorizationHeader = async () => {
 /* ***** *****  Token handling  ***** ***** */
 
 // TODO(prod): Add actual refresh logic
-export const refreshToken = async () => {
+export const refreshToken = () => {
   getCachedRefreshToken();
 
-  const accessToken = 'newAccessToken';
-  const newRefreshToken = 'newRefreshToken';
-
-  await Promise.all([saveNewAccessToken(accessToken), saveNewRefreshToken(newRefreshToken)]);
-
-  return {
-    accessToken,
-    refreshToken: newRefreshToken,
-  };
+  return Promise.resolve({
+    accessToken: 'newAccessToken',
+    refreshToken: 'newRefreshToken',
+  });
 };
