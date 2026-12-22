@@ -2,7 +2,7 @@ import type { ViewProps } from 'react-native';
 import { View } from 'react-native';
 import { StyleSheet } from 'react-native-unistyles';
 
-import type { LayoutStyleProps } from './types';
+import type { LayoutStyleProps } from './types/primitiveLayout.types';
 import { splitLayoutProps } from './utils/splitLayoutProps';
 
 /* ***** *****  Types  ***** ***** */

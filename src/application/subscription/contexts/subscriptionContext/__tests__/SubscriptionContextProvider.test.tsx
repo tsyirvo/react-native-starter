@@ -7,7 +7,7 @@ import type { CustomerInfo, PurchasesOfferings } from '@/infra/purchase';
 import { Purchase } from '@/infra/purchase';
 import { act, renderHook, waitFor } from '@/testing';
 
-import { useSubscriptionContext } from '../../../hooks';
+import { useSubscriptionContext } from '../../../hooks/useSubscriptionContext';
 import { SubscriptionContextProvider } from '../SubscriptionContextProvider';
 
 jest.mock('@/application/auth', () => ({

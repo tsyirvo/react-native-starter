@@ -3,8 +3,8 @@ import { useUnistyles } from 'react-native-unistyles';
 import type { IconName } from '@/shared/icons';
 import { Icon } from '@/shared/icons';
 
-import type { ButtonVariant } from '../constants';
-import { getIconSize, getTextColor } from '../utils';
+import type { ButtonVariant } from '../constants/buttonVariants';
+import { getIconSize, getTextColor } from '../utils/buttonStyling.utils';
 
 interface InnerIconProps {
   iconName: IconName;

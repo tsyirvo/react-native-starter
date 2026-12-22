@@ -11,8 +11,8 @@ import { Button } from '@/shared/uiKit/button';
 import { Input } from '@/shared/uiKit/input';
 import { Stack } from '@/shared/uiKit/primitives';
 
-import type { LoginFormData } from '../utils';
-import { loginFormSchema } from '../utils';
+import type { LoginFormData } from '../utils/loginForm.validators';
+import { loginFormSchema } from '../utils/loginForm.validators';
 
 interface LoginFormProps {
   onFormSuccess: (data: UserLogin) => Promise<void>;

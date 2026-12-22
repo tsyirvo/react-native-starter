@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import { Box } from '@/shared/uiKit/primitives';
 
-import { useBootstrapApp } from '../../hooks';
+import { useBootstrapApp } from '../../hooks/useBootstrapApp';
 
 interface SplashscreenProps {
   children: ReactNode;

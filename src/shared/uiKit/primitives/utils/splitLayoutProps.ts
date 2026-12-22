@@ -1,4 +1,4 @@
-import type { LayoutStyleProps } from '../types';
+import type { LayoutStyleProps } from '../types/primitiveLayout.types';
 
 export const splitLayoutProps = <Props extends LayoutStyleProps>({
   align,

@@ -87,10 +87,12 @@ constants and types files for their role, such as `<name>.constants.ts` and
 - **Small packages:** a leaf package such as `shared/uiKit/input/` can keep
   its main component at the package root. A simple SDK adapter can keep its
   implementation and types together.
-- **Exports:** add a local `index.ts` for code that other folders import. The
-  module root exports only the public API. Code in a module does not import
-  from its own module root. Contexts and modules that are sensitive to
-  initialization order can use direct imports.
+- **Exports:** add an `index.ts` only at a module root or a UI kit group, for
+  code that other folders import. It exports only the public API, directly from the real files.
+  Do not add an `index.ts` to a subfolder, such as `hooks/` or `components/`,
+  only to re-export. Code in a module imports the real file, not its own module
+  root. Contexts and modules that are sensitive to initialization order can use
+  direct imports.
 - **UI kit imports:** `shared/uiKit/` has no root `index.ts`. Import each
   component group from its own entry, for example
   `@/shared/uiKit/primitives`. A root barrel loads the dependencies of all

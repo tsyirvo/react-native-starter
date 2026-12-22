@@ -191,21 +191,6 @@
           }
         }
       }
-    },
-    {
-      "includes": [
-        "src/shared/components/index.ts",
-        "src/shared/components/navigation/components/HeaderLeft.tsx",
-        "src/shared/components/navigation/components/index.ts",
-        "src/shared/components/navigation/index.ts"
-      ],
-      "linter": {
-        "rules": {
-          "suspicious": {
-            "noImportCycles": "warn"
-          }
-        }
-      }
     }
   ]
 }

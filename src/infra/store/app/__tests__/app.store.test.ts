@@ -39,7 +39,7 @@ const getPersistedPreferences = (): unknown => {
 // Isolate the store and persistence registry, but share the renderer's React.
 jest.doMock('react', () => React);
 let appStore: typeof import('../app.store');
-let resetStore: typeof import('../../utils').resetStore;
+let resetStore: typeof import('../../utils/resetStore').resetStore;
 
 const useAppStoreValues = () => ({
   appTheme: appStore.useAppTheme(),
@@ -53,7 +53,8 @@ describe('app store', () => {
 
     jest.isolateModules(() => {
       appStore = jest.requireActual<typeof import('../app.store')>('../app.store');
-      ({ resetStore } = jest.requireActual<typeof import('../../utils')>('../../utils'));
+      ({ resetStore } =
+        jest.requireActual<typeof import('../../utils/resetStore')>('../../utils/resetStore'));
     });
   });
   it('restores persisted preferences on launch', async () => {
