@@ -34,7 +34,7 @@ export const useA11yButtonProps = ({
 
   return {
     accessibilityHint: hint,
-    accessibilityLabel: busyLabel(label, isLoading, t('a11y.busy')),
+    accessibilityLabel: busyLabel({ busyText: t('a11y.busy'), isBusy: isLoading, label }),
     accessibilityLanguage: i18n.language,
     accessibilityRole: busyRole(isLoading, 'button'),
     accessibilityState: busyState(isLoading, {

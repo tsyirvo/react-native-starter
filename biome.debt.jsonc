@@ -4,7 +4,6 @@
   "overrides": [
     {
       "includes": [
-        "src/shared/a11y/utils/busyState.ts",
         "src/shared/hooks/useDebouncedFunction.ts",
         "src/shared/hooks/useWhyDidYouUpdate.ts",
         "src/shared/utils/debounce.ts"
@@ -13,29 +12,6 @@
         "rules": {
           "complexity": {
             "useMaxParams": "warn"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/features/home/components/Version.tsx"],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "noNestedTemplateLiterals": "warn"
-          }
-        }
-      }
-    },
-    {
-      "includes": [
-        "src/shared/components/screen/Screen.tsx",
-        "src/shared/uiKit/safeView/SafeView.tsx"
-      ],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "noReactObjectTypeAsDefaultProp": "warn"
           }
         }
       }

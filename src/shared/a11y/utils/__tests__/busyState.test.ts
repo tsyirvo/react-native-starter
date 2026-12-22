@@ -19,7 +19,7 @@ describe('busyState', () => {
     });
 
     it('appends the busy text to the label of a busy element', () => {
-      expect(busyLabel('Submit', true, 'busy')).toBe('Submit, busy');
+      expect(busyLabel({ busyText: 'busy', isBusy: true, label: 'Submit' })).toBe('Submit, busy');
     });
 
     it('keeps the busy flag out of the state', () => {
@@ -37,7 +37,7 @@ describe('busyState', () => {
     });
 
     it('keeps the label of a busy element unchanged', () => {
-      expect(busyLabel('Submit', true, 'busy')).toBe('Submit');
+      expect(busyLabel({ busyText: 'busy', isBusy: true, label: 'Submit' })).toBe('Submit');
     });
 
     it('adds the busy flag to the state', () => {
@@ -53,7 +53,7 @@ describe('busyState', () => {
       mockPlatform.isIOS = isIOS;
 
       expect(busyRole(false, 'button')).toBe('button');
-      expect(busyLabel('Submit', false, 'busy')).toBe('Submit');
+      expect(busyLabel({ busyText: 'busy', isBusy: false, label: 'Submit' })).toBe('Submit');
     }
   });
 });

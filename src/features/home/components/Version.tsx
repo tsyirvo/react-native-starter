@@ -15,12 +15,12 @@ export const Version = () => {
     return null;
   }
 
+  const buildSuffix = config.buildNumber ? `:${config.buildNumber}` : '';
+
   return (
     <Stack pb="spacing_8">
       <Stack align="flex-end" pt="spacing_32" px="spacing_24">
-        <Text variant="small">
-          {`Version: v${config.version}${config.buildNumber ? `:${config.buildNumber}` : ''}`}
-        </Text>
+        <Text variant="small">{`Version: v${config.version}${buildSuffix}`}</Text>
 
         {typeof config.runtimeVersion === 'string' && (
           <Text variant="small">{`Runtime: v${config.runtimeVersion}`}</Text>
