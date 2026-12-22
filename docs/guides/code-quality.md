@@ -32,14 +32,14 @@ Three files configure Biome:
   promises, type assertions, switch cases, naming and tests. Do not edit it in
   this repository.
 - `biome.jsonc` extends the base and `biome.debt.jsonc`. It holds only what
-  this repository needs: ignores, import boundaries and overrides.
+  this repository needs: ignores, import restrictions and overrides.
 - `biome.debt.jsonc` lists, rule by rule, the files that break a rule today.
   Biome reports them as warnings, so `bun run check` passes and the debt stays
   visible. A new file gets the full rule set.
 
 Follow these rules when you change the configuration:
 
-- Put repository rules in `biome.jsonc` as overrides: import boundaries,
+- Put repository rules in `biome.jsonc` as overrides: import restrictions,
   component options, or a rule that is off for one folder, with the reason.
 - Never add a path to `biome.debt.jsonc`. When you change a listed file, fix
   that rule in the file, then remove the path. Remove a rule entry when its list
@@ -66,14 +66,15 @@ Project-specific exceptions:
 
 ## Dependency graph
 
-`bun run depcruise` runs [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) with [depcruise.config.mjs](../../depcruise.config.mjs). The rules are in `depcruise.base.mjs`. `bun run check` runs it, so CI and the pre-push hook find import problems before review, and each app built from this starter begins with a clean graph. The check fails on:
+`bun run depcruise` runs [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) with [depcruise.config.mjs](../../depcruise.config.mjs). The shared rules are in `depcruise.base.mjs`, and `depcruise.config.mjs` adds the layer rules. `bun run check` runs it, so CI and the pre-push hook find import problems before review, and each app built from this starter begins with a clean graph. The check fails on:
 
 - an import cycle, also a cycle through type imports only;
 - an orphan: a module that imports nothing and that nothing imports;
 - an import that does not resolve, with the `.ios` and `.native` files that Metro picks;
 - a package that the nearest `package.json` does not list, lists in two fields, or lists only as a peer or optional dependency;
 - a package from `devDependencies` in shipped code (`src/`), outside tests, mocks, stories and config files. A type-only import is allowed;
-- an import of a test file, a deprecated package or a deprecated Node module.
+- an import of a test file, a deprecated package or a deprecated Node module;
+- an import that breaks the [import rules](architecture.md#import-rules) of the layers. Tests, stories and `src/testing/` are exempt. The error names the rule and says where to move the code.
 
 - `depcruise.debt.json` lists the violations of today. It was recorded once, when dependency-cruiser came in. Never add an entry after that.
 - When you fix a listed violation, run `bun run depcruise:debt`. It removes the fixed entries, and it never adds one.
