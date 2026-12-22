@@ -13,19 +13,6 @@
       }
     },
     {
-      "includes": [
-        "src/shared/hooks/usePress.ts",
-        "src/shared/utils/isPromise.ts"
-      ],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "noUnsafeTypeAssertion": "warn"
-          }
-        }
-      }
-    },
-    {
       "includes": ["src/shared/a11y/hooks/__tests__/useA11yFocus.test.tsx"],
       "linter": {
         "rules": {
