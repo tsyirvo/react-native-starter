@@ -96,6 +96,20 @@ describe('useDebouncedFunction', () => {
     expect(callback).toHaveBeenCalledTimes(1);
   });
 
+  it('should drop a pending trailing call on cancel', async () => {
+    const callback = jest.fn();
+    const { result } = await renderHook(() =>
+      useDebouncedFunction(callback, { leading: false, trailing: true, wait: 500 }),
+    );
+
+    result.current();
+    result.current.cancel();
+
+    jest.advanceTimersByTime(500);
+
+    expect(callback).not.toHaveBeenCalled();
+  });
+
   it('should drop a pending trailing call on unmount', async () => {
     const callback = jest.fn();
     const { result, unmount } = await renderHook(() =>
