@@ -1,4 +1,8 @@
+import { z } from 'zod';
+
 const VERSION_PATTERN = /^v?(?<major>0|[1-9]\d*)\.(?<minor>0|[1-9]\d*)\.(?<patch>0|[1-9]\d*)$/u;
+
+export const versionSchema = z.string().trim().regex(VERSION_PATTERN);
 
 const parseVersion = (version: string) => {
   const groups = VERSION_PATTERN.exec(version.trim())?.groups;

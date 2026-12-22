@@ -9,7 +9,6 @@
         "src/shared/a11y/utils/busyState.ts",
         "src/shared/hooks/useDebouncedFunction.ts",
         "src/shared/hooks/useWhyDidYouUpdate.ts",
-        "src/shared/utils/__tests__/versions.test.ts",
         "src/shared/utils/debounce.ts"
       ],
       "linter": {
@@ -97,7 +96,6 @@
       "includes": [
         "src/app/_layout.tsx",
         "src/application/instrumentation/hooks/useAppScreenTracking.ts",
-        "src/infra/featureFlags/hooks/useGetRemoteConfigSync.ts",
         "src/shared/hooks/usePress.ts",
         "src/shared/uiKit/button/BaseButton.tsx",
         "src/shared/utils/isPromise.ts"
@@ -123,8 +121,6 @@
     {
       "includes": [
         "scripts/verify.ts",
-        "src/application/appAvailability/hooks/useIsNewStoreVersionAvailable.ts",
-        "src/features/subscription/contexts/subscriptionContext/SubscriptionContextProvider.tsx",
         "src/infra/featureFlags/hooks/useGetBooleanFeatureFlag.ts"
       ],
       "linter": {

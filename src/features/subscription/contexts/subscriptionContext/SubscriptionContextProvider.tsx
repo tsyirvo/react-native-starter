@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import type { PurchasesOffering } from 'react-native-purchases';
+import type { PurchasesOfferings } from 'react-native-purchases';
 
 import { useAuthContext } from '@/application/auth';
 import type { User } from '@/domain/entities';
 import { hasActiveEntitlements } from '@/domain/subscription';
-import type { OfferingFlagType } from '@/infra/featureFlags';
-import { useGetRemoteConfigSync } from '@/infra/featureFlags';
+import { useGetRemoteConfig } from '@/infra/featureFlags';
 import { Logger } from '@/infra/logger';
 import { Purchase } from '@/infra/purchase';
 import { useRunOnMount } from '@/shared/hooks';
@@ -23,11 +22,12 @@ interface SubscriptionContextProviderProps {
 
 export const SubscriptionContextProvider = ({ children }: SubscriptionContextProviderProps) => {
   const [subscriptionStatus, setSubscriptionStatus] = useState<SubscriptionStatus | null>(null);
-  const [offeringToDisplay, setOfferingToDisplay] = useState<PurchasesOffering | null>(null);
+  const [offerings, setOfferings] = useState<PurchasesOfferings | null>(null);
 
   const { user, isPurchaseUserReady } = useAuthContext();
 
-  const { getFlagPayloadSync } = useGetRemoteConfigSync();
+  const { offering: selectedOfferingId } = useGetRemoteConfig('offering-to-display');
+  const offeringToDisplay = offerings?.all[selectedOfferingId] ?? offerings?.current ?? null;
 
   useEffect(() => {
     if (!(user && isPurchaseUserReady)) {
@@ -73,40 +73,25 @@ export const SubscriptionContextProvider = ({ children }: SubscriptionContextPro
   }, [user, isPurchaseUserReady]);
 
   useRunOnMount(() => {
-    const fetchOfferingToDisplay = async () => {
+    const fetchOfferings = async () => {
       try {
-        const offering = await Purchase.getOfferings();
-        const payload = getFlagPayloadSync<OfferingFlagType>('offering-to-display');
-
-        if (payload?.type === 'offering' && payload.offering) {
-          const remotelySelectedOffering = offering.all[payload.offering];
-
-          if (remotelySelectedOffering) {
-            setOfferingToDisplay(remotelySelectedOffering);
-          } else {
-            setOfferingToDisplay(offering.current);
-          }
-        } else {
-          setOfferingToDisplay(offering.current);
-        }
+        setOfferings(await Purchase.getOfferings());
       } catch (error) {
         Logger.error({
           error,
           level: 'warning',
           message: 'Failed to fetch offering to display',
         });
-
-        setOfferingToDisplay(null);
       }
     };
 
-    void fetchOfferingToDisplay();
+    void fetchOfferings();
   });
 
   const handleSetIsPayingUser = useCallback(
-    (newIsPayingUser: boolean) => {
+    (isPaying: boolean) => {
       if (user && isPurchaseUserReady) {
-        setSubscriptionStatus({ isPayingUser: newIsPayingUser, user });
+        setSubscriptionStatus({ isPayingUser: isPaying, user });
       }
     },
     [user, isPurchaseUserReady],

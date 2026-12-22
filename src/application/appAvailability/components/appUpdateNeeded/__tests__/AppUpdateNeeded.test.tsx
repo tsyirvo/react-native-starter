@@ -1,23 +1,28 @@
+import { useFeatureFlagWithPayload } from 'posthog-react-native';
 import { Linking } from 'react-native';
 
 import * as Config from '@/infra/config';
-import { useGetRemoteConfigSync } from '@/infra/featureFlags';
 import { Logger } from '@/infra/logger';
 import { render, screen, userEvent, waitFor } from '@/testing';
 
 import { AppUpdateNeeded } from '../AppUpdateNeeded';
 
-jest.mock('@/infra/featureFlags', () => ({ useGetRemoteConfigSync: jest.fn() }));
-
-const getFlagPayloadSync = jest.fn();
+const setLastSupportedVersion = (version: string) => {
+  jest
+    .mocked(useFeatureFlagWithPayload)
+    .mockImplementation((flagKey) =>
+      flagKey === 'last-supported-app-version'
+        ? [true, { type: 'version', version }]
+        : [undefined, undefined],
+    );
+};
 
 describe('AppUpdateNeeded', () => {
   beforeEach(() => {
     jest.useFakeTimers();
     jest.clearAllMocks();
     jest.replaceProperty(Config.config, 'version', '2.0.0');
-    getFlagPayloadSync.mockReturnValue(undefined);
-    jest.mocked(useGetRemoteConfigSync).mockReturnValue({ getFlagPayloadSync });
+    jest.mocked(useFeatureFlagWithPayload).mockReturnValue([undefined, undefined]);
     jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
   });
 
@@ -30,25 +35,34 @@ describe('AppUpdateNeeded', () => {
     await render(<AppUpdateNeeded />);
 
     expect(screen.queryByTestId('appUpdateNeeded-screen')).not.toBeOnTheScreen();
-    expect(getFlagPayloadSync).toHaveBeenCalledWith('last-supported-app-version');
   });
 
   it.each(['2.0.0', '1.0.0'])(
     'does not block a supported app for minimum version %s',
     async (version) => {
-      getFlagPayloadSync.mockReturnValue({ type: 'version', version });
+      setLastSupportedVersion(version);
       await render(<AppUpdateNeeded />);
 
       expect(screen.queryByTestId('appUpdateNeeded-screen')).not.toBeOnTheScreen();
     },
   );
 
+  it('blocks an unsupported app when the remote version arrives after the first render', async () => {
+    const { rerender } = await render(<AppUpdateNeeded />);
+    expect(screen.queryByTestId('appUpdateNeeded-screen')).not.toBeOnTheScreen();
+
+    setLastSupportedVersion('3.0.0');
+    await rerender(<AppUpdateNeeded />);
+
+    expect(screen.getByText('appUpdateNedeed.title')).toBeOnTheScreen();
+  });
+
   it.each([
     [true, 'https://apps.apple.com/app/123456789'],
     [false, 'market://details?id=com.example.starter&showAllReviews=true'],
   ])('blocks an unsupported app and opens its store (iOS: %s)', async (isIOS, url) => {
     jest.replaceProperty(Config, 'IS_IOS', isIOS);
-    getFlagPayloadSync.mockReturnValue({ type: 'version', version: '3.0.0' });
+    setLastSupportedVersion('3.0.0');
     const user = userEvent.setup();
     await render(<AppUpdateNeeded />);
 
@@ -62,7 +76,7 @@ describe('AppUpdateNeeded', () => {
   it('reports store-opening failures without dismissing the required update', async () => {
     const error = new Error('store unavailable');
     jest.mocked(Linking.openURL).mockRejectedValueOnce(error);
-    getFlagPayloadSync.mockReturnValue({ type: 'version', version: '3.0.0' });
+    setLastSupportedVersion('3.0.0');
     const user = userEvent.setup();
     await render(<AppUpdateNeeded />);
 
