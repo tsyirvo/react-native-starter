@@ -3,7 +3,8 @@ import { useEffect, useRef } from 'react';
 import { Logger } from '@/infra/logger';
 import { isDeepEqual } from '@/shared/utils';
 
-interface Props {
+interface WhyDidYouUpdateOptions {
+  name: string;
   onChangeFound?: (data: {
     changesObj: Record<
       string,
@@ -16,6 +17,7 @@ interface Props {
     >;
   }) => void;
   onNoChangeFound?: () => void;
+  props: Record<string, unknown>;
 }
 
 type ChangeObj = Record<
@@ -30,11 +32,12 @@ type ChangeObj = Record<
 
 const NO_OBJECTS = 0;
 
-export const useWhyDidYouUpdate = (
-  name: string,
-  props: Record<string, unknown>,
-  { onChangeFound, onNoChangeFound }: Props = {},
-) => {
+export const useWhyDidYouUpdate = ({
+  name,
+  onChangeFound,
+  onNoChangeFound,
+  props,
+}: WhyDidYouUpdateOptions) => {
   const previousPropsRef = useRef(props);
 
   useEffect(() => {

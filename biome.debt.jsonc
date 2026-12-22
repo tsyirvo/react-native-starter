@@ -3,16 +3,6 @@
   "root": false,
   "overrides": [
     {
-      "includes": ["src/shared/hooks/useWhyDidYouUpdate.ts"],
-      "linter": {
-        "rules": {
-          "complexity": {
-            "useMaxParams": "warn"
-          }
-        }
-      }
-    },
-    {
       "includes": ["src/shared/a11y/hooks/__tests__/useA11yFocus.test.tsx"],
       "linter": {
         "rules": {
