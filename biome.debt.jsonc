@@ -3,11 +3,7 @@
   "root": false,
   "overrides": [
     {
-      "includes": [
-        "src/shared/hooks/useDebouncedFunction.ts",
-        "src/shared/hooks/useWhyDidYouUpdate.ts",
-        "src/shared/utils/debounce.ts"
-      ],
+      "includes": ["src/shared/hooks/useWhyDidYouUpdate.ts"],
       "linter": {
         "rules": {
           "complexity": {
@@ -34,7 +30,6 @@
     {
       "includes": [
         "src/shared/a11y/hooks/__tests__/useA11yFocus.test.tsx",
-        "src/shared/hooks/useDebouncedFunction.ts",
         "src/shared/uiKit/button/BaseButton.tsx"
       ],
       "linter": {

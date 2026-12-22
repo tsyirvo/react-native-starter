@@ -1,29 +1,24 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 
-import type { DebouncedFunction, DebounceOptions } from '@/shared/utils';
+import type { DebounceOptions } from '@/shared/utils';
 import { debounce } from '@/shared/utils';
 
 export const useDebouncedFunction = <Args extends unknown[]>(
   fn: (...args: Args) => unknown,
-  wait = 500,
-  { leading = true, trailing = false }: DebounceOptions = {},
-): DebouncedFunction<Args> => {
+  { wait = 500, leading = true, trailing = false }: Partial<DebounceOptions> = {},
+) => {
   const fnRef = useRef(fn);
 
   useEffect(() => {
     fnRef.current = fn;
   }, [fn]);
 
-  const debounced = useMemo(
-    () =>
-      debounce((...args: Args) => fnRef.current(...args), wait, {
-        leading,
-        trailing,
-      }),
+  const debouncedRun = useMemo(
+    () => debounce((run: () => unknown) => run(), { leading, trailing, wait }),
     [leading, trailing, wait],
   );
 
-  useEffect(() => debounced.cancel, [debounced]);
+  useEffect(() => debouncedRun.cancel, [debouncedRun]);
 
-  return debounced;
+  return useCallback((...args: Args) => debouncedRun(() => fnRef.current(...args)), [debouncedRun]);
 };
