@@ -1,4 +1,6 @@
-import { changeLanguage } from '@/infra/i18n';
+import i18next from 'i18next';
+
+import '@/infra/i18n';
 import { act, renderHook } from '@/testing';
 
 import { DateFormats } from '../../date.types';
@@ -6,15 +8,13 @@ import { useFormatDate, useFormatDateRelative } from '../useDates';
 
 jest.unmock('i18next');
 jest.unmock('react-i18next');
-jest.mock('@/infra/analytics', () => ({ Analytics: { setUserProperty: jest.fn() } }));
-jest.mock('@/infra/toaster', () => ({ Toaster: { show: jest.fn() } }));
 
 const NOW = new Date('2026-01-11T15:30:00Z');
 
 describe('useDates', () => {
   beforeEach(async () => {
     jest.useFakeTimers({ now: NOW });
-    await changeLanguage('en');
+    await i18next.changeLanguage('en');
   });
 
   afterEach(() => jest.useRealTimers());
@@ -25,7 +25,7 @@ describe('useDates', () => {
     );
     expect(result.current).toBe('January 11, 2026');
 
-    await act(() => changeLanguage('fr'));
+    await act(() => i18next.changeLanguage('fr'));
 
     expect(result.current).toBe('11 janvier 2026');
   });
@@ -36,7 +36,7 @@ describe('useDates', () => {
     );
     expect(result.current).toBe('a day ago');
 
-    await act(() => changeLanguage('fr'));
+    await act(() => i18next.changeLanguage('fr'));
 
     expect(result.current).toBe('il y a un jour');
   });
