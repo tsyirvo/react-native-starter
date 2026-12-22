@@ -4,9 +4,18 @@ type SecureStoreKeys = 'jwtToken' | 'refreshToken';
 
 /* ***** *****  Secure store  ***** ***** */
 
-const saveToSecureStore = async (key: SecureStoreKeys, value: string) => {
-  await SecureStore.setItemAsync(key, value);
+let lastWrite: Promise<void> = Promise.resolve();
+
+// SecureStore can finish a write and a delete in any order. The last call must win.
+const runAfterLastWrite = (write: () => Promise<void>) => {
+  const result = lastWrite.then(write);
+  lastWrite = result.catch(() => undefined);
+
+  return result;
 };
+
+const saveToSecureStore = (key: SecureStoreKeys, value: string) =>
+  runAfterLastWrite(() => SecureStore.setItemAsync(key, value));
 
 const getFromSecureStore = async (key: SecureStoreKeys) => {
   const result = await SecureStore.getItemAsync(key);
@@ -14,9 +23,8 @@ const getFromSecureStore = async (key: SecureStoreKeys) => {
   return result;
 };
 
-const deleteFromSecureStore = async (key: SecureStoreKeys) => {
-  await SecureStore.deleteItemAsync(key);
-};
+const deleteFromSecureStore = (key: SecureStoreKeys) =>
+  runAfterLastWrite(() => SecureStore.deleteItemAsync(key));
 
 /* ***** *****  Cached token  ***** ***** */
 
@@ -45,6 +53,10 @@ const clearCachedAccessToken = () => {
 
 /* ***** *****  Token utils  ***** ***** */
 
+let tokenSessionId = 0;
+
+export const getTokenSessionId = () => tokenSessionId;
+
 export const saveNewAccessToken = async (token: string) => {
   setCachedAccessToken(token);
   await saveToSecureStore('jwtToken', token);
@@ -56,6 +68,7 @@ export const saveNewRefreshToken = async (token: string) => {
 };
 
 export const clearAccessAndRefreshTokens = async () => {
+  tokenSessionId += 1;
   clearCachedAccessToken();
   clearCachedRefreshToken();
 
