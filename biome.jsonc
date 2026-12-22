@@ -45,6 +45,13 @@
   },
   "overrides": [
     {
+      // Jest runs the setup file, so its globals exist there.
+      "includes": ["src/testing/setup.ts"],
+      "javascript": {
+        "globals": ["jest"]
+      }
+    },
+    {
       // Route filenames are URL segments, so they follow Expo Router's kebab-case.
       "includes": ["src/app/**"],
       "linter": {

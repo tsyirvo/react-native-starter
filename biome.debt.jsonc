@@ -18,36 +18,6 @@
       }
     },
     {
-      "includes": ["src/shared/uiKit/primitives/stories/Text.stories.tsx"],
-      "linter": {
-        "rules": {
-          "correctness": {
-            "noReactNativeRawText": "warn"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["src/testing/setup.ts"],
-      "linter": {
-        "rules": {
-          "correctness": {
-            "noUndeclaredVariables": "warn"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["__mocks__/react-native-mmkv.ts"],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "noDynamicDelete": "warn"
-          }
-        }
-      }
-    },
-    {
       "includes": ["src/features/home/components/Version.tsx"],
       "linter": {
         "rules": {
@@ -66,16 +36,6 @@
         "rules": {
           "nursery": {
             "noReactObjectTypeAsDefaultProp": "warn"
-          }
-        }
-      }
-    },
-    {
-      "includes": ["__tests__/metroConfig.test.ts"],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "noUnsafeReturn": "warn"
           }
         }
       }
