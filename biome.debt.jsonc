@@ -33,20 +33,6 @@
     },
     {
       "includes": [
-        "src/shared/uiKit/button/BaseButton.tsx",
-        "src/shared/uiKit/button/ButtonWithIcon.tsx",
-        "src/shared/uiKit/button/ButtonWithText.tsx"
-      ],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "useNullishCoalescing": "warn"
-          }
-        }
-      }
-    },
-    {
-      "includes": [
         "src/application/auth/hooks/useGetSessionState.ts",
         "src/infra/date/hooks/useDates.ts",
         "src/shared/a11y/hooks/__tests__/useA11yFocus.test.tsx",
