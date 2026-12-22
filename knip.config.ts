@@ -50,6 +50,8 @@ const config: KnipConfig = {
   ignoreDependencies: [
     // The expo package bundles it.
     'babel-preset-expo',
+    // jest.config.mjs reuses the copy that jest-expo resolves.
+    'babel-jest',
     // Named only as a string in buildCacheProvider.
     'eas-build-cache-provider',
     ...debt.ignoreDependencies,

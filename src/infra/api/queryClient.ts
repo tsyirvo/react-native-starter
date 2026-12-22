@@ -6,6 +6,7 @@ import { Logger } from '@/infra/logger';
 import { QueryClientStorage, storageKeys } from '@/infra/storage';
 
 import { GC_TIME, STALE_TIME, THIRTY_DAYS } from './constants/queryClient.constants';
+import { getTokenSessionId } from './token';
 import { refreshAccessTokenAndRetry } from './utils/requestFailureQueue';
 
 const asyncStoragePersister = createAsyncStoragePersister({
@@ -20,6 +21,8 @@ export const persistOptions: Omit<PersistQueryClientOptions, 'queryClient'> = {
 };
 
 export const createQueryClient = () => {
+  const mutationSessionIds = new WeakMap<object, number>();
+
   const client = new QueryClient({
     defaultOptions: {
       mutations: {
@@ -37,6 +40,14 @@ export const createQueryClient = () => {
       onError: (error, variables, _, mutation) => {
         // TODO(prod): Properly handle 401 errors based on API response
         if (error.message === '401 Unauthorized') {
+          const currentSessionId = getTokenSessionId();
+          // TanStack Query does not call `onMutate` for a paused mutation that it restores from storage.
+          const mutationSessionId = mutationSessionIds.get(mutation) ?? currentSessionId;
+
+          if (mutationSessionId !== currentSessionId) {
+            return;
+          }
+
           void refreshAccessTokenAndRetry({
             cacheEntry: mutation,
             retry: () => mutation.execute(variables),
@@ -47,6 +58,9 @@ export const createQueryClient = () => {
             message: 'Error while performing a mutation',
           });
         }
+      },
+      onMutate: (_variables, mutation) => {
+        mutationSessionIds.set(mutation, getTokenSessionId());
       },
       // biome-ignore lint/complexity/useMaxParams: TanStack Query sets the signature of `onSuccess`.
       onSuccess: (_data, _variables, _context, mutation) => {

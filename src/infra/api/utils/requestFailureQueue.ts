@@ -2,6 +2,7 @@ import { Logger } from '@/infra/logger';
 
 import {
   clearAccessAndRefreshTokens,
+  getTokenSessionId,
   refreshToken as requestNewAccessToken,
   saveNewAccessToken,
   saveNewRefreshToken,
@@ -12,9 +13,13 @@ interface UnauthorizedRequest {
   retry: () => Promise<unknown>;
 }
 
-let isRefreshing = false;
-let requestsToRetry = new Map<object, UnauthorizedRequest>();
-const retryingEntries = new WeakSet<object>();
+interface TokenRefresh {
+  requests: Map<object, UnauthorizedRequest>;
+  sessionId: number;
+}
+
+let currentRefresh: TokenRefresh | null = null;
+const retrySessionIds = new WeakMap<object, number>();
 
 const clearTokens = async () => {
   try {
@@ -28,7 +33,7 @@ const clearTokens = async () => {
 };
 
 const retryRequest = async ({ cacheEntry, retry }: UnauthorizedRequest) => {
-  retryingEntries.add(cacheEntry);
+  retrySessionIds.set(cacheEntry, getTokenSessionId());
 
   try {
     await retry();
@@ -38,48 +43,64 @@ const retryRequest = async ({ cacheEntry, retry }: UnauthorizedRequest) => {
       message: 'Error while retrying a request after a token refresh',
     });
   } finally {
-    retryingEntries.delete(cacheEntry);
+    retrySessionIds.delete(cacheEntry);
   }
 };
 
-const endRefreshAndTakeRequests = () => {
-  const requests = requestsToRetry;
-
-  isRefreshing = false;
-  requestsToRetry = new Map();
-
-  return [...requests.values()];
-};
-
-export const refreshAccessTokenAndRetry = async (request: UnauthorizedRequest) => {
-  if (retryingEntries.has(request.cacheEntry)) {
-    await clearTokens();
-
-    return;
-  }
-
-  requestsToRetry.set(request.cacheEntry, request);
-
-  if (isRefreshing) {
-    return;
-  }
-
-  isRefreshing = true;
-
+const refreshTokens = async (sessionId: number) => {
   try {
     const { accessToken, refreshToken } = await requestNewAccessToken();
 
-    await Promise.all([saveNewAccessToken(accessToken), saveNewRefreshToken(refreshToken)]);
+    if (sessionId === getTokenSessionId()) {
+      await Promise.all([saveNewAccessToken(accessToken), saveNewRefreshToken(refreshToken)]);
+    }
   } catch (error) {
-    endRefreshAndTakeRequests();
     Logger.error({
       error,
       message: 'Error while refreshing the access token',
     });
-    await clearTokens();
+
+    if (sessionId === getTokenSessionId()) {
+      await clearTokens();
+    }
+  }
+};
+
+export const refreshAccessTokenAndRetry = async (request: UnauthorizedRequest) => {
+  const sessionId = getTokenSessionId();
+  const retrySessionId = retrySessionIds.get(request.cacheEntry);
+
+  if (retrySessionId !== undefined) {
+    if (retrySessionId === sessionId) {
+      await clearTokens();
+    }
 
     return;
   }
 
-  await Promise.all(endRefreshAndTakeRequests().map(retryRequest));
+  if (currentRefresh?.sessionId === sessionId) {
+    currentRefresh.requests.set(request.cacheEntry, request);
+
+    return;
+  }
+
+  const refresh: TokenRefresh = {
+    requests: new Map([[request.cacheEntry, request]]),
+    sessionId,
+  };
+  currentRefresh = refresh;
+
+  await refreshTokens(sessionId);
+
+  // A refresh of a newer session can replace this one while it is pending.
+  if (currentRefresh === refresh) {
+    currentRefresh = null;
+  }
+
+  // A sign-out or a failed refresh clears the tokens, which ends the session.
+  if (sessionId !== getTokenSessionId()) {
+    return;
+  }
+
+  await Promise.all([...refresh.requests.values()].map(retryRequest));
 };

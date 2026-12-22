@@ -35,6 +35,9 @@ bunx jest --maxWorkers=4                       # try a different worker count
 ### How Jest runs
 
 - Local runs, the pre-commit hook and CI use the same `jest.config.mjs`.
+- React Compiler compiles the code that Jest runs, with the options of the app
+  build. Like the app build, it compiles every file outside `node_modules`, so
+  it also compiles components and hooks declared in a test.
 - Jest uses one worker less than the CPU count, at most 8. Above 8 workers,
   the suite gets no faster. Measure again when the suite or the CI hardware
   changes.
@@ -61,9 +64,13 @@ the base: it sets the shared options.
   `expo run` writes. Jest does not crawl them or run the tests they contain.
 
 `jest.config.mjs` adds only what this app needs: its alias, its setup files,
-its coverage scope and its resolver. To add a setup file, spread `SETUP_FILES`
-from the base. To transform more ESM packages, pass them to
-`transformIgnorePatterns([...])`.
+its coverage scope, its resolver and the transform that turns on React Compiler.
+To add a setup file, spread `SETUP_FILES` from the base. To transform more ESM
+packages, pass them to `transformIgnorePatterns([...])`.
+
+Expo CLI reads `experiments.reactCompiler` from `app.config.ts`, but `jest-expo`
+does not. If you change that flag or the compiler options, change the transform
+in `jest.config.mjs` too.
 
 ### Coverage
 
