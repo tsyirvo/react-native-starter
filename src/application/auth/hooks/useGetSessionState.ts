@@ -6,16 +6,16 @@ import { setIsBootstrappingApplication } from '@/infra/store';
 import { useGetUserSession } from './useGetUserSession';
 
 export const useGetSessionState = () => {
-  const hasSessionSettledRef = useRef(false);
+  const hasEndedBootstrapRef = useRef(false);
 
   const { isFetched, isError, error, failureCount } = useGetUserSession();
 
   useEffect(() => {
-    if (hasSessionSettledRef.current || !isFetched) {
+    if (hasEndedBootstrapRef.current || !isFetched) {
       return;
     }
 
-    hasSessionSettledRef.current = true;
+    hasEndedBootstrapRef.current = true;
 
     if (isError) {
       Logger.dev('Failed to fetch session on app bootstrap. Continuing without a session.', {
