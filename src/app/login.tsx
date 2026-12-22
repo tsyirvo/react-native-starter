@@ -1,31 +1,22 @@
-import { Stack as RouterStack, useRouter } from 'expo-router';
+import { Stack as RouterStack } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Keyboard, TouchableWithoutFeedback } from 'react-native';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { useAuthContext } from '$application/auth';
 import { Assets } from '$assets';
-import type { UserLogin } from '$domain/entities';
-import { LoginForm } from '$features/loginForm';
+import { LoginForm, useSignIn } from '$features/loginForm';
 import { Screen } from '$shared/components';
 import { Image } from '$shared/uiKit/image';
 import { Box, Stack, Text } from '$shared/uiKit/primitives';
 
 const Login = () => {
-  const router = useRouter();
   const { t } = useTranslation();
 
-  const { signIn } = useAuthContext();
+  const { signInAndOpenHome } = useSignIn();
 
   const dismissKeyboard = () => {
     Keyboard.dismiss();
-  };
-
-  const onFormSuccess = async (data: UserLogin) => {
-    await signIn(data);
-
-    router.replace('/');
   };
 
   return (
@@ -55,7 +46,7 @@ const Login = () => {
                   {t('loginScreen.title')}
                 </Text>
 
-                <LoginForm onFormSuccess={onFormSuccess} />
+                <LoginForm onFormSuccess={signInAndOpenHome} />
               </Stack>
             </Box>
           </TouchableWithoutFeedback>

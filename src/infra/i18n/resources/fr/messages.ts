@@ -103,6 +103,7 @@ export const messages: MessagesTypes = {
     submitButton: 'Se connecter',
   },
   loginScreen: {
+    signInError: 'La connexion a échoué. Réessayez.',
     title: 'React Native Template',
   },
   maintenanceMode: {

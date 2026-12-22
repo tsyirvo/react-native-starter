@@ -5,8 +5,6 @@
     {
       "includes": [
         "scripts/skills.ts",
-        "src/infra/api/queryClient.ts",
-        "src/infra/api/utils/requestFailureQueue.ts",
         "src/infra/purchase/__tests__/purchase.test.ts",
         "src/shared/a11y/utils/busyState.ts",
         "src/shared/hooks/useDebouncedFunction.ts",
@@ -124,18 +122,6 @@
     },
     {
       "includes": [
-        "src/application/bootstrap/hooks/__tests__/useBootstrapApp.test.ts"
-      ],
-      "linter": {
-        "rules": {
-          "nursery": {
-            "useCalledWith": "warn"
-          }
-        }
-      }
-    },
-    {
-      "includes": [
         "scripts/verify.ts",
         "src/application/appAvailability/hooks/useIsNewStoreVersionAvailable.ts",
         "src/features/subscription/contexts/subscriptionContext/SubscriptionContextProvider.tsx",
@@ -209,7 +195,6 @@
       "includes": [
         "src/infra/analytics/analytics.ts",
         "src/infra/featureFlags/featureFlags.ts",
-        "src/infra/logger/logger.ts",
         "src/infra/monitoring/errorMonitoring.ts",
         "src/infra/monitoring/observeMonitoring.ts",
         "src/infra/monitoring/performanceMonitoring.ts",

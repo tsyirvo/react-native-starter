@@ -1,5 +1,3 @@
-import type { Mutation, Query } from '@tanstack/react-query';
-
 import { Logger } from '$infra/logger';
 
 import {
@@ -9,65 +7,79 @@ import {
   saveNewRefreshToken,
 } from '../token';
 
+interface UnauthorizedRequest {
+  cacheEntry: object;
+  retry: () => Promise<unknown>;
+}
+
 let isRefreshing = false;
-let failedQueue: {
-  query?: Query<unknown, unknown, unknown>;
-  mutation?: Mutation<unknown, unknown>;
-  variables?: unknown;
-}[] = [];
+let requestsToRetry = new Map<object, UnauthorizedRequest>();
+const retryingEntries = new WeakSet<object>();
 
-const processFailedQueue = () => {
-  for (const { query, mutation, variables } of failedQueue) {
-    if (mutation) {
-      const { options } = mutation;
-
-      mutation.setOptions(options);
-      mutation.execute(variables).catch((error: unknown) => {
-        Logger.error({
-          error,
-          message: 'Error while executing a mutation from the failed queue',
-        });
-      });
-    }
-
-    if (query) {
-      query.fetch().catch((error: unknown) => {
-        Logger.error({
-          error,
-          message: 'Error while fetching a query from the failed queue',
-        });
-      });
-    }
-  }
-
-  isRefreshing = false;
-  failedQueue = [];
-};
-
-export const refreshAccessTokenAndRetry = async (
-  query?: Query<unknown, unknown, unknown>,
-  mutation?: Mutation<unknown, unknown>,
-  variables?: unknown,
-) => {
+const clearTokens = async () => {
   try {
-    if (isRefreshing) {
-      failedQueue.push({ mutation, query, variables });
-    } else {
-      isRefreshing = true;
-      failedQueue.push({ mutation, query, variables });
-
-      const { accessToken, refreshToken } = await requestNewAccessToken();
-
-      await Promise.all([saveNewAccessToken(accessToken), saveNewRefreshToken(refreshToken)]);
-
-      processFailedQueue();
-    }
-  } catch {
-    clearAccessAndRefreshTokens().catch((error: unknown) => {
-      Logger.error({
-        error,
-        message: 'Error while clearing the tokens',
-      });
+    await clearAccessAndRefreshTokens();
+  } catch (error) {
+    Logger.error({
+      error,
+      message: 'Error while clearing the tokens',
     });
   }
+};
+
+const retryRequest = async ({ cacheEntry, retry }: UnauthorizedRequest) => {
+  retryingEntries.add(cacheEntry);
+
+  try {
+    await retry();
+  } catch (error) {
+    Logger.error({
+      error,
+      message: 'Error while retrying a request after a token refresh',
+    });
+  } finally {
+    retryingEntries.delete(cacheEntry);
+  }
+};
+
+const endRefreshAndTakeRequests = () => {
+  const requests = requestsToRetry;
+
+  isRefreshing = false;
+  requestsToRetry = new Map();
+
+  return [...requests.values()];
+};
+
+export const refreshAccessTokenAndRetry = async (request: UnauthorizedRequest) => {
+  if (retryingEntries.has(request.cacheEntry)) {
+    await clearTokens();
+
+    return;
+  }
+
+  requestsToRetry.set(request.cacheEntry, request);
+
+  if (isRefreshing) {
+    return;
+  }
+
+  isRefreshing = true;
+
+  try {
+    const { accessToken, refreshToken } = await requestNewAccessToken();
+
+    await Promise.all([saveNewAccessToken(accessToken), saveNewRefreshToken(refreshToken)]);
+  } catch (error) {
+    endRefreshAndTakeRequests();
+    Logger.error({
+      error,
+      message: 'Error while refreshing the access token',
+    });
+    await clearTokens();
+
+    return;
+  }
+
+  await Promise.all(endRefreshAndTakeRequests().map(retryRequest));
 };

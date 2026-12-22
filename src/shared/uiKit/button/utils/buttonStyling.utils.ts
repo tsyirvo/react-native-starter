@@ -13,7 +13,7 @@ export const getTextColor = (variant: ButtonVariant): ThemeColors => {
   switch (variant) {
     case 'outline':
     case 'text':
-      return 'dark';
+      return 'content_primary';
     case 'text_compact':
       return 'core_primary';
     case 'outline_compact':
@@ -40,7 +40,7 @@ export const getLoaderColor = (variant: ButtonVariant): ThemeColors => {
     case 'outline_compact':
     case 'text':
     case 'text_compact':
-      return 'dark';
+      return 'content_primary';
     default:
       return 'clear';
   }

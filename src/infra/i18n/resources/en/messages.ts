@@ -100,6 +100,7 @@ export const messages = {
     submitButton: 'Login',
   },
   loginScreen: {
+    signInError: 'Sign-in failed. Try again.',
     title: 'React Native Template',
   },
   maintenanceMode: {

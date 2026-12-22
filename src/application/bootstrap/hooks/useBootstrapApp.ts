@@ -31,24 +31,27 @@ export const useBootstrapApp = () => {
   useGetSessionState();
 
   const onLayoutRootView = useCallback(() => {
-    (async () => {
+    void (async () => {
       if (config.isStorybookEnabled) {
         setIsBootstrappingInfra(false);
 
         return;
       }
 
-      bootstrapApp();
+      try {
+        bootstrapApp();
+      } catch (error) {
+        Logger.error({
+          error,
+          message: 'Failed to set up the app SDKs',
+        });
+      }
+
       await checkForOtaUpdate();
 
       // TODO(prod): add necessary bootstrap logic here
       setIsBootstrappingInfra(false);
-    })().catch((error: unknown) => {
-      Logger.error({
-        error,
-        message: 'Failed to bootstrap app SDKs or check for OTA update',
-      });
-    });
+    })();
   }, []);
 
   useEffect(() => {

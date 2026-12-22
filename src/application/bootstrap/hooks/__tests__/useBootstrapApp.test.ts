@@ -3,6 +3,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useGetSessionState } from '$application/auth';
 import { bootstrapApp } from '$infra/bootstrap';
 import { config } from '$infra/config';
+import { Logger } from '$infra/logger';
 import { useIsBootstrappingApplication } from '$infra/store';
 import { act, renderHook, waitFor } from '$testing';
 
@@ -33,7 +34,7 @@ describe('useBootstrapApp', () => {
       await Promise.resolve();
     });
 
-    expect(useGetSessionState).toHaveBeenCalled();
+    expect(useGetSessionState).toHaveBeenCalledWith();
     expect(bootstrapApp).not.toHaveBeenCalled();
     expect(checkForOtaUpdate).not.toHaveBeenCalled();
     expect(result.current.isAppReady).toBe(false);
@@ -70,5 +71,26 @@ describe('useBootstrapApp', () => {
 
     await waitFor(() => expect(result.current.isAppReady).toBe(true));
     expect(SplashScreen.hide).toHaveBeenCalledTimes(1);
+  });
+
+  it('opens the app and checks for updates when the SDK setup throws', async () => {
+    const error = new Error('SDK setup failed');
+    jest.mocked(bootstrapApp).mockImplementationOnce(() => {
+      throw error;
+    });
+    jest.mocked(useIsBootstrappingApplication).mockReturnValue(false);
+    const { result } = await renderHook(useBootstrapApp);
+
+    await act(async () => {
+      result.current.onLayoutRootView();
+      await Promise.resolve();
+    });
+
+    expect(result.current.isAppReady).toBe(true);
+    expect(checkForOtaUpdate).toHaveBeenCalledTimes(1);
+    expect(Logger.error).toHaveBeenCalledWith({
+      error,
+      message: 'Failed to set up the app SDKs',
+    });
   });
 });
