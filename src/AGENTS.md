@@ -14,7 +14,7 @@ Biome `noRestrictedImports` in `biome.jsonc` enforces these imports:
 | `@/shared/uiKit`                                   | Import a component group entry, not the root  |
 | `AccessibilityInfo`, Reanimated `useReducedMotion` | Only `shared/a11y/` imports them              |
 
-The infra wrappers here are `config`, `logger`, `toaster`, `haptics`, `date`, `i18n`, `monitoring` and `permissions`.
+The infra wrappers here are `config`, `logger`, `toaster`, `haptics`, `date`, `i18n`, `monitoring`, `analytics` and `permissions`.
 
 ## Where things live
 

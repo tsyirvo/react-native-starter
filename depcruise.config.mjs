@@ -1,6 +1,6 @@
 const NOT_SHIPPED = ['(^|/)(?:__tests__|stories)/', '^src/testing/'];
 const INFRA_WRAPPERS =
-  '^src/infra/(?:config|date|haptics|i18n|logger|monitoring|permissions|toaster)/';
+  '^src/infra/(?:analytics|config|date|haptics|i18n|logger|monitoring|permissions|toaster)/';
 
 /** @type {import('dependency-cruiser').IConfiguration} */
 const config = {
