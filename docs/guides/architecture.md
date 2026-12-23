@@ -32,10 +32,14 @@ it.
 - Routes in `app/` combine `features`, `application` and `shared`.
   No other folder imports from `app/`.
 - `application` can call `infra` adapters directly.
-- `features` and `shared` can import the infra wrappers that hold no app state
-  and no backend: the logger, toaster, haptics, dates, i18n, monitoring,
-  permissions and runtime config. They reach every other adapter (stores,
-  analytics, feature flags, purchases, auth) through `application`.
+- `features` and `shared` can import the infra wrappers that give their caller
+  no app state and no backend data: the logger, toaster, haptics, dates, i18n,
+  monitoring, analytics, permissions and runtime config. They reach every
+  other adapter (stores, feature flags, purchases, auth) through
+  `application`.
+- A feature calls `Analytics.trackEvent` directly. The calls that set the
+  analytics user (`setUser`, `setUserProperty` and `reset`) stay outside
+  `features`.
 - A feature imports another feature only through its `index.ts`.
 
 The `application` rule is a deliberate exception to strict Clean Architecture.
