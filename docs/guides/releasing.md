@@ -158,6 +158,9 @@ OTA updates are enabled only for production builds. `updates.enabled` depends
 on `APP_ENV=production`. An OTA update sends JavaScript and asset changes to a
 store version that users already have, with no store review.
 
+The app never waits for an update. `expo-updates` downloads it in the
+background at a cold start, and applies it at the next cold start.
+
 OTA updates are not releases. They do not change the version, add a tag or go
 through the release PR.
 

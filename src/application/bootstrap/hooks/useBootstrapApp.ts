@@ -7,8 +7,6 @@ import { config } from '@/infra/config';
 import { Logger } from '@/infra/logger';
 import { useIsBootstrappingApplication } from '@/infra/store';
 
-import { checkForOtaUpdate } from '../utils/checkForOtaUpdate';
-
 SplashScreen.preventAutoHideAsync().catch((error: unknown) => {
   Logger.error({
     error,
@@ -31,27 +29,23 @@ export const useBootstrapApp = () => {
   useGetSessionState();
 
   const onLayoutRootView = useCallback(() => {
-    void (async () => {
-      if (config.isStorybookEnabled) {
-        setIsBootstrappingInfra(false);
-
-        return;
-      }
-
-      try {
-        bootstrapApp();
-      } catch (error) {
-        Logger.error({
-          error,
-          message: 'Failed to set up the app SDKs',
-        });
-      }
-
-      await checkForOtaUpdate();
-
-      // TODO(prod): add necessary bootstrap logic here
+    if (config.isStorybookEnabled) {
       setIsBootstrappingInfra(false);
-    })();
+
+      return;
+    }
+
+    try {
+      bootstrapApp();
+    } catch (error) {
+      Logger.error({
+        error,
+        message: 'Failed to set up the app SDKs',
+      });
+    }
+
+    // TODO(prod): add necessary bootstrap logic here
+    setIsBootstrappingInfra(false);
   }, []);
 
   useEffect(() => {
