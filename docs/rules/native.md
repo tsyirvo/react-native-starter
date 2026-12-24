@@ -5,7 +5,7 @@ Repo rule: it extends [native config and releases](mobile-native.md) with the bu
 ## Commands and builds
 
 - Run Expo and EAS as `bun expo …` and `bun eas …`. These scripts run the CLI with `doppler run`, which supplies the values that `app.config.ts` checks.
-- The `ios` and `android` scripts use the EAS build cache provider. They can download a matching build, and they upload each new local build to EAS. An upload changes an outside service: ask first.
+- The `ios` and `android` scripts use the EAS build cache provider. They can download a matching build, and they upload each new local build to EAS.
 - `plugins/withDevClientBuildMarker.js` adds assets/EXDevMenuApp.android.js to debug Android builds. EAS recognizes an uploaded APK as a development build only with that file, and SDK 58 no longer ships it. Keep the plugin until eas-cli stops checking for the file.
 - Change a native setting in `app.config.ts`, with `expo-build-properties` or with a plugin in `plugins/`, such as the Gradle JVM heap.
 
