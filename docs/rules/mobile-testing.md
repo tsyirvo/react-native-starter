@@ -16,6 +16,7 @@ The repo's `jest.config.mjs` spreads `jest.base.mjs`, which comes from a shared 
 - `maxWorkers`: one less than the CPU count, at most 8.
 - `cacheDirectory`: `node_modules/.cache/jest` in the app folder. CI restores it.
 - `modulePathIgnorePatterns`: the native `ios` and `android` folders that `expo run` writes.
+- `transform`: turns on React Compiler, as the app build does. When a test fails only with the compiler, fix the code or the test that breaks the Rules of React. Do not add `'use no memo'` to get a pass.
 
 The repo config adds only its aliases, its setup files, its coverage scope and its ESM packages. To add a setup file, spread `SETUP_FILES` from the base.
 
@@ -36,6 +37,7 @@ The repo config adds only its aliases, its setup files, its coverage scope and i
 - Prefer an in-memory adapter to a hand-written mock of the same thing.
 - `jest.mock` replaces only the path it names. Mock a module at the path the code imports, usually its `index.ts`.
 - A mock of a barrel spreads `jest.requireActual(...)` and replaces only what the test needs. A factory that lists the exports by hand breaks when the barrel gains an export.
+- A `jest.mock` factory cannot declare a named component or call `forwardRef`. React Compiler adds a variable there, and Jest fails with `Invalid variable access: _c`. Declare `function MockName(props)` at the top level of the test file, and use it in the factory.
 - Give each test its own query cache and store state. Never reuse the app's singleton query client.
 - Use fake timers on purpose, and restore real timers after the test.
 
@@ -46,7 +48,7 @@ For code that depends on the signed-in user, test a delayed identity change, an 
 ## Beyond Jest
 
 - A Jest test with mocks proves the JavaScript behavior. It does not prove a native SDK, the other platform or a release build. Report the native checks you could not run.
-- A run on a simulator with agent-device is evidence for one device and one build. It is not a regression test. Keep durable flows in Jest.
+- A run on a simulator with agent-device is evidence for one device and one build. It is not a regression test. Keep durable flows in Jest, or in the repo's e2e suite where it has one.
 
 ## Enforcement
 

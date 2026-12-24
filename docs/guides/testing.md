@@ -62,15 +62,16 @@ the base: it sets the shared options.
 - `cacheDirectory`: `node_modules/.cache/jest`. CI restores this folder.
 - `modulePathIgnorePatterns`: the native ios and android folders, which
   `expo run` writes. Jest does not crawl them or run the tests they contain.
+- `transform`: turns on React Compiler, as the app build does.
 
 `jest.config.mjs` adds only what this app needs: its alias, its setup files,
-its coverage scope, its resolver and the transform that turns on React Compiler.
+its coverage scope and its resolver.
 To add a setup file, spread `SETUP_FILES` from the base. To transform more ESM
 packages, pass them to `transformIgnorePatterns([...])`.
 
 Expo CLI reads `experiments.reactCompiler` from `app.config.ts`, but `jest-expo`
-does not. If you change that flag or the compiler options, change the transform
-in `jest.config.mjs` too.
+does not, so `jest.base.mjs` turns the compiler on. If you change that flag or
+the compiler options, change the transform in the base too.
 
 ### Coverage
 
