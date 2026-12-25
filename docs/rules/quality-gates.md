@@ -20,11 +20,11 @@ Use `verify:changed` and `test:related` while you work, and `verify` before you 
 
 ## Shared base configs
 
-Some config files come from a shared source. Do not edit them in this repo: `biome.base.jsonc`, `depcruise.base.mjs`, `jest.base.mjs` and `hk.pkl`. A repo rule goes in the repo file that extends the base: `biome.jsonc`, `depcruise.config.mjs` or `jest.config.mjs`.
+Some config files come from a shared source. Do not edit them in this repo: `biome.base.jsonc`, `depcruise.base.mjs`, `depcruise.layers.mjs` where the repo has it, `jest.base.mjs` and `hk.pkl`. A repo rule goes in the repo file that extends the base: `biome.jsonc`, `depcruise.config.mjs` or `jest.config.mjs`.
 
 ## Debt files
 
-Three files list the violations of the day each tool came in: `biome.debt.jsonc`, `knip.debt.ts` and `depcruise.debt.json`.
+Three files list the violations of the day each tool or rule set came in: `biome.debt.jsonc`, `knip.debt.ts` and `depcruise.debt.json`.
 
 - Never add an entry. A new file has no debt.
 - When you change a file that a debt file lists, fix that violation in the file, then remove its entry. `bun run depcruise:debt` removes the fixed dependency-cruiser entries.
@@ -52,6 +52,8 @@ Three files list the violations of the day each tool came in: `biome.debt.jsonc`
 - a package that the nearest `package.json` does not list, lists twice, or lists only as a peer or optional dependency;
 - a package from `devDependencies` in shipped code, outside tests, mocks, stories and config files. A type-only import is allowed;
 - an import of a test file, a deprecated package or a deprecated Node module.
+
+Where the repo has `depcruise.layers.mjs`, `depcruise.config.mjs` passes the app's testing module and infra wrappers to `layerRules`. Then the check also fails on an import that breaks a layer rule of [mobile architecture](mobile-architecture.md).
 
 When a tool loads a file by name, so that it looks like an orphan, override `no-orphans` in `depcruise.config.mjs`. Spread `ORPHAN_PATH_NOT` from the base into `pathNot`, then add the path with its reason.
 

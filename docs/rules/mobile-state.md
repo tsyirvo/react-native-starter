@@ -50,6 +50,7 @@ Each domain has one folder in `application/queries/<domain>/`, with only the fil
 - Tie each async result to the identity that started it. Drop a result that arrives for a previous user.
 - Sign-out works locally even when a remote SDK call fails. Report the failure, and keep no access.
 - On sign-out, clear each store, cache and secure value that belongs to the account.
+- The server can end a session without the sign-out action. Start and stop SDK identities from one effect that follows the signed-in user, not from the sign-out function.
 - A stored token is not proof of a valid session. Query persistence is not offline writes.
 
 ## Secrets and config
