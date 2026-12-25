@@ -27,7 +27,6 @@ Before you edit a folder, read its `AGENTS.md` if it is not in context. A change
 
 Each of these needs explicit approval, every time:
 
-- `bun run ios` and `bun run android`: they can upload a local build to the EAS cache.
 - A cloud or paid EAS build, a store submission, an OTA update, a release pull request merge, a tag, and a workflow dispatch. The [release guide](docs/guides/releasing.md) holds the order.
 - A destructive command, such as `prebuild --clean` or a cache or dependency delete.
 

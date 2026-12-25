@@ -18,6 +18,14 @@ Shared rule: it comes from a shared source, so do not edit it in this repo. Repo
 - Do not run `prebuild --clean`, delete caches or remove native folders without approval and a recovery plan.
 - Regenerate a generated file with its script. Never edit it by hand.
 
+## Development builds
+
+- Build the development app with the `ios` and `android` scripts, and pass the device name. They download the build with the same native fingerprint from the build cache of the repo. When there is none, they build on this machine and upload the result, so no other machine builds it again.
+- Run these scripts and their upload without approval. Prefer them to `xcodebuild` or Gradle.
+- `docs/rules/agent-tooling.md` names the build cache and the account that it needs. A failed upload does not stop the run: the app is still installed.
+- Upload only a debug build made from the project config. The fingerprint does not cover an edit in the generated `ios/` or `android/` folder or a folder from an older config, so another machine would receive the wrong app. Make a build with such an edit with `xcodebuild` or Gradle, which upload nothing.
+- A build for a physical iPhone is never shared: its signature is valid only for the devices of its profile.
+
 ## Environments and secrets
 
 - Doppler holds every secret. Run a command that needs env through the repo's `doppler run` scripts.
@@ -34,7 +42,7 @@ Shared rule: it comes from a shared source, so do not edit it in this repo. Repo
 
 ## Ask first
 
-These actions need explicit approval each time: a cloud or paid build, a build cache upload, a store submission, a release pull request merge, a tag, an OTA update, a workflow dispatch, and a production backend deploy.
+These actions need explicit approval each time: a cloud or paid build, a store submission, a release pull request merge, a tag, an OTA update, a workflow dispatch, and a production backend deploy.
 
 ## Enforcement
 
