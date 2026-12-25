@@ -11,8 +11,13 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 import Toast from 'react-native-toast-message';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { AppUpdateNeeded, MaintenanceMode } from '@/application/appAvailability';
-import { AuthContextProvider, getAuthGuards, useAuthContext } from '@/application/auth';
+import { AppAvailabilityGate } from '@/application/appAvailability';
+import {
+  AuthContextProvider,
+  getAuthGuards,
+  useAuthContext,
+  useGetSessionState,
+} from '@/application/auth';
 import { Splashscreen } from '@/application/bootstrap';
 import {
   useAppScreenTracking,
@@ -37,34 +42,53 @@ ErrorMonitoring.init();
 const ProtectedNavigator = () => {
   const { user } = useAuthContext();
   const { isAnonymous, isAuthenticated } = getAuthGuards(user);
-  const isBootstrappingApplication = useIsBootstrappingApplication();
 
   return (
     <Stack screenOptions={screenOptions}>
-      <Stack.Protected guard={!isBootstrappingApplication}>
-        <Stack.Protected guard={config.isStorybookEnabled}>
-          <Stack.Screen name="storybook" />
-        </Stack.Protected>
+      <Stack.Protected guard={config.isStorybookEnabled}>
+        <Stack.Screen name="storybook" />
+      </Stack.Protected>
 
-        <Stack.Protected guard={isAnonymous}>
-          <Stack.Screen name="login" />
-        </Stack.Protected>
+      <Stack.Protected guard={isAnonymous}>
+        <Stack.Screen name="login" />
+      </Stack.Protected>
 
-        <Stack.Protected guard={isAuthenticated}>
-          <Stack.Screen name="(protected)/(tabs)" />
-        </Stack.Protected>
+      <Stack.Protected guard={isAuthenticated}>
+        <Stack.Screen name="(protected)/(tabs)" />
       </Stack.Protected>
     </Stack>
   );
 };
 
-const RootLayout = () => {
-  useRoutingInstrumentation();
+const App = () => {
+  useGetSessionState();
   useCheckNetworkStateOnMount();
   useAppStateTracking();
   useAppScreenTracking();
-  useIconFontIntegrityMonitoring();
   useAppFocusManager();
+
+  const isBootstrappingApplication = useIsBootstrappingApplication();
+
+  if (isBootstrappingApplication) {
+    return null;
+  }
+
+  return (
+    <AuthContextProvider>
+      <SubscriptionContextProvider>
+        <NavigationThemeProvider>
+          <ProtectedNavigator />
+        </NavigationThemeProvider>
+
+        <Toast config={toastConfig} />
+      </SubscriptionContextProvider>
+    </AuthContextProvider>
+  );
+};
+
+const RootLayout = () => {
+  useRoutingInstrumentation();
+  useIconFontIntegrityMonitoring();
 
   return (
     <StrictMode>
@@ -74,23 +98,13 @@ const RootLayout = () => {
         <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
           <ProductTrackingProvider>
             <Sentry.ErrorBoundary fallback={<FullscreenErrorBoundary />}>
-              <Splashscreen>
-                <KeyboardProvider>
-                  <AuthContextProvider>
-                    <SubscriptionContextProvider>
-                      <NavigationThemeProvider>
-                        <ProtectedNavigator />
-                      </NavigationThemeProvider>
-
-                      <Toast config={toastConfig} />
-
-                      <AppUpdateNeeded />
-
-                      <MaintenanceMode />
-                    </SubscriptionContextProvider>
-                  </AuthContextProvider>
-                </KeyboardProvider>
-              </Splashscreen>
+              <KeyboardProvider>
+                <Splashscreen>
+                  <AppAvailabilityGate>
+                    <App />
+                  </AppAvailabilityGate>
+                </Splashscreen>
+              </KeyboardProvider>
             </Sentry.ErrorBoundary>
           </ProductTrackingProvider>
         </PersistQueryClientProvider>

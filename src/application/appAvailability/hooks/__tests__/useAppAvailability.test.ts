@@ -1,4 +1,4 @@
-import { useFeatureFlagWithPayload } from 'posthog-react-native';
+import { useFeatureFlag, useFeatureFlagResult } from 'posthog-react-native';
 
 import * as Config from '@/infra/config';
 import { renderHook } from '@/testing';
@@ -18,17 +18,27 @@ describe('useAppAvailability', () => {
   ])(
     'returns $expected when $lastSupported is the last supported version and $latestReleased the latest',
     async ({ expected, lastSupported, latestReleased }) => {
-      jest.mocked(useFeatureFlagWithPayload).mockImplementation((flagKey) => [
-        true,
-        {
+      jest.mocked(useFeatureFlagResult).mockImplementation((flagKey) => ({
+        enabled: true,
+        key: flagKey,
+        payload: {
           type: 'version',
           version: flagKey === 'last-supported-app-version' ? lastSupported : latestReleased,
         },
-      ]);
+        variant: undefined,
+      }));
 
       const { result } = await renderHook(useAppAvailability);
 
       expect(result.current).toBe(expected);
     },
   );
+
+  it('puts the maintenance before the version rules', async () => {
+    jest.mocked(useFeatureFlag).mockReturnValue(true);
+
+    const { result } = await renderHook(useAppAvailability);
+
+    expect(result.current).toBe('maintenance');
+  });
 });

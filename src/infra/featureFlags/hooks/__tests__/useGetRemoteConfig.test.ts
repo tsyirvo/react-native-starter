@@ -1,13 +1,18 @@
-import { useFeatureFlagWithPayload } from 'posthog-react-native';
+import { useFeatureFlagResult } from 'posthog-react-native';
 
 import { renderHook } from '@/testing';
 
 import { useGetRemoteConfig } from '../useGetRemoteConfig';
 
-type FlagPayload = ReturnType<typeof useFeatureFlagWithPayload>[1];
+type FlagPayload = NonNullable<ReturnType<typeof useFeatureFlagResult>>['payload'];
 
 const setPayload = (payload: FlagPayload) => {
-  jest.mocked(useFeatureFlagWithPayload).mockReturnValue([true, payload]);
+  jest.mocked(useFeatureFlagResult).mockReturnValue({
+    enabled: true,
+    key: 'last-supported-app-version',
+    payload,
+    variant: undefined,
+  });
 };
 
 describe('useGetRemoteConfig', () => {

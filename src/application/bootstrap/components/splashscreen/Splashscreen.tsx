@@ -9,7 +9,7 @@ interface SplashscreenProps {
 }
 
 export const Splashscreen = ({ children }: SplashscreenProps) => {
-  const { isAppReady, onLayoutRootView } = useBootstrapApp();
+  const { isInfraReady, onLayoutRootView } = useBootstrapApp();
 
-  return <Box onLayout={onLayoutRootView}>{isAppReady ? children : null}</Box>;
+  return <Box onLayout={onLayoutRootView}>{isInfraReady ? children : null}</Box>;
 };

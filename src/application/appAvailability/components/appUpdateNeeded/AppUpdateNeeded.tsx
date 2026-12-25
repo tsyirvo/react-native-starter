@@ -4,17 +4,10 @@ import { StyleSheet } from 'react-native-unistyles';
 import { Button } from '@/shared/uiKit/button';
 import { Box, Stack, Text } from '@/shared/uiKit/primitives';
 
-import { useAppAvailability } from '../../hooks/useAppAvailability';
 import { openStorePage } from '../../utils/openStorePage';
 
 export const AppUpdateNeeded = () => {
   const { t } = useTranslation();
-
-  const appAvailability = useAppAvailability();
-
-  if (appAvailability !== 'updateRequired') {
-    return null;
-  }
 
   return (
     <Box
@@ -41,9 +34,6 @@ export const AppUpdateNeeded = () => {
 
 const styles = StyleSheet.create((theme) => ({
   container: {
-    ...StyleSheet.absoluteFillObject,
     backgroundColor: theme.colors.bg_base,
-    height: '100%',
-    width: '100%',
   },
 }));
