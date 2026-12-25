@@ -7,16 +7,6 @@ import { act, renderHook, waitFor } from '@/testing';
 
 import { useTrackSignedInUser } from '../useTrackSignedInUser';
 
-jest.mock('@/infra/analytics', () => ({
-  Analytics: { reset: jest.fn(), setUser: jest.fn() },
-}));
-jest.mock('@/infra/monitoring', () => ({
-  ErrorMonitoring: { clearUser: jest.fn(), setUser: jest.fn() },
-}));
-jest.mock('@/infra/purchase', () => ({
-  Purchase: { clearUser: jest.fn(), setUser: jest.fn() },
-}));
-
 const ada: User = { email: 'ada@example.com', id: 'ada' };
 const grace: User = { email: 'grace@example.com', id: 'grace' };
 
@@ -39,25 +29,24 @@ const renderTracking = async (initialUser: User | null) => {
 
 describe('useTrackSignedInUser', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
     calls = [];
-    jest.mocked(Analytics.setUser).mockImplementation(({ id }) => {
+    jest.spyOn(Analytics, 'setUser').mockImplementation(({ id }) => {
       calls.push(`analytics set ${id}`);
     });
-    jest.mocked(Analytics.reset).mockImplementation(() => {
+    jest.spyOn(Analytics, 'reset').mockImplementation(() => {
       calls.push('analytics reset');
     });
-    jest.mocked(ErrorMonitoring.setUser).mockImplementation(({ id }) => {
+    jest.spyOn(ErrorMonitoring, 'setUser').mockImplementation(({ id }) => {
       calls.push(`monitoring set ${id}`);
     });
-    jest.mocked(ErrorMonitoring.clearUser).mockImplementation(() => {
+    jest.spyOn(ErrorMonitoring, 'clearUser').mockImplementation(() => {
       calls.push('monitoring clear');
     });
-    jest.mocked(Purchase.setUser).mockImplementation(({ id }) => {
+    jest.spyOn(Purchase, 'setUser').mockImplementation(({ id }) => {
       calls.push(`purchase set ${id}`);
       return Promise.resolve();
     });
-    jest.mocked(Purchase.clearUser).mockImplementation(() => {
+    jest.spyOn(Purchase, 'clearUser').mockImplementation(() => {
       calls.push('purchase clear');
       return Promise.resolve();
     });
