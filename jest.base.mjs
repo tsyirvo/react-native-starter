@@ -1,4 +1,7 @@
 import { availableParallelism } from 'node:os';
+import jestExpoPreset from 'jest-expo/jest-preset.js';
+
+const [babelJest, babelOptions] = jestExpoPreset.transform['\\.[jt]sx?$'];
 
 // jest-expo's own list, plus Storybook for composeStories. Each entry matches a package name prefix.
 const TRANSFORM_PACKAGES = [
@@ -43,6 +46,14 @@ const config = {
   setupFiles: SETUP_FILES,
   testPathIgnorePatterns: ['/node_modules/', '<rootDir>/e2e/'],
   testRegex: '(/__tests__/.*|\\.(test|spec))\\.(ts|tsx|js|jsx)$',
+  transform: {
+    // Expo CLI reads experiments.reactCompiler from app.config.ts, and jest-expo does not.
+    // Like the app build, this compiles every file outside node_modules.
+    '^(?!.*node_modules).*\\.[jt]sx?$': [
+      babelJest,
+      { ...babelOptions, caller: { ...babelOptions.caller, supportsReactCompiler: true } },
+    ],
+  },
   transformIgnorePatterns: transformIgnorePatterns(),
 };
 
