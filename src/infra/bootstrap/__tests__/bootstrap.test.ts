@@ -10,11 +10,11 @@ jest.mock('expo-localization', () => ({
 }));
 
 describe('bootstrapApp', () => {
-  it('sends the saved language to analytics, not the device language', () => {
+  it('sends the saved language to analytics, not the device language', async () => {
     jest.mocked(productTrackingClient.getDistinctId).mockReturnValue('user-1');
     AppStorage.set(storageKeys.appStorage.locale, 'fr');
 
-    bootstrapApp();
+    await bootstrapApp();
 
     expect(productTrackingClient.identify).toHaveBeenCalledWith('user-1', { language: 'fr' });
   });

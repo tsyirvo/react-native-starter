@@ -1,7 +1,7 @@
 import * as SplashScreen from 'expo-splash-screen';
 import { useCallback, useEffect, useState } from 'react';
 
-import { useGetSessionState } from '@/application/auth';
+import { useAppAvailability } from '@/application/appAvailability';
 import { bootstrapApp } from '@/infra/bootstrap';
 import { config } from '@/infra/config';
 import { Logger } from '@/infra/logger';
@@ -24,9 +24,12 @@ export const useBootstrapApp = () => {
 
   const isBootstrappingApplication = useIsBootstrappingApplication();
 
-  const isAppReady = !(isBootstrappingInfra || isBootstrappingApplication);
+  const appAvailability = useAppAvailability();
+  const isAppBlocked = appAvailability === 'maintenance' || appAvailability === 'updateRequired';
 
-  useGetSessionState();
+  const isInfraReady = !isBootstrappingInfra;
+  // A blocking screen mounts no app, so nothing ends the application bootstrap.
+  const canHideSplashScreen = isInfraReady && (isAppBlocked || !isBootstrappingApplication);
 
   const onLayoutRootView = useCallback(() => {
     if (config.isStorybookEnabled) {
@@ -35,27 +38,31 @@ export const useBootstrapApp = () => {
       return;
     }
 
-    try {
-      bootstrapApp();
-    } catch (error) {
-      Logger.error({
-        error,
-        message: 'Failed to set up the app SDKs',
-      });
-    }
+    const bootstrap = async () => {
+      try {
+        await bootstrapApp();
+      } catch (error) {
+        Logger.error({
+          error,
+          message: 'Failed to set up the app SDKs',
+        });
+      }
 
-    // TODO(prod): add necessary bootstrap logic here
-    setIsBootstrappingInfra(false);
+      // TODO(prod): add necessary bootstrap logic here
+      setIsBootstrappingInfra(false);
+    };
+
+    void bootstrap();
   }, []);
 
   useEffect(() => {
-    if (isAppReady) {
+    if (canHideSplashScreen) {
       SplashScreen.hide();
     }
-  }, [isAppReady]);
+  }, [canHideSplashScreen]);
 
   return {
-    isAppReady,
+    isInfraReady,
     onLayoutRootView,
   };
 };

@@ -5,10 +5,11 @@ const mockPostHog = jest.fn().mockImplementation(() => ({
   getFeatureFlagPayload: jest.fn(),
   identify: jest.fn(),
   reloadFeatureFlags: jest.fn(),
+  reloadFeatureFlagsAsync: jest.fn(),
   register: jest.fn(),
   reset: jest.fn(),
 }));
 
 export default mockPostHog;
 export const useFeatureFlag = jest.fn();
-export const useFeatureFlagWithPayload = jest.fn(() => [undefined, undefined]);
+export const useFeatureFlagResult = jest.fn();

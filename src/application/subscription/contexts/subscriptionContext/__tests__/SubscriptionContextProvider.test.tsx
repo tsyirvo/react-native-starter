@@ -1,4 +1,4 @@
-import { useFeatureFlagWithPayload } from 'posthog-react-native';
+import { useFeatureFlagResult } from 'posthog-react-native';
 import type { ReactNode } from 'react';
 
 import { useAuthContext } from '@/application/auth';
@@ -34,10 +34,17 @@ const wrapper = ({ children }: { children: ReactNode }) => (
   <SubscriptionContextProvider>{children}</SubscriptionContextProvider>
 );
 
+const setOfferingPayload = (payload: Record<string, string>) => {
+  jest.mocked(useFeatureFlagResult).mockReturnValue({
+    enabled: true,
+    key: 'offering-to-display',
+    payload,
+    variant: undefined,
+  });
+};
+
 const setSelectedOfferingId = (offeringId: string) => {
-  jest
-    .mocked(useFeatureFlagWithPayload)
-    .mockReturnValue([true, { offering: offeringId, type: 'offering' }]);
+  setOfferingPayload({ offering: offeringId, type: 'offering' });
 };
 
 const setAuthUser = (authUser: typeof user | null, isPurchaseUserReady = authUser !== null) => {
@@ -55,7 +62,7 @@ describe('SubscriptionContextProvider', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     setAuthUser(null);
-    jest.mocked(useFeatureFlagWithPayload).mockReturnValue([undefined, undefined]);
+    jest.mocked(useFeatureFlagResult).mockReturnValue(undefined);
     jest.mocked(Purchase.customerListener).mockReturnValue(unsubscribe);
     jest.mocked(Purchase.getOfferings).mockResolvedValue(offerings);
     jest.mocked(Purchase.setUser).mockResolvedValue(undefined);
@@ -206,7 +213,7 @@ describe('SubscriptionContextProvider', () => {
       ...offerings,
       all: { ...offerings.all, default: defaultOffering },
     } as unknown as PurchasesOfferings);
-    jest.mocked(useFeatureFlagWithPayload).mockReturnValue([true, { type: 'offering' }]);
+    setOfferingPayload({ type: 'offering' });
     const { result } = await renderHook(useSubscriptionContext, { wrapper });
 
     await waitFor(() => expect(result.current.offeringToDisplay).toBe(defaultOffering));
