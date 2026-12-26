@@ -151,3 +151,82 @@ describe('queryClient on a 401', () => {
     await expect(getAuthorizationHeader()).resolves.toBe('Bearer newAccessToken');
   });
 });
+
+describe('queryClient on a failed request', () => {
+  beforeEach(() => {
+    jest.useFakeTimers();
+    queryClient = createQueryClient();
+  });
+
+  afterEach(() => {
+    queryClient.clear();
+    jest.useRealTimers();
+  });
+
+  it('reports a query once, after its last retry', async () => {
+    const queryFn = jest.fn().mockRejectedValue(new Error('server unavailable'));
+
+    void queryClient
+      .fetchQuery({ queryFn, queryKey: ['profile'], retry: 3, retryDelay: 1 })
+      .catch(() => undefined);
+    await settleRefreshAndRetries();
+
+    expect(queryFn).toHaveBeenCalledTimes(4);
+    expect(Logger.error).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets the caller of a mutation report before the client does', async () => {
+    const error = new Error('server unavailable');
+
+    void queryClient
+      .getMutationCache()
+      .build(queryClient, {
+        mutationFn: () => Promise.reject(error),
+        onError: () => Logger.error({ error, message: 'Failed to save the profile' }),
+      })
+      .execute(undefined)
+      .catch(() => undefined);
+    await settleRefreshAndRetries();
+
+    expect(jest.mocked(Logger.error).mock.calls.map(([report]) => report.message)).toEqual([
+      'Failed to save the profile',
+      'Error while performing a mutation',
+    ]);
+  });
+
+  it.each([
+    {
+      message: 'Error while performing a query',
+      name: 'query',
+      run: (error: Error) =>
+        queryClient.fetchQuery({
+          queryFn: () => Promise.reject(error),
+          queryKey: ['search', 'private text'],
+        }),
+    },
+    {
+      message: 'Error while performing a mutation',
+      name: 'mutation',
+      run: (error: Error) =>
+        queryClient
+          .getMutationCache()
+          .build(queryClient, {
+            mutationFn: () => Promise.reject(error),
+            mutationKey: ['search', 'private text'],
+          })
+          .execute(undefined),
+    },
+  ])('reports a $name by the first part of its key only', async ({ message, run }) => {
+    const error = new Error('server unavailable');
+
+    void run(error).catch(() => undefined);
+    await settleRefreshAndRetries();
+
+    expect(Logger.error).toHaveBeenCalledWith({
+      error,
+      groupBy: ['search'],
+      message,
+      tags: { 'data.key': 'search' },
+    });
+  });
+});

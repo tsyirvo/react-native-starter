@@ -1,4 +1,5 @@
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
+import type { MutationKey, QueryKey } from '@tanstack/react-query';
 import { MutationCache, matchQuery, QueryCache, QueryClient } from '@tanstack/react-query';
 import type { PersistQueryClientOptions } from '@tanstack/react-query-persist-client';
 
@@ -18,6 +19,23 @@ export const persistOptions: Omit<PersistQueryClientOptions, 'queryClient'> = {
   buster: 'v1',
   maxAge: THIRTY_DAYS,
   persister: asyncStoragePersister,
+};
+
+interface CacheFailure {
+  error: Error;
+  key: MutationKey | QueryKey | undefined;
+  message: 'Error while performing a mutation' | 'Error while performing a query';
+}
+
+// The cache learns of a failure before the caller does, and Sentry gets only the first report of
+// an error. Without the delay, this general report replaces the more detailed one of the caller.
+const reportAfterCaller = ({ error, key, message }: CacheFailure): void => {
+  // Only the first part of a key: the other parts can hold user data.
+  const name = String(key?.[0] ?? 'unnamed');
+
+  setTimeout(() => {
+    Logger.error({ error, groupBy: [name], message, tags: { 'data.key': name } });
+  }, 0);
 };
 
 export const createQueryClient = () => {
@@ -53,8 +71,9 @@ export const createQueryClient = () => {
             retry: () => mutation.execute(variables),
           });
         } else {
-          Logger.error({
+          reportAfterCaller({
             error,
+            key: mutation.options.mutationKey,
             message: 'Error while performing a mutation',
           });
         }
@@ -96,8 +115,9 @@ export const createQueryClient = () => {
             },
           });
         } else {
-          Logger.error({
+          reportAfterCaller({
             error,
+            key: query.queryKey,
             message: 'Error while performing a query',
           });
         }
