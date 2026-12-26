@@ -45,8 +45,34 @@ in the GitHub squash-merge dialog.
 `CHANGELOG.md` groups the entries by commit type: Features, Bug Fixes,
 Performance, Reverts and Other Changes.
 
+Each run reads all the commits since the last release tag, not only the commits
+of its push. Thus, a stack of pull requests that merges in one push needs only
+one run, and a later run repairs a missed one.
+
 Do not edit the version in `package.json` or the `CHANGELOG.md` file manually.
 Release Please owns both.
+
+### When the release PR misses a commit
+
+The release PR is only as recent as the last successful **Release** run. If the
+workflow fails or does not start, the release PR stays old and shows no warning.
+This command compares it with `main`, and lists each missing commit:
+
+```sh
+bun run release:check
+```
+
+The command uses only git, so it also works when GitHub Actions is down. Before
+each production build, run `bun run release:check HEAD` on the checked-out
+release PR branch. This form checks the commit to build.
+
+To repair the release PR:
+
+1. Open the last **Release** run and fix the cause of its failure. If GitHub did
+   not start the job, look at **Billing & plans** in the account settings.
+2. Run the workflow again: `gh workflow run release.yml`.
+3. If a commit is still missing, Release Please cannot read its message. Release
+   Please does not list a commit whose message is not a conventional commit.
 
 ### One-time setup
 
@@ -76,18 +102,20 @@ Merge the release PR **last**, after both stores approve the build.
    review a version. Release Please makes the release PR again from all of
    `main`. If you merge a change during the review, the changelog shows it,
    but the binary in review does not contain it.
-2. **Build the head commit of the release PR.** Check out the release PR branch
+2. **Check the release PR.** Run `bun run release:check`. Then use the list in
+   the release PR as the test plan.
+3. **Build the head commit of the release PR.** Check out the release PR branch
    with `gh pr checkout <number>`. Then `package.json` already has the new
    version. Build both platforms for production. Read
    [Submit to the stores](#submit-to-the-stores).
-3. **Submit both builds** for review. Before you submit, enable these settings:
+4. **Submit both builds** for review. Before you submit, enable these settings:
    - **Manually release this version** in App Store Connect.
    - **Managed publishing** in the Play Console.
 
    With these settings, an approved build waits for you. It does not go live
    when the store approves it.
 
-4. **If a store rejects the build:**
+5. **If a store rejects the build:**
    - For a problem in the metadata, screenshots or reviewer notes, fix it in
      App Store Connect or the Play Console. You do not need a new build.
    - For a problem in the code, merge the fix to `main` in a normal pull
@@ -96,12 +124,15 @@ Merge the release PR **last**, after both stores approve the build.
      build. The build number increases, but the version stays the same.
    - If only one store rejected the build, build and submit again only for that
      platform. If the fix also applies to the other platform, do both.
-5. **When both stores approve, merge the release PR.** Release Please then:
+6. **When both stores approve, run `bun run release:check` again, then merge the
+   release PR.** The new tag includes all of `main`. If the release PR misses a
+   commit at this point, no changelog ever lists it. After the merge, Release
+   Please:
    - changes the version in `package.json`,
    - writes `CHANGELOG.md`,
    - adds the `vx.y.z` tag,
    - creates the GitHub release from the approved code.
-6. **Publish in the stores.** The settings from step 3 keep both approved
+7. **Publish in the stores.** The settings from step 4 keep both approved
    builds on hold. Publish them together, so both platforms go live at the
    same time.
 

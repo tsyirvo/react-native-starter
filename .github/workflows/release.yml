@@ -3,11 +3,18 @@ name: Release
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
 
 permissions:
   contents: write
   issues: write
   pull-requests: write
+
+# Without this, two merges close together run in parallel. The run that read
+# main first can write the release PR last, and drop the newer commit from it.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
 
 jobs:
   # Keeps the release PR up to date with main. Merging that PR (after both

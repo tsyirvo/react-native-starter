@@ -44,6 +44,7 @@
     "check": "biome ci --files-ignore-unknown=true ./ && bun run docs:check && bun run knip && bun run depcruise && bun run env:check",
     "env:check": "bun scripts/check-env.ts",
     "docs:check": "bun scripts/check-doc-paths.ts",
+    "release:check": "bun scripts/check-release-pr.ts",
     "check:fix": "biome check --write --files-ignore-unknown=true ./",
     "typecheck": "tsc",
     "test": "jest",
