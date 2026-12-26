@@ -192,4 +192,23 @@ describe('useTrackSignedInUser', () => {
 
     expect(calls).toEqual([...startAda, ...stop]);
   });
+
+  it('waits for the logout of an earlier mount before it identifies the next user', async () => {
+    const logout = Promise.withResolvers<void>();
+    jest.mocked(Purchase.clearUser).mockReturnValueOnce(logout.promise);
+    const first = await renderTracking(ada);
+    await first.unmount();
+
+    const second = await renderTracking(grace);
+    expect(Purchase.setUser).not.toHaveBeenCalledWith(grace);
+    expect(second.isReady()).toBe(false);
+
+    await act(async () => {
+      logout.resolve();
+      await logout.promise;
+    });
+
+    await waitFor(() => expect(second.isReady()).toBe(true));
+    expect(Purchase.setUser).toHaveBeenLastCalledWith(grace);
+  });
 });

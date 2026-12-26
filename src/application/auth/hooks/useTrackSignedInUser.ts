@@ -11,54 +11,49 @@ interface TrackedUser {
   user: User;
 }
 
+// RevenueCat is one instance for the whole app, so all mounts share this queue. Without it, a slow
+// logout of the previous user can end after the next login, and the next user is logged out.
+let lastPurchaseCall: Promise<void> = Promise.resolve();
+
+const runAfterLastPurchaseCall = (task: () => Promise<void>, failureMessage: string) => {
+  lastPurchaseCall = lastPurchaseCall.then(task).catch((error: unknown) => {
+    Logger.error({ error, level: 'warning', message: failureMessage });
+  });
+};
+
 export const useTrackSignedInUser = (user: User | null) => {
   const trackedUserRef = useRef<TrackedUser | null>(null);
-  const purchaseQueueRef = useRef<Promise<void>>(Promise.resolve());
 
   const [purchaseUserId, setPurchaseUserId] = useState<string | null>(null);
 
-  // Without this queue, a slow login of the previous user can end after the logout, and that user
-  // stays logged in.
-  const runAfterPreviousPurchaseCalls = useCallback(
-    (task: () => Promise<void>, failureMessage: string) => {
-      purchaseQueueRef.current = purchaseQueueRef.current.then(task).catch((error: unknown) => {
-        Logger.error({ error, level: 'warning', message: failureMessage });
-      });
-    },
-    [],
-  );
+  const startTrackingUser = useCallback((nextUser: User) => {
+    const tracked: TrackedUser = { hasFailed: false, user: nextUser };
+    trackedUserRef.current = tracked;
 
-  const startTrackingUser = useCallback(
-    (nextUser: User) => {
-      const tracked: TrackedUser = { hasFailed: false, user: nextUser };
-      trackedUserRef.current = tracked;
+    Analytics.setUser(nextUser);
+    ErrorMonitoring.setUser(nextUser);
 
-      Analytics.setUser(nextUser);
-      ErrorMonitoring.setUser(nextUser);
+    runAfterLastPurchaseCall(async () => {
+      try {
+        await Purchase.setUser(nextUser);
+      } catch (error) {
+        tracked.hasFailed = true;
+        throw error;
+      }
 
-      runAfterPreviousPurchaseCalls(async () => {
-        try {
-          await Purchase.setUser(nextUser);
-        } catch (error) {
-          tracked.hasFailed = true;
-          throw error;
-        }
-
-        if (trackedUserRef.current === tracked) {
-          setPurchaseUserId(nextUser.id);
-        }
-      }, 'Failed to identify the purchase user');
-    },
-    [runAfterPreviousPurchaseCalls],
-  );
+      if (trackedUserRef.current === tracked) {
+        setPurchaseUserId(nextUser.id);
+      }
+    }, 'Failed to identify the purchase user');
+  }, []);
 
   const stopTrackingUser = useCallback(() => {
     Analytics.reset();
     ErrorMonitoring.clearUser();
     setPurchaseUserId(null);
 
-    runAfterPreviousPurchaseCalls(() => Purchase.clearUser(), 'Failed to clear the purchase user');
-  }, [runAfterPreviousPurchaseCalls]);
+    runAfterLastPurchaseCall(() => Purchase.clearUser(), 'Failed to clear the purchase user');
+  }, []);
 
   useEffect(() => {
     const tracked = trackedUserRef.current;
