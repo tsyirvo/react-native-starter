@@ -80,5 +80,15 @@ export const useTrackSignedInUser = (user: User | null) => {
     }
   }, [user, startTrackingUser, stopTrackingUser]);
 
+  useEffect(
+    () => () => {
+      if (trackedUserRef.current) {
+        trackedUserRef.current = null;
+        stopTrackingUser();
+      }
+    },
+    [stopTrackingUser],
+  );
+
   return { isPurchaseUserReady: user !== null && purchaseUserId === user.id };
 };

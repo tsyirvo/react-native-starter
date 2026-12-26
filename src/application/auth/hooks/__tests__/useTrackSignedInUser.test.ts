@@ -24,6 +24,7 @@ const renderTracking = async (initialUser: User | null) => {
   return {
     isReady: () => view.result.current.isPurchaseUserReady,
     setUser: (user: User | null) => view.rerender({ user }),
+    unmount: view.unmount,
   };
 };
 
@@ -162,5 +163,33 @@ describe('useTrackSignedInUser', () => {
 
     await waitFor(() => expect(isReady()).toBe(true));
     expect(Analytics.reset).not.toHaveBeenCalled();
+  });
+
+  it('clears the user on unmount, after a login that is still pending', async () => {
+    const login = Promise.withResolvers<void>();
+    jest.mocked(Purchase.setUser).mockReturnValueOnce(login.promise);
+    const { unmount } = await renderTracking(ada);
+
+    await unmount();
+
+    expect(Analytics.reset).toHaveBeenCalledTimes(1);
+    expect(ErrorMonitoring.clearUser).toHaveBeenCalledTimes(1);
+    expect(Purchase.clearUser).not.toHaveBeenCalled();
+
+    await act(async () => {
+      login.resolve();
+      await login.promise;
+    });
+
+    await waitFor(() => expect(Purchase.clearUser).toHaveBeenCalledTimes(1));
+  });
+
+  it('makes no call on unmount after the user went away', async () => {
+    const { setUser, unmount } = await renderTracking(ada);
+    await setUser(null);
+
+    await unmount();
+
+    expect(calls).toEqual([...startAda, ...stop]);
   });
 });
