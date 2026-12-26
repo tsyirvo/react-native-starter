@@ -1,33 +1,50 @@
 import * as Sentry from '@sentry/react-native';
 
+import { Toaster } from '@/infra/toaster';
+
 import { Logger } from '../logger';
 
-describe('Logger.error', () => {
-  const setContext = jest.fn();
+jest.mock('@/infra/toaster', () => ({ Toaster: { show: jest.fn() } }));
 
+const userMessage = { message: 'Try again.', title: 'Not saved' };
+
+describe('Logger', () => {
   beforeEach(() => {
     jest.spyOn(console, 'log').mockImplementation(() => undefined);
-    jest.mocked(Sentry.withScope).mockImplementation((...args: unknown[]) => {
-      const callback = args.at(-1) as (scope: Partial<Sentry.Scope>) => void;
+  });
 
-      callback({ setContext, setLevel: jest.fn() });
+  it('reports an error with its operation and context, and tells the user', () => {
+    const error = new Error('request failed');
+
+    Logger.error({
+      context: { profileId: 'profile-1' },
+      error,
+      message: 'Failed to load the profile',
+      userMessage,
+    });
+
+    expect(Sentry.captureException).toHaveBeenCalledWith(
+      error,
+      expect.objectContaining({
+        captureContext: expect.objectContaining({
+          contexts: { details: { profileId: 'profile-1' } },
+          tags: { operation: 'Failed to load the profile' },
+        }),
+      }),
+    );
+    expect(Toaster.show).toHaveBeenCalledWith({
+      text1: 'Not saved',
+      text2: 'Try again.',
+      type: 'error',
     });
   });
 
-  it('captures the original error, with the message as context', () => {
-    const error = new Error('request failed');
+  it('leaves only a breadcrumb for information', () => {
+    Logger.info({ error: new Error('expired'), message: 'The session ended' });
 
-    Logger.error({ error, message: 'Failed to load the profile' });
-
-    expect(Sentry.captureException).toHaveBeenCalledWith(error);
-    expect(setContext).toHaveBeenCalledWith('log', { message: 'Failed to load the profile' });
-    expect(Sentry.captureMessage).not.toHaveBeenCalled();
-  });
-
-  it('captures the message when the value is not an error', () => {
-    Logger.error({ error: 'offline', message: 'Failed to load the profile' });
-
-    expect(Sentry.captureMessage).toHaveBeenCalledWith('Failed to load the profile', undefined);
+    expect(Sentry.addBreadcrumb).toHaveBeenCalledWith(
+      expect.objectContaining({ data: { error: 'expired' }, message: 'The session ended' }),
+    );
     expect(Sentry.captureException).not.toHaveBeenCalled();
   });
 });

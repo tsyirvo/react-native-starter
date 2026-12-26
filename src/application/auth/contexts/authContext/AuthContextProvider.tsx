@@ -38,7 +38,7 @@ export const AuthContextProvider = ({ children }: AuthContextProviderProps) => {
     } catch (error) {
       Logger.error({
         error,
-        level: 'info',
+        level: 'warning',
         message: 'Failed to sign in',
       });
 
@@ -57,7 +57,7 @@ export const AuthContextProvider = ({ children }: AuthContextProviderProps) => {
     } catch (error) {
       Logger.error({
         error,
-        level: 'info',
+        level: 'warning',
         message: 'Failed to sign out',
       });
     }

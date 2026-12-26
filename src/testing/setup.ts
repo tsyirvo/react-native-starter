@@ -33,7 +33,7 @@ jest.mock(
       Logger: {
         dev: jest.fn(),
         error: jest.fn(),
-        networkError: jest.fn(),
+        info: jest.fn(),
         showToast: jest.fn(),
       },
     }) satisfies typeof import('@/infra/logger'),

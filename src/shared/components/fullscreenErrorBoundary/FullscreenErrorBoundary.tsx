@@ -2,7 +2,7 @@ import * as Updates from 'expo-updates';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet } from 'react-native-unistyles';
 
-import { ErrorMonitoring } from '@/infra/monitoring';
+import { Logger } from '@/infra/logger';
 import { Button } from '@/shared/uiKit/button';
 import { Box, Stack, Text } from '@/shared/uiKit/primitives';
 
@@ -11,7 +11,7 @@ export const FullscreenErrorBoundary = () => {
 
   const reloadApp = async () =>
     Updates.reloadAsync().catch((error: unknown) => {
-      ErrorMonitoring.exception(error);
+      Logger.error({ error, message: 'Failed to reload the app' });
     });
 
   return (

@@ -1,7 +1,7 @@
-import { breadcrumbsCategory, breadcrumbType, ErrorMonitoring } from '@/infra/monitoring';
+import { ErrorMonitoring, readErrorMessage, reportError } from '@/infra/monitoring';
 import { Toaster } from '@/infra/toaster';
 
-import type { ErrorType, NetworkErrorType, UserMessageType } from './logger.types';
+import type { LoggedError, LoggedInfo, UserMessageType } from './logger.types';
 
 const showToast = (userMessage?: UserMessageType) => {
   if (userMessage?.title && userMessage?.message) {
@@ -19,48 +19,27 @@ const dev = (...data: unknown[]) => {
   }
 };
 
-const networkError = ({ description, requestData, userMessage }: NetworkErrorType) => {
-  ErrorMonitoring.breadcrumbs({
-    category: breadcrumbsCategory.network,
-    data: {
-      method: requestData.method,
-      reason: requestData.reason,
-      status_code: requestData.statusCode,
-      url: requestData.request,
-    },
-    level: 'error',
-    message: description,
-    timestamp: Date.now(),
-    type: breadcrumbType.http,
-  });
+const logError = <Text extends string>({ userMessage, ...report }: LoggedError<Text>) => {
+  reportError<Text>(report);
 
   showToast(userMessage);
+  dev(report.message, { error: report.error });
 };
 
-const logError = ({ error, message, userMessage, level = 'error', transactionName }: ErrorType) => {
-  ErrorMonitoring.scope((scope) => {
-    scope.setLevel(level);
-    scope.setContext('error', { error });
-
-    if (transactionName) {
-      scope.setTransactionName(transactionName);
-    }
-
-    if (error instanceof Error) {
-      scope.setContext('log', { message });
-      ErrorMonitoring.exception(error);
-    } else {
-      ErrorMonitoring.message(message);
-    }
+const logInfo = ({ context, error, message }: LoggedInfo) => {
+  ErrorMonitoring.breadcrumbs({
+    category: 'log',
+    data: { ...context, error: readErrorMessage(error) },
+    level: 'info',
+    message,
   });
 
-  showToast(userMessage);
   dev(message, { error });
 };
 
 export const Logger = {
   dev,
   error: logError,
-  networkError,
+  info: logInfo,
   showToast,
 };

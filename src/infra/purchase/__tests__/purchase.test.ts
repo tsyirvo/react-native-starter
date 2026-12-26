@@ -5,13 +5,9 @@ import type {
 } from 'react-native-purchases';
 import RevenueCat, { PACKAGE_TYPE, PRODUCT_TYPE } from 'react-native-purchases';
 
-import { ErrorMonitoring } from '@/infra/monitoring';
+import { Logger } from '@/infra/logger';
 
 import { Purchase } from '../purchase';
-
-jest.mock('@/infra/monitoring', () => ({
-  ErrorMonitoring: { exception: jest.fn() },
-}));
 
 const user = { email: 'member@example.com', id: 'user-1' };
 const entitlement: PurchasesEntitlementInfo = {
@@ -191,7 +187,7 @@ describe('Purchase', () => {
 
     await expect(Purchase.makePurchase(monthlyPackage)).resolves.toBe('cancelled');
 
-    expect(ErrorMonitoring.exception).not.toHaveBeenCalled();
+    expect(Logger.error).not.toHaveBeenCalled();
   });
 
   it('returns pending without a report when the purchase waits for approval or payment', async () => {
@@ -200,7 +196,7 @@ describe('Purchase', () => {
 
     await expect(Purchase.makePurchase(monthlyPackage)).resolves.toBe('pending');
 
-    expect(ErrorMonitoring.exception).not.toHaveBeenCalled();
+    expect(Logger.error).not.toHaveBeenCalled();
   });
 
   it('returns failed and reports the error when the store fails', async () => {
@@ -209,6 +205,9 @@ describe('Purchase', () => {
 
     await expect(Purchase.makePurchase(monthlyPackage)).resolves.toBe('failed');
 
-    expect(ErrorMonitoring.exception).toHaveBeenCalledWith(error);
+    expect(Logger.error).toHaveBeenCalledWith({
+      error,
+      message: 'Failed to make a purchase',
+    });
   });
 });

@@ -11,7 +11,7 @@ jest.mock('@/infra/analytics', () => ({
   Analytics: { reset: jest.fn(), setUser: jest.fn() },
 }));
 jest.mock('@/infra/monitoring', () => ({
-  ErrorMonitoring: { clearUser: jest.fn(), setUser: jest.fn() },
+  ErrorMonitoring: { clearUser: jest.fn(), setAppState: jest.fn(), setUser: jest.fn() },
 }));
 jest.mock('@/infra/purchase', () => ({
   Purchase: {

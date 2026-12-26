@@ -39,7 +39,7 @@ describe('useIconFontIntegrityMonitoring', () => {
 
     expect(Logger.error).toHaveBeenCalledWith({
       error: issue,
-      message: issue.message,
+      message: 'The icon font does not match its glyph map',
     });
   });
 

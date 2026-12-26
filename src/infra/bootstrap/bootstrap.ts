@@ -1,5 +1,6 @@
 import { Analytics } from '@/infra/analytics';
 import { refreshFeatureFlags } from '@/infra/featureFlags';
+import { ErrorMonitoring } from '@/infra/monitoring';
 
 import { resolveAppLocale } from '../i18n';
 import { Purchase } from '../purchase';
@@ -17,6 +18,7 @@ export const bootstrapApp = async (): Promise<void> => {
 
   // All other core services
   initAnalytics(localeToUse);
+  ErrorMonitoring.setAppState({ locale: localeToUse });
 
   // Used SDKs
   Purchase.init();

@@ -1,3 +1,4 @@
+import * as Sentry from '@sentry/react-native';
 import { useFeatureFlagResult } from 'posthog-react-native';
 import type { ReactNode } from 'react';
 
@@ -85,6 +86,7 @@ describe('SubscriptionContextProvider', () => {
 
     await waitFor(() => expect(result.current.isPayingUser).toBe(true));
     expect(Purchase.setUser).not.toHaveBeenCalled();
+    expect(Sentry.setTag).toHaveBeenCalledWith('entitlement', 'pro');
   });
 
   it('falls back to non-paying when fetching status fails', async () => {
