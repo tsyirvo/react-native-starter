@@ -2,7 +2,11 @@ const loadIsTestDevice = ({
   device,
   testLab,
 }: {
-  device: { isDevice: boolean; modelId: string | null };
+  device: {
+    isDevice: boolean;
+    modelId: string | null;
+    supportedCpuArchitectures?: string[] | null;
+  };
   testLab: { isTestLab?: boolean; isAppleInternalBuild?: boolean } | null;
 }): (() => boolean) => {
   jest.resetModules();
@@ -38,8 +42,16 @@ describe('isTestDevice', () => {
     expect(loadIsTestDevice({ device: realAndroid, testLab: { isTestLab: true } })()).toBe(true);
   });
 
+  it('flags a store robot, which reports a real phone with an x86 processor', () => {
+    const device = { ...realAndroid, supportedCpuArchitectures: ['x86_64', 'arm64-v8a'] };
+
+    expect(loadIsTestDevice({ device, testLab: { isTestLab: false } })()).toBe(true);
+  });
+
   it('does not flag a real Android device', () => {
-    expect(loadIsTestDevice({ device: realAndroid, testLab: { isTestLab: false } })()).toBe(false);
+    const device = { ...realAndroid, supportedCpuArchitectures: ['arm64-v8a', 'armeabi-v7a'] };
+
+    expect(loadIsTestDevice({ device, testLab: { isTestLab: false } })()).toBe(false);
   });
 
   it('does not flag a real iPhone with a release kernel', () => {

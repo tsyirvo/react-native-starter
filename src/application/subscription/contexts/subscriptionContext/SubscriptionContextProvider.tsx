@@ -5,6 +5,7 @@ import type { User } from '@/domain/entities';
 import { hasActiveEntitlements } from '@/domain/subscription';
 import { useGetRemoteConfig } from '@/infra/featureFlags';
 import { Logger } from '@/infra/logger';
+import { ErrorMonitoring } from '@/infra/monitoring';
 import type { PurchasesOfferings } from '@/infra/purchase';
 import { Purchase } from '@/infra/purchase';
 import { useRunOnMount } from '@/shared/hooks';
@@ -19,6 +20,14 @@ interface SubscriptionStatus {
 interface SubscriptionContextProviderProps {
   children: React.ReactNode;
 }
+
+const getEntitlement = (isPayingUser: boolean | null) => {
+  if (isPayingUser === null) {
+    return 'unknown';
+  }
+
+  return isPayingUser ? 'pro' : 'free';
+};
 
 export const SubscriptionContextProvider = ({ children }: SubscriptionContextProviderProps) => {
   const [subscriptionStatus, setSubscriptionStatus] = useState<SubscriptionStatus | null>(null);
@@ -104,6 +113,10 @@ export const SubscriptionContextProvider = ({ children }: SubscriptionContextPro
   } else if (isPurchaseUserReady && subscriptionStatus?.user === user) {
     ({ isPayingUser } = subscriptionStatus);
   }
+
+  useEffect(() => {
+    ErrorMonitoring.setAppState({ entitlement: getEntitlement(isPayingUser) });
+  }, [isPayingUser]);
 
   const value = useMemo(
     () => ({

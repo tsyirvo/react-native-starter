@@ -7,7 +7,7 @@ import RevenueCat, {
 import type { User } from '@/domain/entities';
 import { hasActiveEntitlements } from '@/domain/subscription';
 import { config, IS_IOS } from '@/infra/config';
-import { ErrorMonitoring } from '@/infra/monitoring';
+import { Logger } from '@/infra/logger';
 
 import type { PurchaseOutcome } from './purchase.types';
 
@@ -78,7 +78,7 @@ const makePurchase = async (purchasedPackage: PurchasesPackage): Promise<Purchas
       return 'pending';
     }
 
-    ErrorMonitoring.exception(error);
+    Logger.error({ error, message: 'Failed to make a purchase' });
 
     return 'failed';
   }

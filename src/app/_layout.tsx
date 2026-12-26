@@ -1,3 +1,4 @@
+import '@/application/instrumentation/startMonitoring';
 import '../infra/i18n';
 
 import * as Sentry from '@sentry/react-native';
@@ -30,14 +31,13 @@ import { SubscriptionContextProvider } from '@/application/subscription';
 import { useAppFocusManager } from '@/infra/api';
 import { persistOptions, queryClient } from '@/infra/api/queryClient';
 import { config } from '@/infra/config';
-import { ErrorMonitoring, ObserveMonitoring } from '@/infra/monitoring';
+import { ObserveMonitoring } from '@/infra/monitoring';
 import { ProductTrackingProvider } from '@/infra/productTracking';
 import { useIsBootstrappingApplication } from '@/infra/store';
 import { toastConfig } from '@/infra/toaster';
 import { FullscreenErrorBoundary, NavigationThemeProvider } from '@/shared/components';
 
 ObserveMonitoring.init();
-ErrorMonitoring.init();
 
 const ProtectedNavigator = () => {
   const { user } = useAuthContext();

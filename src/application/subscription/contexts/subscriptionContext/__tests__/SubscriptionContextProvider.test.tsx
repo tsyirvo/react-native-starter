@@ -1,3 +1,4 @@
+import * as Sentry from '@sentry/react-native';
 import { useFeatureFlagResult } from 'posthog-react-native';
 import type { ReactNode } from 'react';
 
@@ -85,6 +86,7 @@ describe('SubscriptionContextProvider', () => {
 
     await waitFor(() => expect(result.current.isPayingUser).toBe(true));
     expect(Purchase.setUser).not.toHaveBeenCalled();
+    expect(Sentry.setTag).toHaveBeenCalledWith('entitlement', 'pro');
   });
 
   it('falls back to non-paying when fetching status fails', async () => {
@@ -137,6 +139,16 @@ describe('SubscriptionContextProvider', () => {
 
     await waitFor(() => expect(Purchase.isPayingUser).toHaveBeenCalledTimes(1));
     expect(Purchase.customerListener).toHaveBeenCalledTimes(1);
+  });
+
+  it('tags errors with an unknown entitlement until the status of a new user resolves', async () => {
+    const { rerender } = await renderHook(useSubscriptionContext, { wrapper });
+    expect(Sentry.setTag).toHaveBeenLastCalledWith('entitlement', 'free');
+
+    setAuthUser(user, false);
+    await rerender({});
+
+    expect(Sentry.setTag).toHaveBeenLastCalledWith('entitlement', 'unknown');
   });
 
   it('ignores a pending status response and listener callback after sign-out', async () => {

@@ -24,6 +24,7 @@ The infra wrappers here are `config`, `logger`, `toaster`, `haptics`, `date`, `i
 | Jest and Babel config           | `jest.config.mjs` on `jest.base.mjs`, `babel.config.js`, `__mocks__/` at the repo root                    |
 | Testing module                  | `testing/`, imported as `@/testing`: `setup.ts` for the Jest setup, `utils.tsx` for `render`              |
 | Logger                          | `infra/logger/`, imported from `@/infra/logger`                                                           |
+| Error reporting                 | `infra/monitoring/`; the Sentry start in `application/instrumentation/startMonitoring.ts`                 |
 | Runtime config                  | `infra/config/config.ts`, imported from `@/infra/config`                                                  |
 | Platform constants              | `infra/config/platform.ts`                                                                                |
 | Theme tokens                    | `shared/theme/tokens.ts` and `shared/theme/themes.ts`; the Unistyles setup in `shared/theme/unistyles.ts` |
@@ -54,6 +55,12 @@ Add a translation key:
 
 1. Add the key to `infra/i18n/resources/en/messages.ts`.
 2. Add the same key to `infra/i18n/resources/fr/messages.ts`. The typecheck fails until French has it.
+
+Describe an expected failure:
+
+1. Write a describer beside the adapter that knows the error, such as `infra/purchase/describeStoreError.ts`.
+2. Add it to `setFailureDescribers` in `application/instrumentation/startMonitoring.ts`, before `describeNativeError`.
+3. Import it from its own file, not from an `index.ts`.
 
 Add an analytics event:
 

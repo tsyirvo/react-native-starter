@@ -9,3 +9,4 @@ export const useUpdates = () => ({
     isEmbeddedLaunch: false,
   },
 });
+export const manifest = {};

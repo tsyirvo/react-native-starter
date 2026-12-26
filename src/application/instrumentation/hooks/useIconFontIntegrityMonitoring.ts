@@ -12,7 +12,7 @@ export const useIconFontIntegrityMonitoring = () => {
     () =>
       addFontIntegrityListener((issue, status) => {
         if (status === 'found') {
-          Logger.error({ error: issue, message: issue.message });
+          Logger.error({ error: issue, message: 'The icon font does not match its glyph map' });
         }
       }),
     [],

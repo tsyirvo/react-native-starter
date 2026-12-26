@@ -1,4 +1,4 @@
-import type { SeverityLevel } from '@sentry/react-native';
+import type { ErrorReport } from '@/infra/monitoring';
 
 /* ***** *****  Toast Message  ***** ***** */
 
@@ -7,28 +7,14 @@ export interface UserMessageType {
   title: string;
 }
 
-/* ***** *****  Network  ***** ***** */
+/* ***** *****  Reports  ***** ***** */
 
-export interface NetworkErrorType {
-  description?: string;
-  requestData: {
-    request: string;
-    method?: string;
-    statusCode?: number;
-    reason?: string;
-  };
+export interface LoggedError<Text extends string> extends ErrorReport<Text> {
   userMessage?: UserMessageType;
 }
 
-/* ***** *****  Error  ***** ***** */
-
-export interface BaseErrorType {
+export interface LoggedInfo {
+  context?: Record<string, unknown>;
+  error?: unknown;
   message: string;
-}
-
-export interface ErrorType extends BaseErrorType {
-  error: unknown;
-  level?: SeverityLevel;
-  transactionName?: string;
-  userMessage?: UserMessageType;
 }

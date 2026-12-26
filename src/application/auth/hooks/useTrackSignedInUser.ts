@@ -15,7 +15,14 @@ interface TrackedUser {
 // logout of the previous user can end after the next login, and the next user is logged out.
 let lastPurchaseCall: Promise<void> = Promise.resolve();
 
-const runAfterLastPurchaseCall = (task: () => Promise<void>, failureMessage: string) => {
+type PurchaseFailureMessage =
+  | 'Failed to identify the purchase user'
+  | 'Failed to clear the purchase user';
+
+const runAfterLastPurchaseCall = (
+  task: () => Promise<void>,
+  failureMessage: PurchaseFailureMessage,
+) => {
   lastPurchaseCall = lastPurchaseCall.then(task).catch((error: unknown) => {
     Logger.error({ error, level: 'warning', message: failureMessage });
   });
