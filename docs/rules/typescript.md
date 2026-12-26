@@ -17,7 +17,9 @@ Shared rule: it comes from a shared source, so do not edit it in this repo. Repo
 - Use `async` and `await`. Await or return every promise.
 - Each failure has one owner. The code either returns a typed result that the caller branches on, or throws to a boundary that reports it.
 - Where the codebase has a result type, reuse it. Narrow the error before you read the value.
-- Report an unexpected failure through the repo's logger adapter, with context that holds no personal data and no secret. A `catch` that drops the error is a bug.
+- Report an unexpected failure with `Logger.error`. The message is fixed text. Ids go in `context`, and personal data goes nowhere.
+- The layer that stops an error reports it. A layer that throws it again does not, and passes the original as `cause`.
+- Expected failures are described once, in the describer of their adapter.
 
 ## Names
 

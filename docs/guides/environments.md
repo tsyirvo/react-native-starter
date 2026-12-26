@@ -71,6 +71,12 @@ Build credentials, such as `SENTRY_AUTH_TOKEN`, are not part of the client
 configuration. `APP_ENV` also sets the bundle and package suffixes, and
 enables OTA updates only in production.
 
+## Error reports
+
+Sentry events use `APP_ENV` as their environment. One exception: in production,
+an emulator or a store review device reports to `store-review`. Filter Sentry
+views and alerts on `production` to see real users only.
+
 ## Do not use `.env` files
 
 [`.env.schema`](../../.env.schema) lists the variables, their types and which
