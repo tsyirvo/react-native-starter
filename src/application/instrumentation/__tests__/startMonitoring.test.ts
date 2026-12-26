@@ -34,15 +34,18 @@ describe('startMonitoring', () => {
     );
   });
 
-  it.each(['3', '5', '10', '20', '35'])(
-    'leaves only a breadcrumb for the store failure %s, which the app cannot fix',
-    (code) => {
-      Logger.error({ message: 'Failed', error: createStoreError(code) });
+  it.each([
+    { name: 'the device does not allow purchases', code: '3' },
+    { name: 'the store does not sell the product', code: '5' },
+    { name: 'the store request fails on the network', code: '10' },
+    { name: 'the payment waits for approval', code: '20' },
+    { name: 'the device is offline', code: '35' },
+  ])('leaves only a breadcrumb when $name', ({ code }) => {
+    Logger.error({ message: 'Failed', error: createStoreError(code) });
 
-      expect(Sentry.captureException).not.toHaveBeenCalled();
-      expect(Sentry.addBreadcrumb).toHaveBeenCalledWith(
-        expect.objectContaining({ category: 'expected-failure', message: 'Failed' }),
-      );
-    },
-  );
+    expect(Sentry.captureException).not.toHaveBeenCalled();
+    expect(Sentry.addBreadcrumb).toHaveBeenCalledWith(
+      expect.objectContaining({ category: 'expected-failure', message: 'Failed' }),
+    );
+  });
 });

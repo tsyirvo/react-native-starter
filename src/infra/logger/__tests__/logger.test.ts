@@ -4,7 +4,10 @@ import { Toaster } from '@/infra/toaster';
 
 import { Logger } from '../logger';
 
-jest.mock('@/infra/toaster', () => ({ Toaster: { show: jest.fn() } }));
+jest.mock('@/infra/toaster', () => ({
+  ...jest.requireActual<typeof import('@/infra/toaster')>('@/infra/toaster'),
+  Toaster: { show: jest.fn() },
+}));
 
 const userMessage = { message: 'Try again.', title: 'Not saved' };
 
