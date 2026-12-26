@@ -36,6 +36,7 @@ The infra wrappers here are `config`, `logger`, `toaster`, `haptics`, `date`, `i
 | Analytics event names           | `AnalyticsType.EventNames` in `infra/analytics/analytics.types.ts`                                        |
 | Routes                          | `app/`; the root layout is `app/_layout.tsx`                                                              |
 | Data hooks and the query client | `application/auth/queries/`; the client in `infra/api/queryClient.ts`                                     |
+| Reports of a failed request     | `infra/api/queryClient.ts` reports each failed query and mutation, after the caller                       |
 | Stores                          | `infra/store/`; the sign-out reset is `resetStore` in `infra/store/utils/resetStore.ts`                   |
 | Assets                          | `assets/`, through the `Assets` entry point in `assets/index.ts`                                          |
 | Feature flags                   | `infra/featureFlags/`                                                                                     |
@@ -50,6 +51,13 @@ Add a screen:
 1. Add the route file in `app/`, in kebab-case. It reads its params and renders the feature.
 2. Add the feature folder in `features/<name>/` and export the screen from its `index.ts`.
 3. Add the user-facing text as translation keys.
+
+Add a data hook:
+
+1. Add the hook beside its domain. The query client reports a failure, so the hook does not have to.
+2. Give a mutation a `mutationKey` with a fixed first part, such as `['deleteProfile']`. Without one, its failures group as `unnamed`.
+3. When you throw a new error for a caught one, pass the original as `cause`.
+4. To add context, report in the caller with `Logger.error`. The first report of an error wins.
 
 Add a translation key:
 
