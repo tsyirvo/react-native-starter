@@ -14,6 +14,11 @@ const plugins: ExpoConfig['plugins'] = [
     {
       organization: Env.SENTRY_ORG,
       project: Env.SENTRY_PROJECT,
+      experimental_android: {
+        enableAndroidGradlePlugin: true,
+        includeProguardMapping: true,
+        autoUploadProguardMapping: true,
+      },
     },
   ],
   'expo-localization',
