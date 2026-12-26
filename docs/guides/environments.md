@@ -55,8 +55,11 @@ These scripts use the `dev` config. To use a different config, set
 `DOPPLER_CONFIG`:
 
 ```sh
-DOPPLER_CONFIG=prd bun eas update --channel production --environment production
+DOPPLER_CONFIG=prd bun eas build:list
 ```
+
+To publish an OTA update, do not use `eas update`. Read
+[Publish an OTA update](releasing.md#publish-an-ota-update).
 
 ## How the app reads its configuration
 

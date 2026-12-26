@@ -222,18 +222,37 @@ all the earlier hotfixes for that version.
 git switch -c hotfix/<name> v2.3.0   # subsequent hotfixes: hotfix/<previous-name>
 bun install --frozen-lockfile        # use the released dependencies
 # apply and commit the fix
-DOPPLER_CONFIG=prd bun eas update --channel production \
-  --environment production --message "fix: <description>"
+bun run update:prod --message "fix: <description>" --rollout-percentage 10
 ```
 
+The command exports the update, checks its source maps, uploads them to Sentry,
+then publishes the same files. It uses the Doppler `prd` config. When a step
+fails, nothing is published. It also stops when the working tree has changes
+that are not committed. Add `--platform ios` or `--platform android` to update
+one platform.
+
+Do not publish with `eas update` alone: it uploads no source maps, so Sentry
+cannot show readable stack traces for the errors of the update. Do not add the
+`--environment` flag of EAS CLI either: the values stored on EAS would replace
+the Doppler values in the app config of the update.
+
+A tag from before `update:prod` existed does not have the command. In that
+case, cherry-pick the commit that adds it onto the hotfix branch.
+
 The update gets its runtime version from `package.json` (`2.3.0` on the tag).
-Thus, it goes only to `2.3.0` binaries. To send it to a part of the users
-first, add `--rollout-percentage <1-100>`.
+Thus, it goes only to `2.3.0` binaries.
+
+Read the errors of the update in Sentry with the tag `expo.updates.update_id`.
+The release in Sentry is the store version, so only this tag tells an update
+from its binary. When there is no new error, send the update to all users:
+
+```sh
+DOPPLER_CONFIG=prd bun eas update:edit <update-group-id> --rollout-percentage 100
+```
 
 Then open a pull request from the hotfix branch into `main`, so the next
 store version also contains the fix. The changelog of the next release shows
 its commit.
 
-> **Warning:** an update goes to all users of that version immediately. Test it
-> on a production build before you publish it. When possible, send it to a
-> part of the users first.
+> **Warning:** without `--rollout-percentage`, an update goes to all users of
+> that version immediately. Test it on a production build before you publish it.
