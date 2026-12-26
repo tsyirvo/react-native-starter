@@ -34,6 +34,7 @@
     "build:stg:android": "rm -rf android && doppler run -c stg -- eas build --profile staging --platform android --local",
     "build:prod:ios": "rm -rf ios && doppler run -c prd -- eas build --profile production --platform ios --local",
     "build:prod:android": "rm -rf android && doppler run -c prd -- eas build --profile production --platform android --local",
+    "update:prod": "doppler run -c prd -- bun scripts/publish-update.ts",
     "//// STORYBOOK ////": "",
     "dev:storybook": "APP_ENV=development STORYBOOK_ENABLED=true doppler run -- expo start --dev-client",
     "storybook:generate": "sb-rn-get-stories",
