@@ -22,7 +22,10 @@ const git = (args: readonly string[]): string => {
 
 const commitsSince = (tag: string): string[] => {
   const excluded = (packages['.']['exclude-paths'] ?? []).map((path) => `:(exclude)${path}`);
-  return git(['log', '--format=%H %s', `${tag}..${MAIN}`, '--', '.', ...excluded])
+  // A path filter hides the commits that change no files. Release Please lists
+  // those commits, except when the repo has exclude-paths.
+  const pathFilter = excluded.length > 0 ? ['--', '.', ...excluded] : [];
+  return git(['log', '--format=%H %s', `${tag}..${MAIN}`, ...pathFilter])
     .split('\n')
     .filter(Boolean);
 };
