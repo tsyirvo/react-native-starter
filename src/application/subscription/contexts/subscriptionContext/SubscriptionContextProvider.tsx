@@ -21,6 +21,14 @@ interface SubscriptionContextProviderProps {
   children: React.ReactNode;
 }
 
+const getEntitlement = (isPayingUser: boolean | null) => {
+  if (isPayingUser === null) {
+    return 'unknown';
+  }
+
+  return isPayingUser ? 'pro' : 'free';
+};
+
 export const SubscriptionContextProvider = ({ children }: SubscriptionContextProviderProps) => {
   const [subscriptionStatus, setSubscriptionStatus] = useState<SubscriptionStatus | null>(null);
   const [offerings, setOfferings] = useState<PurchasesOfferings | null>(null);
@@ -107,9 +115,7 @@ export const SubscriptionContextProvider = ({ children }: SubscriptionContextPro
   }
 
   useEffect(() => {
-    if (isPayingUser !== null) {
-      ErrorMonitoring.setAppState({ entitlement: isPayingUser ? 'pro' : 'free' });
-    }
+    ErrorMonitoring.setAppState({ entitlement: getEntitlement(isPayingUser) });
   }, [isPayingUser]);
 
   const value = useMemo(

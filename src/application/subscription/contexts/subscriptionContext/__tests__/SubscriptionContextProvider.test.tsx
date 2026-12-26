@@ -141,6 +141,16 @@ describe('SubscriptionContextProvider', () => {
     expect(Purchase.customerListener).toHaveBeenCalledTimes(1);
   });
 
+  it('tags errors with an unknown entitlement until the status of a new user resolves', async () => {
+    const { rerender } = await renderHook(useSubscriptionContext, { wrapper });
+    expect(Sentry.setTag).toHaveBeenLastCalledWith('entitlement', 'free');
+
+    setAuthUser(user, false);
+    await rerender({});
+
+    expect(Sentry.setTag).toHaveBeenLastCalledWith('entitlement', 'unknown');
+  });
+
   it('ignores a pending status response and listener callback after sign-out', async () => {
     const pendingStatus = Promise.withResolvers<boolean>();
     setAuthUser(user);

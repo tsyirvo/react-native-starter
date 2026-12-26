@@ -13,7 +13,7 @@ import { isTestDevice } from '../../../modules/test-lab';
 import { enrichEvent, readErrorMessage, sendOnce } from './reportError';
 
 interface AppState {
-  entitlement: 'free' | 'pro';
+  entitlement: 'free' | 'pro' | 'unknown';
   locale: string;
   network: 'offline' | 'online';
   route: string;
