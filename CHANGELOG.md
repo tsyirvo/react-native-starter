@@ -1,5 +1,52 @@
 # Changelog
 
+## [2.5.0](https://github.com/tsyirvo/react-native-starter/compare/v2.4.0...v2.5.0) (2026-12-26)
+
+
+### Features
+
+* **mobile:** return the outcome of a purchase ([#539](https://github.com/tsyirvo/react-native-starter/issues/539)) ([40fe254](https://github.com/tsyirvo/react-native-starter/commit/40fe25450b06ab8c64698b585bc5c3b87da51685))
+* **mobile:** send isTestDevice to PostHog with every event ([#531](https://github.com/tsyirvo/react-native-starter/issues/531)) ([f22d9a8](https://github.com/tsyirvo/react-native-starter/commit/f22d9a8e69a15bd115b2f4df47b0411a0cc7d2ce))
+* **mobile:** tag App Review physical iPhones as test devices ([#529](https://github.com/tsyirvo/react-native-starter/issues/529)) ([8d22ed2](https://github.com/tsyirvo/react-native-starter/commit/8d22ed23419a4140fc1df1027d364139fa01951a))
+* **monitoring:** report failed queries and mutations by name ([#555](https://github.com/tsyirvo/react-native-starter/issues/555)) ([fe5c26b](https://github.com/tsyirvo/react-native-starter/commit/fe5c26b41111bf446d4ba20e75c736e9b286965e))
+* **monitoring:** send every error through one reporter ([#554](https://github.com/tsyirvo/react-native-starter/issues/554)) ([17fb533](https://github.com/tsyirvo/react-native-starter/commit/17fb533dd18cf224b598735e8d0c088ac6041b0e))
+* **release:** add a check for commits missing from the release PR ([#556](https://github.com/tsyirvo/react-native-starter/issues/556)) ([b1090e8](https://github.com/tsyirvo/react-native-starter/commit/b1090e8636f3eb7fe3faa2ff4d53a29951697610))
+
+
+### Bug Fixes
+
+* **auth:** forget the user when a session ends without a sign-out ([#552](https://github.com/tsyirvo/react-native-starter/issues/552)) ([9cb05f3](https://github.com/tsyirvo/react-native-starter/commit/9cb05f395ac92fd818db722b44edc4b8ec703f3e))
+* **mobile:** handle pending purchases and refreshes after sign-out ([#544](https://github.com/tsyirvo/react-native-starter/issues/544)) ([fe62a6c](https://github.com/tsyirvo/react-native-starter/commit/fe62a6c986e12427125963617f60f109724406c3))
+* **mobile:** keep Hermes engine frames out of the app bundle in Sentry ([#530](https://github.com/tsyirvo/react-native-starter/issues/530)) ([67dddb9](https://github.com/tsyirvo/react-native-starter/commit/67dddb9cdcbdb16eb23e31981724c4f92bff050f))
+* **mobile:** recover from failed token refresh and SDK setup ([#535](https://github.com/tsyirvo/react-native-starter/issues/535)) ([5a98f01](https://github.com/tsyirvo/react-native-starter/commit/5a98f01fc89bfde8e58a825e8112d6556be87d94))
+* **mobile:** show the update gate as soon as flags load ([#538](https://github.com/tsyirvo/react-native-starter/issues/538)) ([15efa1f](https://github.com/tsyirvo/react-native-starter/commit/15efa1fd09bf336b90ad09763ff29143d423881a))
+* never hold the splash screen on updates ([#547](https://github.com/tsyirvo/react-native-starter/issues/547)) ([5b59ff5](https://github.com/tsyirvo/react-native-starter/commit/5b59ff5558a1be3cac6240d5c691db725759fa4f))
+* show the update or maintenance screen before the app mounts ([#549](https://github.com/tsyirvo/react-native-starter/issues/549)) ([d46ca20](https://github.com/tsyirvo/react-native-starter/commit/d46ca2009d6dd716574d91913846e08106bf7971))
+
+
+### Documentation
+
+* **rules:** let agents use the EAS build cache without approval ([#546](https://github.com/tsyirvo/react-native-starter/issues/546)) ([8013b67](https://github.com/tsyirvo/react-native-starter/commit/8013b67cfc72563e2cce7889842db0c01c16d141))
+
+
+### Other Changes
+
+* add MIT license ([#532](https://github.com/tsyirvo/react-native-starter/issues/532)) ([0261506](https://github.com/tsyirvo/react-native-starter/commit/02615066f2c1f8efd0307524ca734e4005534080))
+* **deps:** bump the github-actions group across 1 directory with 2 updates ([#533](https://github.com/tsyirvo/react-native-starter/issues/533)) ([c873ebb](https://github.com/tsyirvo/react-native-starter/commit/c873ebbc65b34dfc5e76248d6bd9eccb046cec87))
+* **deps:** bump the github-actions group across 2 directories with 3 updates ([#526](https://github.com/tsyirvo/react-native-starter/issues/526)) ([6f704ec](https://github.com/tsyirvo/react-native-starter/commit/6f704ec52f06aa7e4bb68e44ea5762ec8c06df27))
+* fail checks on imports that break the layers ([#536](https://github.com/tsyirvo/react-native-starter/issues/536)) ([0638e8a](https://github.com/tsyirvo/react-native-starter/commit/0638e8a4e49320198f12cccf5b3995141e87f681))
+* fix the mechanical Biome warnings ([#541](https://github.com/tsyirvo/react-native-starter/issues/541)) ([ed3cdf2](https://github.com/tsyirvo/react-native-starter/commit/ed3cdf2ccaa1f385f6efea4f2f5bdeef0b7f11e8))
+* **mobile:** fix the React Compiler and type warnings ([#542](https://github.com/tsyirvo/react-native-starter/issues/542)) ([a6e7a94](https://github.com/tsyirvo/react-native-starter/commit/a6e7a94e76ba3e9d12c995d44bda3eed10446160))
+* **mobile:** let features call analytics directly ([#545](https://github.com/tsyirvo/react-native-starter/issues/545)) ([9d6f995](https://github.com/tsyirvo/react-native-starter/commit/9d6f99511f05bf4bdfcb0d3c8ab981302e345c54))
+* **mobile:** move the React Compiler transform to the Jest base config ([#548](https://github.com/tsyirvo/react-native-starter/issues/548)) ([9e55370](https://github.com/tsyirvo/react-native-starter/commit/9e553707fc2f62416b541a16d3ec0b3454765d3d))
+* **mobile:** remove nested index files ([#540](https://github.com/tsyirvo/react-native-starter/issues/540)) ([b42978b](https://github.com/tsyirvo/react-native-starter/commit/b42978bd58398036c8f31b5491baa84eaf1dfb81))
+* **mobile:** use the @/ import alias ([#537](https://github.com/tsyirvo/react-native-starter/issues/537)) ([c789922](https://github.com/tsyirvo/react-native-starter/commit/c789922f23f70227c1b2618ff71f189a0a544a74))
+* move agent-device and its skills to 0.22.4 ([#527](https://github.com/tsyirvo/react-native-starter/issues/527)) ([35b18fb](https://github.com/tsyirvo/react-native-starter/commit/35b18fbf60cc8ff3edf8f03bcea436a58dbde48d))
+* remove Maestro and fix the Android dev client link ([#534](https://github.com/tsyirvo/react-native-starter/issues/534)) ([30c1da4](https://github.com/tsyirvo/react-native-starter/commit/30c1da4e8bb9a4460805f8ddb37abc2bd9f86843))
+* upgrade @sentry/react-native to 8.40.2 ([#553](https://github.com/tsyirvo/react-native-starter/issues/553)) ([7d2829f](https://github.com/tsyirvo/react-native-starter/commit/7d2829fba5ffd5d71b78175e66c1fa46f61318d4))
+* upgrade dependency-cruiser and update two coding rules ([#551](https://github.com/tsyirvo/react-native-starter/issues/551)) ([6c0dbde](https://github.com/tsyirvo/react-native-starter/commit/6c0dbde29e466c04448631169b542719eb628758))
+* upgrade RevenueCat to 11.1.1 ([#550](https://github.com/tsyirvo/react-native-starter/issues/550)) ([89f2716](https://github.com/tsyirvo/react-native-starter/commit/89f27160000f2978399cea3e6f133c48b8d02034))
+
 ## [2.4.0](https://github.com/tsyirvo/react-native-starter/compare/v2.3.0...v2.4.0) (2026-12-06)
 
 
