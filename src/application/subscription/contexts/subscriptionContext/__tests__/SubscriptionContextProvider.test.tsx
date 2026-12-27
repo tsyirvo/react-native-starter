@@ -1,8 +1,8 @@
 import * as Sentry from '@sentry/react-native';
-import { useFeatureFlagResult } from 'posthog-react-native';
 import type { ReactNode } from 'react';
 
 import { useAuthContext } from '@/application/auth';
+import { setFlags } from '@/infra/analytics/flags/testing';
 import { Logger } from '@/infra/logger';
 import type { CustomerInfo, PurchasesOfferings } from '@/infra/purchase';
 import { Purchase } from '@/infra/purchase';
@@ -35,19 +35,6 @@ const wrapper = ({ children }: { children: ReactNode }) => (
   <SubscriptionContextProvider>{children}</SubscriptionContextProvider>
 );
 
-const setOfferingPayload = (payload: Record<string, string>) => {
-  jest.mocked(useFeatureFlagResult).mockReturnValue({
-    enabled: true,
-    key: 'offering-to-display',
-    payload,
-    variant: undefined,
-  });
-};
-
-const setSelectedOfferingId = (offeringId: string) => {
-  setOfferingPayload({ offering: offeringId, type: 'offering' });
-};
-
 const setAuthUser = (authUser: typeof user | null, isPurchaseUserReady = authUser !== null) => {
   jest.mocked(useAuthContext).mockReturnValue({
     isPurchaseUserReady,
@@ -63,7 +50,7 @@ describe('SubscriptionContextProvider', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     setAuthUser(null);
-    jest.mocked(useFeatureFlagResult).mockReturnValue(undefined);
+    setFlags();
     jest.mocked(Purchase.customerListener).mockReturnValue(unsubscribe);
     jest.mocked(Purchase.getOfferings).mockResolvedValue(offerings);
     jest.mocked(Purchase.setUser).mockResolvedValue(undefined);
@@ -196,7 +183,7 @@ describe('SubscriptionContextProvider', () => {
   });
 
   it('uses the remotely selected offering when available', async () => {
-    setSelectedOfferingId('selected');
+    setFlags({ 'offering-to-display': { offering: 'selected' } });
     const { result } = await renderHook(useSubscriptionContext, { wrapper });
 
     await waitFor(() => expect(result.current.offeringToDisplay).toBe(selectedOffering));
@@ -206,26 +193,25 @@ describe('SubscriptionContextProvider', () => {
     const { rerender, result } = await renderHook(useSubscriptionContext, { wrapper });
     await waitFor(() => expect(result.current.offeringToDisplay).toBe(currentOffering));
 
-    setSelectedOfferingId('selected');
+    setFlags({ 'offering-to-display': { offering: 'selected' } });
     await rerender({});
 
     expect(result.current.offeringToDisplay).toBe(selectedOffering);
   });
 
   it('falls back to the current offering when the selected one is missing', async () => {
-    setSelectedOfferingId('missing');
+    setFlags({ 'offering-to-display': { offering: 'missing' } });
     const { result } = await renderHook(useSubscriptionContext, { wrapper });
 
     await waitFor(() => expect(result.current.offeringToDisplay).toBe(currentOffering));
   });
 
-  it('uses the default offering when the remote selection is invalid', async () => {
+  it('uses the default offering until PostHog selects one', async () => {
     const defaultOffering = { identifier: 'default' };
     jest.mocked(Purchase.getOfferings).mockResolvedValue({
       ...offerings,
       all: { ...offerings.all, default: defaultOffering },
     } as unknown as PurchasesOfferings);
-    setOfferingPayload({ type: 'offering' });
     const { result } = await renderHook(useSubscriptionContext, { wrapper });
 
     await waitFor(() => expect(result.current.offeringToDisplay).toBe(defaultOffering));

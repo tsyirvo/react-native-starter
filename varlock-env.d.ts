@@ -37,6 +37,12 @@ export type CoercedEnvSchema = {
    */
   STORYBOOK_ENABLED?: "true" | "false";
   
+  /**
+   * **FLAG_OVERRIDES**  
+   * Feature flag values for a development build, as JSON: {"is-maintenance-mode": true}. PostHog is off there.  
+   */
+  FLAG_OVERRIDES?: string;
+  
   /** **EAS_PROJECT_ID** */
   EAS_PROJECT_ID: string;
   
@@ -65,11 +71,11 @@ export type CoercedEnvSchema = {
   
 };
 
-type _CoercedEnvSchema_e4113487 = CoercedEnvSchema;
+type _CoercedEnvSchema_c42d8aad = CoercedEnvSchema;
 
 declare module 'varlock/env' {
-  export interface TypedEnvSchema extends Readonly<_CoercedEnvSchema_e4113487> {}
-  export interface PublicTypedEnvSchema extends Readonly<Pick<_CoercedEnvSchema_e4113487, 'APP_ENV' | 'APP_NAME' | 'API_URL' | 'ITUNES_ITEM_ID' | 'POSTHOG_API_KEY' | 'SENTRY_DSN' | 'REVENUE_CAT_APPLE_API_KEY' | 'REVENUE_CAT_ANDROID_API_KEY' | 'STORYBOOK_ENABLED' | 'EAS_PROJECT_ID' | 'SENTRY_ORG' | 'SENTRY_PROJECT' | 'EXPO_APPLE_TEAM_ID' | 'EXPO_UPDATE_URL'>> {}
+  export interface TypedEnvSchema extends Readonly<_CoercedEnvSchema_c42d8aad> {}
+  export interface PublicTypedEnvSchema extends Readonly<Pick<_CoercedEnvSchema_c42d8aad, 'APP_ENV' | 'APP_NAME' | 'API_URL' | 'ITUNES_ITEM_ID' | 'POSTHOG_API_KEY' | 'SENTRY_DSN' | 'REVENUE_CAT_APPLE_API_KEY' | 'REVENUE_CAT_ANDROID_API_KEY' | 'STORYBOOK_ENABLED' | 'FLAG_OVERRIDES' | 'EAS_PROJECT_ID' | 'SENTRY_ORG' | 'SENTRY_PROJECT' | 'EXPO_APPLE_TEAM_ID' | 'EXPO_UPDATE_URL'>> {}
 }
 
 
@@ -79,4 +85,4 @@ export type EnvSchemaAsStrings = {
       : (NonNullable<CoercedEnvSchema[Property]> extends boolean ? ('true' | 'false') : string)
 };
 
-type _EnvSchemaAsStrings_e4113487 = EnvSchemaAsStrings;
+type _EnvSchemaAsStrings_c42d8aad = EnvSchemaAsStrings;

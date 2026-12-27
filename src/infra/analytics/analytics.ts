@@ -1,41 +1,34 @@
-import type { User } from '@/domain/entities';
-import { productTrackingClient, registerDeviceProperties } from '@/infra/productTracking';
+import type { AnalyticsEvents, UserProperties } from './analytics.events';
+import { client } from './client';
 
-import type { AnalyticsType } from './analytics.types';
+export type AnalyticsEventName = keyof AnalyticsEvents;
 
-const getCurrentUserId = () => productTrackingClient.getDistinctId();
+type EventProperties<Name extends AnalyticsEventName> = AnalyticsEvents[Name] extends undefined
+  ? []
+  : [properties: AnalyticsEvents[Name]];
+
+const toPayload = ([properties]: [object?]) => ({ ...properties });
 
 export const Analytics = {
-  reset: () => {
-    productTrackingClient.reset();
-    registerDeviceProperties();
+  trackEvent: <Name extends AnalyticsEventName>(
+    name: Name,
+    ...args: EventProperties<Name>
+  ): void => {
+    client.capture(name, toPayload(args));
   },
 
-  setUser: (user: User) => {
-    productTrackingClient.identify(user.id, {
-      email: user.email,
-    });
+  setUser: ({ email, id }: { email: string | null; id: string }): void => {
+    client.identify(id, { email });
   },
 
-  setUserProperty: (
-    propertyName: AnalyticsType.PropertyNames,
-    propertyValue: AnalyticsType.ValidPropertyType,
-  ) => {
-    productTrackingClient.identify(getCurrentUserId(), {
-      [propertyName]: propertyValue,
-    });
+  setUserProperty: <Name extends keyof UserProperties>(
+    name: Name,
+    value: UserProperties[Name],
+  ): void => {
+    client.setPersonProperties({ [name]: value });
   },
 
-  trackEvent: (
-    eventName: AnalyticsType.EventNames,
-    properties?: Record<string, AnalyticsType.JsonType>,
-  ) => {
-    productTrackingClient.capture(eventName, properties);
-  },
-
-  unsetUserProperty: (propertyName: AnalyticsType.PropertyNames) => {
-    productTrackingClient.identify(getCurrentUserId(), {
-      [propertyName]: null,
-    });
+  reset: (): void => {
+    client.reset();
   },
 };

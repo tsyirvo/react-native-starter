@@ -51,6 +51,7 @@ const ClientEnv = {
   VERSION: packageJSON.version,
   API_URL: env.API_URL,
   STORYBOOK_ENABLED: env.APP_ENV === 'development' ? env.STORYBOOK_ENABLED : 'false',
+  FLAG_OVERRIDES: env.FLAG_OVERRIDES,
   ITUNES_ITEM_ID: env.ITUNES_ITEM_ID,
   POSTHOG_API_KEY: env.POSTHOG_API_KEY,
   SENTRY_DSN: env.SENTRY_DSN,
