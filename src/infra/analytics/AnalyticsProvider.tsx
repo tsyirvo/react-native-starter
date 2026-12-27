@@ -7,7 +7,11 @@ import { reloadFlagsOnForeground } from './flags/flags';
 
 const AUTOCAPTURE = { captureScreens: false, captureTouches: true };
 
-export const AnalyticsProvider = ({ children }: { children: ReactNode }) => {
+interface AnalyticsProviderProps {
+  children: ReactNode;
+}
+
+export const AnalyticsProvider = ({ children }: AnalyticsProviderProps) => {
   useEffect(() => reloadFlagsOnForeground(), []);
 
   return (

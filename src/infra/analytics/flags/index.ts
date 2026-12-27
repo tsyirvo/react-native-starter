@@ -1,1 +1,1 @@
-export { loadFlags, readFlag, useFlag } from './flags';
+export { loadFlags, useFlag } from './flags';

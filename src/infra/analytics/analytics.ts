@@ -1,7 +1,7 @@
 import type { AnalyticsEvents, UserProperties } from './analytics.events';
 import { client } from './client';
 
-export type AnalyticsEventName = keyof AnalyticsEvents;
+type AnalyticsEventName = keyof AnalyticsEvents;
 
 type EventProperties<Name extends AnalyticsEventName> = AnalyticsEvents[Name] extends undefined
   ? []

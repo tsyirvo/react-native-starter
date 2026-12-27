@@ -11,7 +11,7 @@ const LOAD_TIMEOUT_MS = 2000;
 
 type Registry = typeof flagRegistry;
 
-export type FlagKey = keyof Registry;
+type FlagKey = keyof Registry;
 
 export type FlagValues = {
   [Key in FlagKey]: Registry[Key] extends Flag<infer Value> ? Value : never;

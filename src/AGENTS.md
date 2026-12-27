@@ -81,7 +81,7 @@ Add a feature flag:
    - `release` hides a new feature. Its default is off, and each read records who saw which side.
    - `operations` steers the live app, such as a maintenance or a minimum version. Its reads are not recorded.
 2. Create the flag in PostHog with the same name, enabled at a 0% rollout.
-3. Read it in `application/` with `useFlag`, or with `readFlag` outside React. Features do not import `infra/analytics/flags`.
+3. Read it in `application/` with `useFlag`. For the first read outside React, export `readFlag` from the folder's `index.ts`. Features do not import `infra/analytics/flags`.
 4. In a development build PostHog is off. Set `FLAG_OVERRIDES` to try the other side, such as `{"is-maintenance-mode": true}`.
 5. In a test, set the values with `setFlags` from `infra/analytics/flags/testing`.
 

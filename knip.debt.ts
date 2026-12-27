@@ -14,7 +14,6 @@ export const debt: KnipDebt = {
     'src/features/storeRating/hooks/index.ts': ['files'],
     'src/features/storeRating/hooks/useAppStoreReview.ts': ['files'],
     'src/features/storeRating/index.ts': ['files'],
-    'src/infra/analytics/flags/index.ts': ['exports'],
     'src/infra/api/hooks/useRefreshOnFocus.ts': ['exports'],
     'src/infra/date/date.ts': ['exports'],
     'src/infra/date/date.types.ts': ['exports'],
