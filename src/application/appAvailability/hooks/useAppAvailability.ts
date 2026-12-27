@@ -1,13 +1,13 @@
 import { isVersionAtLeast, isVersionBelow } from '@/domain/version';
+import { useFlag } from '@/infra/analytics/flags';
 import { config } from '@/infra/config';
-import { useGetRemoteConfig, useIsFeatureFlagEnabled } from '@/infra/featureFlags';
 
 type AppAvailability = 'maintenance' | 'supported' | 'updateAvailable' | 'updateRequired';
 
 export const useAppAvailability = (): AppAvailability => {
-  const isMaintenanceMode = useIsFeatureFlagEnabled('is-maintenance-mode');
-  const { version: lastSupportedVersion } = useGetRemoteConfig('last-supported-app-version');
-  const { version: latestReleasedVersion } = useGetRemoteConfig('latest-released-app-version');
+  const isMaintenanceMode = useFlag('is-maintenance-mode');
+  const { version: lastSupportedVersion } = useFlag('last-supported-app-version');
+  const { version: latestReleasedVersion } = useFlag('latest-released-app-version');
 
   if (isMaintenanceMode) {
     return 'maintenance';

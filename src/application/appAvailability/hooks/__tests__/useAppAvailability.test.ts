@@ -1,5 +1,4 @@
-import { useFeatureFlagResult, useFeatureFlagVariantKey } from 'posthog-react-native';
-
+import { setFlags } from '@/infra/analytics/flags/testing';
 import * as Config from '@/infra/config';
 import { renderHook } from '@/testing';
 
@@ -18,15 +17,10 @@ describe('useAppAvailability', () => {
   ])(
     'returns $expected when $lastSupported is the last supported version and $latestReleased the latest',
     async ({ expected, lastSupported, latestReleased }) => {
-      jest.mocked(useFeatureFlagResult).mockImplementation((flagKey) => ({
-        enabled: true,
-        key: flagKey,
-        payload: {
-          type: 'version',
-          version: flagKey === 'last-supported-app-version' ? lastSupported : latestReleased,
-        },
-        variant: undefined,
-      }));
+      setFlags({
+        'last-supported-app-version': { version: lastSupported },
+        'latest-released-app-version': { version: latestReleased },
+      });
 
       const { result } = await renderHook(useAppAvailability);
 
@@ -35,7 +29,7 @@ describe('useAppAvailability', () => {
   );
 
   it('puts the maintenance before the version rules', async () => {
-    jest.mocked(useFeatureFlagVariantKey).mockReturnValue(true);
+    setFlags({ 'is-maintenance-mode': true });
 
     const { result } = await renderHook(useAppAvailability);
 

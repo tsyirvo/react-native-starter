@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuthContext } from '@/application/auth';
 import type { User } from '@/domain/entities';
 import { hasActiveEntitlements } from '@/domain/subscription';
-import { useGetRemoteConfig } from '@/infra/featureFlags';
+import { useFlag } from '@/infra/analytics/flags';
 import { Logger } from '@/infra/logger';
 import { ErrorMonitoring } from '@/infra/monitoring';
 import type { PurchasesOfferings } from '@/infra/purchase';
@@ -35,7 +35,7 @@ export const SubscriptionContextProvider = ({ children }: SubscriptionContextPro
 
   const { user, isPurchaseUserReady } = useAuthContext();
 
-  const { offering: selectedOfferingId } = useGetRemoteConfig('offering-to-display');
+  const { offering: selectedOfferingId } = useFlag('offering-to-display');
   const offeringToDisplay = offerings?.all[selectedOfferingId] ?? offerings?.current ?? null;
 
   useEffect(() => {

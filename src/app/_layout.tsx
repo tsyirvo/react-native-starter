@@ -28,11 +28,11 @@ import {
   useRoutingInstrumentation,
 } from '@/application/instrumentation';
 import { SubscriptionContextProvider } from '@/application/subscription';
+import { AnalyticsProvider } from '@/infra/analytics';
 import { useAppFocusManager } from '@/infra/api';
 import { persistOptions, queryClient } from '@/infra/api/queryClient';
 import { config } from '@/infra/config';
 import { ObserveMonitoring } from '@/infra/monitoring';
-import { ProductTrackingProvider } from '@/infra/productTracking';
 import { useIsBootstrappingApplication } from '@/infra/store';
 import { toastConfig } from '@/infra/toaster';
 import { FullscreenErrorBoundary, NavigationThemeProvider } from '@/shared/components';
@@ -96,7 +96,7 @@ const RootLayout = () => {
 
       <GestureHandlerRootView style={styles.wrapper}>
         <PersistQueryClientProvider client={queryClient} persistOptions={persistOptions}>
-          <ProductTrackingProvider>
+          <AnalyticsProvider>
             <Sentry.ErrorBoundary fallback={<FullscreenErrorBoundary />}>
               <KeyboardProvider>
                 <Splashscreen>
@@ -106,7 +106,7 @@ const RootLayout = () => {
                 </Splashscreen>
               </KeyboardProvider>
             </Sentry.ErrorBoundary>
-          </ProductTrackingProvider>
+          </AnalyticsProvider>
         </PersistQueryClientProvider>
       </GestureHandlerRootView>
     </StrictMode>

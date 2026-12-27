@@ -1,6 +1,5 @@
 import * as Sentry from '@sentry/react-native';
 
-import { productTrackingClient } from '@/infra/productTracking';
 import { AppStorage, storageKeys } from '@/infra/storage';
 
 import { bootstrapApp } from '../bootstrap';
@@ -12,13 +11,11 @@ jest.mock('expo-localization', () => ({
 }));
 
 describe('bootstrapApp', () => {
-  it('sends the saved language to analytics and error reports, not the device language', async () => {
-    jest.mocked(productTrackingClient.getDistinctId).mockReturnValue('user-1');
+  it('sends the saved language to error reports, not the device language', async () => {
     AppStorage.set(storageKeys.appStorage.locale, 'fr');
 
     await bootstrapApp();
 
-    expect(productTrackingClient.identify).toHaveBeenCalledWith('user-1', { language: 'fr' });
     expect(Sentry.setTag).toHaveBeenCalledWith('locale', 'fr');
   });
 });

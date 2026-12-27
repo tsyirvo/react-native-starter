@@ -1,1 +1,2 @@
-export * from './analytics';
+export { AnalyticsProvider } from './AnalyticsProvider';
+export { Analytics } from './analytics';

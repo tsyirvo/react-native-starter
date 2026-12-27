@@ -19,6 +19,8 @@ const itunesItemId = Env.ITUNES_ITEM_ID;
 
 const apiURL = Env.API_URL;
 const isStorybookEnabled = Env.STORYBOOK_ENABLED === 'true';
+const isDebug = env === 'development' || isStorybookEnabled;
+const flagOverrides = isDebug ? Env.FLAG_OVERRIDES : undefined;
 
 const sentryDsn = Env.SENTRY_DSN;
 const posthogApiKey = Env.POSTHOG_API_KEY;
@@ -31,7 +33,8 @@ export const config = {
   bundleId: IS_IOS ? iosBundleIdentifier : androidPackageName,
   defaultLocale: 'en' as const,
   env,
-  isDebug: env === 'development' || isStorybookEnabled,
+  flagOverrides,
+  isDebug,
   isStorybookEnabled,
   itunesItemId,
   posthogApiKey,

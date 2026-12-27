@@ -1,6 +1,5 @@
 import i18next from 'i18next';
 
-import { Analytics } from '@/infra/analytics';
 import type { config } from '@/infra/config';
 import { initDateLocale } from '@/infra/date';
 import { Toaster } from '@/infra/toaster';
@@ -23,8 +22,6 @@ export const changeLanguage = async (language: SupportedLanguages) => {
     setSavedAppLocale(language);
 
     initDateLocale(language);
-
-    Analytics.setUserProperty('language', language);
 
     Toaster.show({
       text1: t('appConfig.changeLocale.success'),

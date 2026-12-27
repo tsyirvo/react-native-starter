@@ -9,6 +9,7 @@ jest.mock(
         bundleId: 'com.example.starter',
         defaultLocale: 'en',
         env: 'production',
+        flagOverrides: undefined,
         isDebug: false,
         isStorybookEnabled: false,
         itunesItemId: '123456789',
