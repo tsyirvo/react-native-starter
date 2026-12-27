@@ -33,13 +33,13 @@ The infra wrappers here are `config`, `logger`, `toaster`, `haptics`, `date`, `i
 | List primitive                  | `LegendList` from `@legendapp/list`                                                                       |
 | Screen reader support           | `shared/a11y/`                                                                                            |
 | Translations                    | `infra/i18n/resources/en/messages.ts` and `infra/i18n/resources/fr/messages.ts`                           |
-| Analytics event names           | `AnalyticsType.EventNames` in `infra/analytics/analytics.types.ts`                                        |
+| Analytics events                | `infra/analytics/analytics.events.ts`: each event and its properties                                      |
 | Routes                          | `app/`; the root layout is `app/_layout.tsx`                                                              |
 | Data hooks and the query client | `application/auth/queries/`; the client in `infra/api/queryClient.ts`                                     |
 | Reports of a failed request     | `infra/api/queryClient.ts` reports each failed query and mutation, after the caller                       |
 | Stores                          | `infra/store/`; the sign-out reset is `resetStore` in `infra/store/utils/resetStore.ts`                   |
 | Assets                          | `assets/`, through the `Assets` entry point in `assets/index.ts`                                          |
-| Feature flags                   | `infra/featureFlags/`                                                                                     |
+| Feature flags                   | `infra/analytics/flags/flags.registry.ts`: each flag, its kind and its default                            |
 | Purchases                       | `infra/purchase/`                                                                                         |
 
 A file that holds the reference pattern of a layer: `application/appAvailability/` for a module with components and hooks, and `app/(protected)/(tabs)/(home)/index.tsx` for a thin route.
@@ -72,8 +72,20 @@ Describe an expected failure:
 
 Add an analytics event:
 
-1. Add the name to `AnalyticsType.EventNames` in `infra/analytics/analytics.types.ts`.
+1. Add the name and its properties to `infra/analytics/analytics.events.ts`.
 2. Track it at the business action, in a hook.
+
+Add a feature flag:
+
+1. Add an entry to `infra/analytics/flags/flags.registry.ts`, with `onOffFlag` or `payloadFlag`, a kind and a default. The app uses the default until PostHog answers, and when PostHog does not send the flag.
+   - `release` hides a new feature. Its default is off, and each read records who saw which side.
+   - `operations` steers the live app, such as a maintenance or a minimum version. Its reads are not recorded.
+2. Create the flag in PostHog with the same name, enabled at a 0% rollout.
+3. Read it in `application/` with `useFlag`, or with `readFlag` outside React. Features do not import `infra/analytics/flags`.
+4. In a development build PostHog is off. Set `FLAG_OVERRIDES` to try the other side, such as `{"is-maintenance-mode": true}`.
+5. In a test, set the values with `setFlags` from `infra/analytics/flags/testing`.
+
+To turn a live flag off, set its rollout to 0% and keep the flag enabled. PostHog does not send a disabled flag, so the app falls back to the default, which can be on.
 
 Add a store value:
 
