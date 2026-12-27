@@ -11,5 +11,5 @@ const mockPostHog = jest.fn().mockImplementation(() => ({
 }));
 
 export default mockPostHog;
-export const useFeatureFlag = jest.fn();
+export const useFeatureFlagVariantKey = jest.fn();
 export const useFeatureFlagResult = jest.fn();

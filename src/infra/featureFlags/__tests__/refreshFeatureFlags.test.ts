@@ -13,7 +13,9 @@ describe('refreshFeatureFlags', () => {
   });
 
   it('resolves once the flags are reloaded', async () => {
-    jest.mocked(productTrackingClient.reloadFeatureFlagsAsync).mockResolvedValue({});
+    jest
+      .mocked(productTrackingClient.reloadFeatureFlagsAsync)
+      .mockResolvedValue({ errorsLoading: false, flags: [], variants: {} });
     const onResolved = jest.fn();
 
     void refreshFeatureFlags().then(onResolved);

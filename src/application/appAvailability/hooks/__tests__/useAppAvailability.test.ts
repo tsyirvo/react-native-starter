@@ -1,4 +1,4 @@
-import { useFeatureFlag, useFeatureFlagResult } from 'posthog-react-native';
+import { useFeatureFlagResult, useFeatureFlagVariantKey } from 'posthog-react-native';
 
 import * as Config from '@/infra/config';
 import { renderHook } from '@/testing';
@@ -35,7 +35,7 @@ describe('useAppAvailability', () => {
   );
 
   it('puts the maintenance before the version rules', async () => {
-    jest.mocked(useFeatureFlag).mockReturnValue(true);
+    jest.mocked(useFeatureFlagVariantKey).mockReturnValue(true);
 
     const { result } = await renderHook(useAppAvailability);
 

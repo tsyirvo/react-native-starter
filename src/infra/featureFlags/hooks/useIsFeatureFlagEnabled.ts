@@ -1,9 +1,9 @@
-import { useFeatureFlag } from 'posthog-react-native';
+import { useFeatureFlagVariantKey } from 'posthog-react-native';
 
 import type { BooleanFeatureFlags } from '../featureFlags.types';
 
 export function useIsFeatureFlagEnabled(flagKey: BooleanFeatureFlags) {
-  const flag = useFeatureFlag(flagKey);
+  const flag = useFeatureFlagVariantKey(flagKey);
 
   return flag === true;
 }
