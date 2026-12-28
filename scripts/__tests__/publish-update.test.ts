@@ -67,12 +67,40 @@ const publish = (...args: string[]) => {
   return { calls, status, stderr };
 };
 
+const git = (...args: string[]) => {
+  const identity = ['-c', 'user.name=Test', '-c', 'user.email=test@example.invalid'];
+  const { status, stderr } = spawnSync('git', [...identity, ...args], {
+    cwd: appDir,
+    encoding: 'utf8',
+    env: envOutsideGitHook(),
+  });
+  if (status !== 0) {
+    throw new Error(stderr);
+  }
+};
+
+const commit = (files: Record<string, string>) => {
+  writeFiles(appDir, files);
+  git('add', '--all');
+  git('commit', '--quiet', '--no-verify', '--message', 'change');
+};
+
+const mergeToMainAfterTheRelease = () => {
+  commit({ 'feature.ts': '' });
+  git('push', '--quiet', 'origin', 'main');
+};
+
 beforeEach(() => {
   workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'publish-update-'));
   appDir = path.join(workDir, 'app');
   fs.mkdirSync(appDir);
-  spawnSync('git', ['init', '--quiet'], { cwd: appDir, env: envOutsideGitHook() });
+  git('init', '--quiet', '--initial-branch', 'main');
   fs.writeFileSync(path.join(appDir, '.git', 'info', 'exclude'), 'dist\n');
+  commit({ 'package.json': '{\n  "version": "1.0.0"\n}\n' });
+  git('tag', 'release');
+  git('init', '--quiet', '--bare', '../origin.git');
+  git('remote', 'add', 'origin', '../origin.git');
+  git('push', '--quiet', 'origin', 'main');
   exportProduces(EXPORT);
   installCli('sentry-expo-upload-sourcemaps', '');
   installCli('eas', '');
@@ -155,6 +183,33 @@ test('stops before the export when a change is not committed', () => {
   expect(status).toBe(1);
   expect(stderr).toContain('index.ts');
   expect(calls).toEqual([]);
+});
+
+test('stops before the export when main has moved past the release', () => {
+  mergeToMainAfterTheRelease();
+
+  const { calls, status, stderr } = publish(...MESSAGE);
+
+  expect(status).toBe(1);
+  expect(stderr).toContain('Start a hotfix branch from the release');
+  expect(calls).toEqual([]);
+});
+
+test('publishes a hotfix branch that starts from the release', () => {
+  mergeToMainAfterTheRelease();
+  git('checkout', '--quiet', '-b', 'hotfix/1.0.0', 'release');
+  commit({ 'fix.ts': '' });
+
+  const { calls, status } = publish(...MESSAGE);
+
+  expect(status).toBe(0);
+  expect(calls).toContainEqual(expect.stringMatching(/^eas update /u));
+});
+
+test('publishes main to a channel that no store version reads', () => {
+  mergeToMainAfterTheRelease();
+
+  expect(publish(...MESSAGE, '--channel', 'preview').status).toBe(0);
 });
 
 test.each([

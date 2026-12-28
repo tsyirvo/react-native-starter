@@ -108,6 +108,15 @@ const reportLocal = (result: Result) => {
 };
 
 const report = IS_CI ? reportCi : reportLocal;
+
+// The other gates give wrong results on packages that do not match bun.lock.
+const install = await run({ args: [], script: 'deps:check' });
+report(install);
+if (!install.hasPassed) {
+  write('verify: FAIL (deps:check)');
+  process.exit(1);
+}
+
 const gates = gatesFor(process.argv.includes('--changed'));
 const results = await Promise.all(
   gates.map(async (gate) => {

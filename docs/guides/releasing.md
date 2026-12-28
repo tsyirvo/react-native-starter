@@ -62,9 +62,10 @@ This command compares it with `main`, and lists each missing commit:
 bun run release:check
 ```
 
-The command uses only git, so it also works when GitHub Actions is down. Before
-each production build, run `bun run release:check HEAD` on the checked-out
-release PR branch. This form checks the commit to build.
+The command uses only git, so it also works when GitHub Actions is down. The
+`build:prod:ios` and `build:prod:android` scripts run
+`bun run release:check HEAD` first. This form checks the commit to build, and
+the script does not build when that commit misses one.
 
 To repair the release PR:
 
@@ -82,6 +83,9 @@ To repair the release PR:
 2. Add the token as the `RELEASE_PLEASE_TOKEN` repository secret.
 3. In the repository settings, permit squash merging. Set the default squash
    commit message to start with the PR title.
+4. In a new app, push a first tag for the version in `package.json`, for example
+   `git tag v1.0.0 && git push origin v1.0.0`. The production build scripts
+   compare the release PR with the last tag, and fail without one.
 
 The workflow needs a PAT because GitHub does not run workflows on pull
 requests that `GITHUB_TOKEN` opens. Without a PAT, CI does not run on the
@@ -253,6 +257,10 @@ DOPPLER_CONFIG=prd bun eas update:edit <update-group-id> --rollout-percentage 10
 Then open a pull request from the hotfix branch into `main`, so the next
 store version also contains the fix. The changelog of the next release shows
 its commit.
+
+The command also stops on a branch that holds later commits of `main`. There,
+the version is still the released one, but the store binary does not have the
+native code of those commits.
 
 > **Warning:** without `--rollout-percentage`, an update goes to all users of
 > that version immediately. Test it on a production build before you publish it.

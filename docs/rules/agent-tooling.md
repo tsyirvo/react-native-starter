@@ -29,6 +29,8 @@ Servers, permissions and client setup are in [MCP setup and permissions](../agen
 
 `.pi/mcp.json` is made from `.mcp.json`, with the `agent-device` server off: Pi drives the app through the CLI. After each change to `.mcp.json`, run `jq '.mcpServers["agent-device"].enabled = false' .mcp.json > .pi/mcp.json`.
 
+TODO(prod): Replace `<posthog-project-id>` with the ID of the PostHog project of your app. When you add a PostHog MCP server, pass `<posthog-project-id>` as `project_id` in each call: without it, the server can use the project of another app.
+
 The local `agent-device` server runs the version that `mise.toml` pins, so no update arrives unchosen. Move the pin in `mise.toml` in the same change as the skills.
 
 ## Hooks
