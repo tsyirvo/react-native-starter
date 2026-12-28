@@ -177,8 +177,8 @@ All the scripts are in `package.json`. To run a script, use
 - `check:fix` changes files. `check` does not.
 - `clean` removes the Watchman state, `.expo`, `coverage`, the full
   `node_modules` folder and the generated iOS and Android folders. Run `bun install` after `clean`.
-- `verify` runs `check`, `typecheck` and `test` in parallel. The Quality
-  workflow runs each gate as its own job.
+- `verify` runs `deps:check` first, then `check`, `typecheck` and `test` in
+  parallel. The Quality workflow runs each gate as its own job.
 
 ## Next steps
 

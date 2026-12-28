@@ -11,15 +11,15 @@ format, [knip](https://knip.dev/) for unused code,
 [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) for the
 import graph, and [TypeScript](https://www.typescriptlang.org/) for type checks.
 
-| Command                  | What it does                                                                           | Changes files |
-| ------------------------ | -------------------------------------------------------------------------------------- | ------------- |
-| `bun run check`          | Biome lint and format checks, then knip and dependency-cruiser                         | No            |
-| `bun run check:fix`      | Applies Biome fixes and sorts imports                                                  | Yes           |
-| `bun run typecheck`      | Type checks with TypeScript                                                            | No            |
-| `bun run test`           | Runs every test suite. It takes no arguments.                                          | No            |
-| `bun run test:related`   | Runs the tests related to the paths it gets. It passes when no test is related.        | No            |
-| `bun run verify`         | Runs `check`, `typecheck` and `test` in parallel. CI runs each gate as its own job.    | No            |
-| `bun run verify:changed` | Runs `check`, `typecheck`, then `test:related` on the files changed since origin/HEAD. | No            |
+| Command                  | What it does                                                                                           | Changes files |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ | ------------- |
+| `bun run check`          | Biome lint and format checks, then knip and dependency-cruiser                                         | No            |
+| `bun run check:fix`      | Applies Biome fixes and sorts imports                                                                  | Yes           |
+| `bun run typecheck`      | Type checks with TypeScript                                                                            | No            |
+| `bun run test`           | Runs every test suite. It takes no arguments.                                                          | No            |
+| `bun run test:related`   | Runs the tests related to the paths it gets. It passes when no test is related.                        | No            |
+| `bun run verify`         | Runs `deps:check`, then `check`, `typecheck` and `test` in parallel. CI runs each gate as its own job. | No            |
+| `bun run verify:changed` | Runs `check`, `typecheck`, then `test:related` on the files changed since origin/HEAD.                 | No            |
 
 Use `bun run check:fix` only when you want its fixes. Then check the diff.
 
