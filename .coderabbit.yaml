@@ -13,6 +13,7 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
+    labels: [ "!skip-review" ]
     # Release Please PRs only bump the version and changelog.
     ignore_title_keywords:
       - "chore(main): release"

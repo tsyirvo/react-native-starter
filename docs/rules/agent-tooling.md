@@ -35,6 +35,13 @@ The local `agent-device` server runs the version that `mise.toml` pins, so no up
 
 After each `Edit`, `Write` or `MultiEdit`, Claude Code runs `scripts/agent-hooks/format-edited-file.ts`. It runs `biome check --write` on the file, and returns the diagnostics that remain. It cannot undo the edit.
 
+## Review bots
+
+CodeRabbit and Greptile review pull requests. `.coderabbit.yaml` and `.greptile/config.json` hold their settings. `.greptile/files.json` names the rules that Greptile reads for each path: add a new rule file there too.
+
+- Skip both reviews: open the pull request with the `skip-review` label, as in `gh pr create --label skip-review`. A label added later can come after a review starts.
+- Greptile reviews a pull request once, when it opens or leaves draft. To review again after a push, comment `@greptileai review`. Each review costs credits.
+
 ## Enforcement
 
 - `.claude/settings.json` runs the hook on each edit.
