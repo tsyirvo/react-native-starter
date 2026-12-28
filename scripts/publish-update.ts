@@ -60,6 +60,32 @@ const requireCommittedCode = () => {
   }
 };
 
+const git = (args: readonly string[]): string => {
+  const { status, stderr, stdout } = spawnSync('git', args, { encoding: 'utf8' });
+  return status === 0 ? stdout.trim() : stop(`git ${args.join(' ')} failed: ${stderr.trim()}`);
+};
+
+// On main, package.json still has the last released version, so an update from main reaches
+// store binaries that do not have the native code of the newer commits.
+const requireReleasedCode = () => {
+  git(['fetch', '--quiet', 'origin', '+refs/heads/main:refs/remotes/origin/main']);
+  const branchPoint = git(['merge-base', 'HEAD', 'origin/main']);
+  const releaseCommit = git([
+    'log',
+    '-1',
+    '--format=%H',
+    '-G^  "version":',
+    '--',
+    ':/package.json',
+  ]);
+  const { status } = spawnSync('git', ['merge-base', '--is-ancestor', branchPoint, releaseCommit]);
+  if (status !== 0) {
+    stop(
+      'This branch has commits of main that the store version does not have. Start a hotfix branch from the release: see "Publish an OTA update" in the releasing guide.',
+    );
+  }
+};
+
 const findSourceMapProblem = (bundle: string): string | undefined => {
   const map = `${bundle}.map`;
   if (!existsSync(map)) {
@@ -89,6 +115,9 @@ const requireSourceMaps = (platforms: readonly Platform[]) => {
 const options = readOptions();
 
 requireCommittedCode();
+if (options.channel === 'production') {
+  requireReleasedCode();
+}
 run('expo', [
   'export',
   ...options.platforms.flatMap((platform) => ['--platform', platform]),
