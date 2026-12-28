@@ -1,0 +1,104 @@
+{
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "description": "Repo layout and working rules"
+    },
+    {
+      "path": "docs/rules/README.md",
+      "description": "Index of the rules, and the known departures"
+    },
+    {
+      "path": "docs/rules/typescript.md",
+      "description": "TypeScript rules",
+      "scope": ["**/*.ts", "**/*.tsx"]
+    },
+    {
+      "path": "docs/rules/code-design.md",
+      "description": "Module, export and function design",
+      "scope": ["**/*.ts", "**/*.tsx"]
+    },
+    {
+      "path": "docs/rules/compatibility.md",
+      "description": "Persisted values, routes, analytics and flag names that installed builds rely on",
+      "scope": ["src/**"]
+    },
+    {
+      "path": "docs/rules/quality-gates.md",
+      "description": "Checks, debt files and shared base configs",
+      "scope": ["*", "scripts/**", ".github/**"]
+    },
+    {
+      "path": "docs/rules/test-design.md",
+      "description": "What a test asserts",
+      "scope": ["**/__tests__/**", "src/testing/**", "__mocks__/**"]
+    },
+    {
+      "path": "docs/rules/mobile-testing.md",
+      "description": "Jest and Testing Library rules",
+      "scope": ["**/__tests__/**", "src/testing/**", "__mocks__/**"]
+    },
+    {
+      "path": "docs/rules/testing.md",
+      "description": "Test helpers and shared mocks of this repo",
+      "scope": ["**/__tests__/**", "src/testing/**", "__mocks__/**"]
+    },
+    {
+      "path": "src/AGENTS.md",
+      "description": "App layers, code map and recipes",
+      "scope": ["src/**"]
+    },
+    {
+      "path": "docs/rules/mobile-architecture.md",
+      "description": "Layers and file placement",
+      "scope": ["src/**"]
+    },
+    {
+      "path": "docs/rules/mobile-components.md",
+      "description": "Components, hooks, styling and accessibility",
+      "scope": ["src/**"]
+    },
+    {
+      "path": "docs/rules/ui-kit-and-assets.md",
+      "description": "UI kit, assets and accessibility of this repo",
+      "scope": ["src/**"]
+    },
+    {
+      "path": "docs/rules/mobile-state.md",
+      "description": "Server data, stores and sessions",
+      "scope": ["src/**"]
+    },
+    {
+      "path": "docs/rules/mobile-native.md",
+      "description": "Dependencies, native config and releases",
+      "scope": [
+        "app.config.ts",
+        "eas.json",
+        "package.json",
+        "plugins/**",
+        "modules/**"
+      ]
+    },
+    {
+      "path": "docs/rules/native.md",
+      "description": "Native config quirks of this repo",
+      "scope": [
+        "app.config.ts",
+        "eas.json",
+        "package.json",
+        "plugins/**",
+        "modules/**"
+      ]
+    },
+    {
+      "path": "docs/rules/agent-docs.md",
+      "description": "Where agent guidance lives and how to write it",
+      "scope": ["**/AGENTS.md", "docs/**"]
+    },
+    {
+      "path": "docs/rules/agent-tooling.md",
+      "description": "Skills, MCP servers, hooks and review bots",
+      "scope": [".mcp.json", ".pi/**", ".claude/**", "scripts/agent-hooks/**"]
+    }
+  ]
+}

@@ -92,7 +92,7 @@ PR changes only the version and the changelog, so other checks are not
 necessary:
 
 - **Quality** skips `release-please--*` branches.
-- CodeRabbit skips pull requests with a `chore(main): release` title.
+- CodeRabbit and Greptile skip pull requests with a `chore(main): release` title.
 
 ## Release a store version
 

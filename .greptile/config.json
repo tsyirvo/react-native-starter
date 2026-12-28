@@ -1,0 +1,8 @@
+{
+  "strictness": 2,
+  "commentTypes": ["logic", "syntax"],
+  "autoReview": ["open"],
+  "ignoreKeywords": "chore(main): release\n@coderabbitai ignore",
+  "ignorePatterns": "bun.lock\nCHANGELOG.md\nvarlock-env.d.ts\n.rnstorybook/storybook.requires.ts\nsrc/shared/icons/font/**\n.agents/skills/**",
+  "instructions": "The files in docs/rules/ are the review standard. Name the rule file when a comment enforces one. This repo is a starter with no backend and a demo sign-in: do not ask for production security or offline support. Report a bug only with the input or state that reaches it, and do not ask for guards against cases that the types or the callers rule out. CI already runs Biome, TypeScript, Knip, dependency-cruiser and the tests: do not report what they catch. The Departures table in docs/rules/README.md lists known debt: report new code that adds to it, not code that was there before the pull request."
+}
